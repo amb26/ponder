@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "commit": "8ef7b669f904d39f7c0268a3bf79b4c6b6fa29ab",
-  "infusion": "6.7.10",
-  "template": "sha256-bc47045282e9d3b8f0b3b8c2f903740dc1a800f4a835a0a9109bd56bbe7ed9c3",
+  "commit": null,
+  "infusion": "6.7.11",
+  "template": "sha256-280d579b01030fc0aa908779fb5c098c35c217a2af453c7789b4db037b0f42d6",
   "sources": {
     "content/_index.md": "sha256-fb5a17c32f131c0fb5a87bf807d921fce3ace749274d7cfa59991dc929b9f563",
     "content/communities.md": "sha256-c18cd296a441bb49022fcc4290fd9a2600a3b8270f4939b6c057189cb7b1efa7",
