@@ -90,6 +90,8 @@ Try to plot the curve of the decrease of the energetic cost of performing this s
 
 By my estimate, the energy for a frontier model to complete the one-hour task fell about 24-fold in two years, from roughly 6.4 kWh in November 2024 to about 270 Wh now. The curve falls steeply at first and then levels into a slower, steady decline. One caveat first: nobody has measured this series. I built it from two published trends and pinned the end of it to the current per-session estimates from last time.
 
+<div fluid-layers="energy.driver" fluid-id="driver-1"></div>
+
 ## How the curve is built
 
 **Energy per attempt.** For a fixed level of capability, inference costs have been falling fast:
