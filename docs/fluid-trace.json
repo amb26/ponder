@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "ab6d906265b105f095901a4ef2ba0f1fd600ffba",
+  "commit": "14561fc60a971bfe480878a612fe5594fa7e9ac9",
   "infusion": "6.7.15",
   "template": "sha256-e45f6c924c5162d52a2ea6f83a76927910d14bcc535087ed0e417ffa5878548a",
   "sources": {
@@ -27,6 +27,7 @@
     "content/post/2026-02-20-reactivity-for-malleability.md": "sha256-5e065042edc1d56fc9ddcc91243dec0d06066fd71638929bf02f13f44961be6b",
     "content/post/2026-03-27-ai-cries-out-for-better-notations.md": "sha256-2872999ca45eae3415d26bf5255f77ee35ec1d418ae808835aaefba4426a1f1f",
     "content/post/2026-06-28-fully-deferred-stabilization.md": "sha256-484e420ae619fbfa80301072207a6cf47e48933abfde3606be3dcf0c82637373",
+    "content/post/2026-11-30-carbon-footprint-of-human-developers.md": "sha256-e63953c86a9138f02dac79228052166398e46c8d3d38a87361b329a04f5ddbef",
     "content/projects.md": "sha256-4bb619e86457a63525ec6663722f2723a34b8f33343cf89d28b2ae8589254929",
     "content/term/a-good-function.md": "sha256-fcc14187a43d76cc223fd46984cea783b7c4c0ea04378873f0bae7b8030ad2aa",
     "content/term/cod-reactivity.md": "sha256-facc8e8dc2b3a51bce194d34e348b6de19b2124c06ea6a61f70bd1d8794c81f2",
@@ -67,11 +68,10 @@
       "source": "content/_index.md",
       "headings": [],
       "outputPath": "/index.html",
-      "output": "sha256-71673b726ab71bd706f1c38186ba11ae5ba4e95447ccdcf165cdf2f3e2910508",
+      "output": "sha256-93035816c5c93e9127b656f381ef0292b49a3bf787797b8cce96cbe1e299647e",
       "inputs": [
         "#template",
         "content/_index.md",
-        "content/post/2025-02-07-benchmarking-dom-reconciliation.md",
         "content/post/2025-03-14-development-speed.md",
         "content/post/2025-03-20-ui-as-code.md",
         "content/post/2025-04-13-coming-out-of-the-shadows.md",
@@ -80,7 +80,21 @@
         "content/post/2025-07-01-archaeology-of-glitches.md",
         "content/post/2026-02-20-reactivity-for-malleability.md",
         "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
-        "content/post/2026-06-28-fully-deferred-stabilization.md"
+        "content/post/2026-06-28-fully-deferred-stabilization.md",
+        "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
+      ]
+    },
+    "/page/2/": {
+      "title": "Antranig Basman",
+      "layers": [],
+      "kind": "home",
+      "source": null,
+      "headings": [],
+      "outputPath": "/page/2/index.html",
+      "output": "sha256-5d428194521f984ec7f5aec0f2631aa7997477d23db039291223003df5640b0f",
+      "inputs": [
+        "#template",
+        "content/post/2025-02-07-benchmarking-dom-reconciliation.md"
       ]
     },
     "/post/": {
@@ -90,10 +104,9 @@
       "source": null,
       "headings": [],
       "outputPath": "/post/index.html",
-      "output": "sha256-c1f215085acfeb7924e57de997f76b2dd18e2abf0b186c90e65989d1dadd0651",
+      "output": "sha256-f977f7e17ddb45d25ab8ccea2ba2a39b8457855bfe34957556ef69f58e5be450",
       "inputs": [
         "#template",
-        "content/post/2025-02-07-benchmarking-dom-reconciliation.md",
         "content/post/2025-03-14-development-speed.md",
         "content/post/2025-03-20-ui-as-code.md",
         "content/post/2025-04-13-coming-out-of-the-shadows.md",
@@ -102,7 +115,21 @@
         "content/post/2025-07-01-archaeology-of-glitches.md",
         "content/post/2026-02-20-reactivity-for-malleability.md",
         "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
-        "content/post/2026-06-28-fully-deferred-stabilization.md"
+        "content/post/2026-06-28-fully-deferred-stabilization.md",
+        "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
+      ]
+    },
+    "/post/page/2/": {
+      "title": "post",
+      "layers": [],
+      "kind": "section",
+      "source": null,
+      "headings": [],
+      "outputPath": "/post/page/2/index.html",
+      "output": "sha256-326344d421003cc4f7529c8da16484867a6d33a613d20d4114cff56bc21924a0",
+      "inputs": [
+        "#template",
+        "content/post/2025-02-07-benchmarking-dom-reconciliation.md"
       ]
     },
     "/wip/": {
@@ -212,6 +239,85 @@
         "content/term/unavailable-value.md"
       ]
     },
+    "/post/2026-11-30-carbon-footprint-of-human-developers/": {
+      "title": "Carbon footprint of human developers",
+      "layers": [],
+      "kind": "page",
+      "source": "content/post/2026-11-30-carbon-footprint-of-human-developers.md",
+      "headings": [
+        {
+          "id": "user",
+          "level": 2,
+          "text": "User"
+        },
+        {
+          "id": "claude",
+          "level": 2,
+          "text": "Claude"
+        },
+        {
+          "id": "carbon-per-hour-of-coding-work-human-developers-vs-ai-agents-frontier-and-flash-models",
+          "level": 1,
+          "text": "Carbon per hour of coding work: human developers vs AI agents (frontier and flash models)"
+        },
+        {
+          "id": "how-i-compared-them",
+          "level": 2,
+          "text": "How I compared them"
+        },
+        {
+          "id": "results-g-co₂e-per-one-hour-task",
+          "level": 2,
+          "text": "Results (g CO₂e per one-hour task)"
+        },
+        {
+          "id": "how-the-two-variants-you-asked-for-were-handled",
+          "level": 2,
+          "text": "How the two variants you asked for were handled"
+        },
+        {
+          "id": "what-i-take-from-it",
+          "level": 2,
+          "text": "What I take from it"
+        },
+        {
+          "id": "user-1",
+          "level": 2,
+          "text": "User"
+        },
+        {
+          "id": "claude-1",
+          "level": 2,
+          "text": "Claude"
+        },
+        {
+          "id": "how-the-curve-is-built",
+          "level": 2,
+          "text": "How the curve is built"
+        },
+        {
+          "id": "the-functional-form-id-fit",
+          "level": 2,
+          "text": "The functional form I’d fit"
+        },
+        {
+          "id": "user-2",
+          "level": 2,
+          "text": "User"
+        },
+        {
+          "id": "claude-2",
+          "level": 2,
+          "text": "Claude"
+        }
+      ],
+      "outputPath": "/post/2026-11-30-carbon-footprint-of-human-developers/index.html",
+      "output": "sha256-d31728972358eb353a98d794b0215b0320e8dce99d918db8f3547f6120bca814",
+      "inputs": [
+        "#template",
+        "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
+      ]
+    },
     "/post/2026-06-28-fully-deferred-stabilization/": {
       "title": "Bridging the gap between static and dynamic analysis through fully deferred stabilization",
       "layers": [
@@ -247,7 +353,7 @@
         }
       ],
       "outputPath": "/post/2026-06-28-fully-deferred-stabilization/index.html",
-      "output": "sha256-267ddc8fcc974f4499c36f9977611b5c8cd9a0271377e1007c54cfd0a2daa03b",
+      "output": "sha256-528abc94b2cf3860842c9035c624f97d61db327a3946470004292bc7e9fabff1",
       "inputs": [
         "#template",
         "content/post/2026-06-28-fully-deferred-stabilization.md"

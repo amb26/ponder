@@ -8,8 +8,15 @@
     <language>en</language>
     <managingEditor>amb26web@ponder.org.uk (Antranig Basman)</managingEditor>
     <webMaster>amb26web@ponder.org.uk (Antranig Basman)</webMaster>
-    <lastBuildDate>Sun, 28 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://ponder.org.uk/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Carbon footprint of human developers</title>
+      <link>https://ponder.org.uk/post/2026-11-30-carbon-footprint-of-human-developers/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate><author>amb26web@ponder.org.uk (Antranig Basman)</author>
+      <guid>https://ponder.org.uk/post/2026-11-30-carbon-footprint-of-human-developers/</guid>
+      <description>One of Clayton Lewis’ reflections on Clemens and my contribution to tomorrow’s Winter Substrates workshop , &quot;Slop as a Language Design Problem) (in print) asked about how much of our analysis would be valid if the energetic costs of running LLMs decreased greatly. This prompted me to speculate what the status quo already was with respect to carbon usage and was sobered to be told by Claude that frontier LLMs already reached energy parity with human developers at their desks some in late 2025.</description>
+    </item>
     <item>
       <title>Bridging the gap between static and dynamic analysis through fully deferred stabilization</title>
       <link>https://ponder.org.uk/post/2026-06-28-fully-deferred-stabilization/</link>
