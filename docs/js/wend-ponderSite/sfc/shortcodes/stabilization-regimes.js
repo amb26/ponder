@@ -48,7 +48,7 @@
         const order = [];
         const sources = [];
         const effects = [];
-        for (const spec of LAYOUT){
+        for (const spec of LAYOUT) {
             const cell = {
                 id: spec.id, kind: spec.kind, x: spec.x, y: spec.y,
                 deps: [...(DEPS[spec.id] ?? [])],
@@ -58,16 +58,16 @@
             };
             byId[cell.id] = cell;
             order.push(cell);
-            if (cell.kind === "source"){
+            if (cell.kind === "source") {
                 sources.push(cell.id);
-            } else if (cell.kind === "effect"){
+            } else if (cell.kind === "effect") {
                 effects.push(cell.id);
             } else {
                 /* computed — no list membership */
             }
         }
-        for (const c of order){
-            for (const dep of c.deps){ byId[dep].observers.push(c.id); }
+        for (const c of order) {
+            for (const dep of c.deps) { byId[dep].observers.push(c.id); }
         }
         computeLevels({ order, byId });
         return { order, byId, sources, effects };
@@ -79,18 +79,18 @@
      */
     const computeLevels = (g) => {
         let changed = true;
-        while (changed){
+        while (changed) {
             changed = false;
-            for (const c of g.order){
-                if (c.kind === "source"){
+            for (const c of g.order) {
+                if (c.kind === "source") {
                     /* sources are level 0 already */
                 } else {
                     let m = 0;
-                    for (const dep of c.deps){
+                    for (const dep of c.deps) {
                         const lv = g.byId[dep].level;
-                        if (lv > m){ m = lv; }
+                        if (lv > m) { m = lv; }
                     }
-                    if (m + 1 !== c.level){ c.level = m + 1; changed = true; }
+                    if (m + 1 !== c.level) { c.level = m + 1; changed = true; }
                 }
             }
         }
@@ -101,7 +101,7 @@
      * @param {Object} g - The graph to clear.
      */
     const resetGraph = (g) => {
-        for (const c of g.order){ c.state = CLEAN; }
+        for (const c of g.order) { c.state = CLEAN; }
     };
 
     /**
@@ -111,9 +111,9 @@
      */
     const markCheckFrom = (g, id) => {
         const c = g.byId[id];
-        if (c.state < CHECK){
+        if (c.state < CHECK) {
             c.state = CHECK;
-            for (const o of c.observers){ markCheckFrom(g, o); }
+            for (const o of c.observers) { markCheckFrom(g, o); }
         } else {
             /* already CacheCheck or CacheDirty — leave it */
         }
@@ -126,7 +126,7 @@
      */
     const setSource = (g, id) => {
         g.byId[id].state = DIRTY;
-        for (const o of g.byId[id].observers){ markCheckFrom(g, o); }
+        for (const o of g.byId[id].observers) { markCheckFrom(g, o); }
     };
 
     /**
@@ -140,18 +140,18 @@
      */
     const pull = (g, id, ctx, push) => {
         const c = g.byId[id];
-        if (c.state === CLEAN){
+        if (c.state === CLEAN) {
             /* already current — sharing avoids a second recompute */
         } else {
-            for (const dep of c.deps){ pull(g, dep, ctx, push); }
+            for (const dep of c.deps) { pull(g, dep, ctx, push); }
             c.state = DIRTY;                      /* shown red: executing now */
             let pulses = [];
-            if (c.kind === "source"){
+            if (c.kind === "source") {
                 /* a set source is its own current value — not a recompute */
             } else {
                 ctx.recomputes += 1;
             }
-            if (c.kind === "effect"){
+            if (c.kind === "effect") {
                 ctx.fired += 1;
                 pulses = [c.id];
             }
@@ -173,7 +173,7 @@
      */
     const snap = (g, extra) => {
         const fills = {};
-        for (const c of g.order){ fills[c.id] = c.state; }
+        for (const c of g.order) { fills[c.id] = c.state; }
         const base = { fills, pulses:[], label:"", sub:"", recomputes:0, fired:0, hold:480, trigger:false, analysis:false };
         return { ...base, ...extra };
     };
@@ -199,8 +199,8 @@
         ctx.label = "idle"; ctx.sub = "graph clean";
         push({ hold:1000 });
 
-        if (kind === "immediate"){
-            for (const sid of g.sources){
+        if (kind === "immediate") {
+            for (const sid of g.sources) {
                 ctx.label = `update ${sid}()`;
                 ctx.sub = "eager — the set notifies effects on this stack";
                 push({ trigger:true, hold:1150 });
@@ -208,7 +208,7 @@
                 ctx.label = `set ${sid} → cascade`;
                 ctx.sub = "mark stale, then recompute synchronously";
                 push({ hold:560 });
-                for (const eid of g.effects){ pull(g, eid, ctx, push); }
+                for (const eid of g.effects) { pull(g, eid, ctx, push); }
                 ctx.sub = "effects issued";
                 push({ hold:600 });
             }
@@ -216,8 +216,8 @@
             ctx.sub = `effects fired ${ctx.fired}× · no analysis point`;
             push({ hold:1500 });
 
-        } else if (kind === "deferred"){
-            for (const sid of g.sources){
+        } else if (kind === "deferred") {
+            for (const sid of g.sources) {
                 ctx.label = `update ${sid}()`;
                 ctx.sub = "mark stale only — no recompute";
                 push({ trigger:true, hold:820 });
@@ -230,7 +230,7 @@
             ctx.label = "stabilize()";
             ctx.sub = "walk the effect queue, one at a time";
             push({ trigger:true, hold:1150 });
-            for (const eid of g.effects){
+            for (const eid of g.effects) {
                 ctx.label = `stabilize(): ${eid}`;
                 pull(g, eid, ctx, push);
                 ctx.sub = `${eid} current`;
@@ -241,7 +241,7 @@
             push({ hold:1500 });
 
         } else {
-            for (const sid of g.sources){
+            for (const sid of g.sources) {
                 ctx.label = `update ${sid}()`;
                 ctx.sub = "mark stale only — no recompute";
                 push({ trigger:true, hold:820 });
@@ -255,17 +255,17 @@
             ctx.sub = "breadth-first, level by level, up to the fringe";
             push({ trigger:true, hold:1150 });
 
-            for (const sid of g.sources){ g.byId[sid].state = CLEAN; }
+            for (const sid of g.sources) { g.byId[sid].state = CLEAN; }
             ctx.sub = "sources current";
             push({ hold:520 });
 
-            for (const level of [1, 2, 3]){
+            for (const level of [1, 2, 3]) {
                 const layer = g.order.filter((c) => c.kind !== "effect" && c.level === level && c.state !== CLEAN);
-                for (const c of layer){ c.state = DIRTY; ctx.recomputes += 1; }
+                for (const c of layer) { c.state = DIRTY; ctx.recomputes += 1; }
                 ctx.label = "stabilize(NonEffects)";
                 ctx.sub = `recompute layer ${level} together`;
                 push({ hold:700, recomputes:ctx.recomputes });
-                for (const c of layer){ c.state = CLEAN; }
+                for (const c of layer) { c.state = CLEAN; }
             }
 
             ctx.label = "analysis point";
@@ -276,14 +276,14 @@
             ctx.sub = "issue the three effects";
             push({ trigger:true, hold:1000 });
             const pulses = [];
-            for (const eid of g.effects){
+            for (const eid of g.effects) {
                 g.byId[eid].state = DIRTY;
                 ctx.recomputes += 1; ctx.fired += 1;
                 pulses.push(eid);
             }
             ctx.sub = "effects issued together";
             push({ pulses, hold:760, recomputes:ctx.recomputes, fired:ctx.fired });
-            for (const eid of g.effects){ g.byId[eid].state = CLEAN; }
+            for (const eid of g.effects) { g.byId[eid].state = CLEAN; }
             ctx.label = "settled";
             ctx.sub = "each node recomputed once · fired after inspection";
             push({ hold:1500 });
@@ -305,7 +305,7 @@
      */
     const svgEl = (tag, attrs = {}) => {
         const el = document.createElementNS(SVGNS, tag);
-        for (const [k, v] of Object.entries(attrs)){ el.setAttribute(k, v); }
+        for (const [k, v] of Object.entries(attrs)) { el.setAttribute(k, v); }
         return el;
     };
 
@@ -480,7 +480,7 @@
                 const hot = frame.fills[ed.from] === DIRTY || frame.fills[ed.to] === DIRTY;
                 ed.el.classList.toggle("hot", hot);
             }
-            const {phase, sub, rc, fr} = this.#refs;
+            const {phase, sub} = this.#refs;
             phase.textContent = frame.label;
             sub.textContent = frame.sub;
             phase.classList.toggle("is-trigger", frame.trigger);
@@ -592,12 +592,12 @@
      */
     const boot = function (stage) {
         const panels = [];
-        for (const meta of META){
+        for (const meta of META) {
             const graph = buildGraph();
             const frames = simulate(graph, meta.kind);
             const panel = new Panel(graph, meta);
             let acc = 0;
-            for (const f of frames){ panel.starts.push(acc); acc += f.hold; }
+            for (const f of frames) { panel.starts.push(acc); acc += f.hold; }
             panel.frames = frames;
             panel.total = acc;
             panel.setFrameCount(frames.length);
@@ -618,8 +618,8 @@
          */
         const frameIndexAt = (starts, t) => {
             let idx = 0;
-            for (let i = 0; i < starts.length; i++){
-                if (starts[i] <= t){ idx = i; }
+            for (let i = 0; i < starts.length; i++) {
+                if (starts[i] <= t) { idx = i; }
             }
             return idx;
         };
@@ -632,15 +632,15 @@
         const loop = (now) => {
             t0 ??= now;
             const t = (now - t0) % CYCLE;
-            for (const panel of panels){
+            for (const panel of panels) {
                 const idx = panel.manual ? panel.sliderIndex() : frameIndexAt(panel.starts, t);
-                if (idx !== panel.lastIdx){
+                if (idx !== panel.lastIdx) {
                     const frame = panel.frames[idx];
                     panel.render(frame);
-                    if (idx > panel.lastIdx && frame.pulses.length > 0 && !REDUCE){
-                        for (const pid of frame.pulses){ panel.addPulse(pid, now); }
+                    if (idx > panel.lastIdx && frame.pulses.length > 0 && !REDUCE) {
+                        for (const pid of frame.pulses) { panel.addPulse(pid, now); }
                     }
-                    if (!panel.manual){ panel.syncSlider(idx); }
+                    if (!panel.manual) { panel.syncSlider(idx); }
                     panel.lastIdx = idx;
                 }
                 panel.updatePulses(now);
