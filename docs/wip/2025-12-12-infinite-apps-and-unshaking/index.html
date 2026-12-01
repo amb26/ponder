@@ -1,68 +1,298 @@
-<!DOCTYPE html><html lang="en" itemtype="http://schema.org/WebPage" itemscope fluid-site-root="../../"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"><title>Infinite Apps, Asynchrony and Tree Unshaking - Antranig Basman</title><meta content="This has been a period of consolidation since pushing on demos of Infusion 6 for the Substrates 2025 workshop and my 2025 Live incurred a good amount of technical debt. Lots of de…" name="description"><meta content="Antranig Basman" name="author"><meta content="Infinite Apps, Asynchrony and Tree Unshaking" property="og:title"><meta content="This has been a period of consolidation since pushing on demos of Infusion 6 for the Substrates 2025 workshop and my 2025 Live incurred a good amount of technical debt. Lots of de…" property="og:description"><meta content="https://ponder.org.uk/img/pond.jpg" property="og:image"><meta content="https://ponder.org.uk/wip/2025-12-12-infinite-apps-and-unshaking/" property="og:url"><meta content="website" property="og:type"><meta content="Antranig Basman" property="og:site_name"><link href="../../img/favicon.ico" type="image/x-icon" rel="icon"><meta content="Infusion 6" name="generator"><link title="Antranig Basman" href="https://ponder.org.uk/index.xml" type="application/rss+xml" rel="alternate"><link href="../../fontawesome/css/all.min.css" rel="stylesheet"><link href="../../css/beautifulWend-base.css" rel="stylesheet"><link href="../../css/main.css" rel="stylesheet"><link href="../../css/highlight.min.css" rel="stylesheet"><link href="../../css/codeblock.css" rel="stylesheet"><link href="../../css/beautifulWend.css" rel="stylesheet"><link href="../../css/ponder.css" rel="stylesheet"><script fluid-hydrated="provenance" id="fluid-provenance" type="application/fluid-provenance+json">{"version":1,"repo":"amb26/ponder","branch":"main","trace":"../../fluid-trace.json","previewWorker":"../../wend-preview-sw.js","page":"/wip/2025-12-12-infinite-apps-and-unshaking/","model":"index.model.json","migration":{"framework":{"root":"../../js/infusion-6/","files":["src/framework/core/js/FluidCore.js","src/framework/core/js/FluidSignals.js","src/framework/core/js/Fluid.js","src/framework/core/js/FluidModules.js","src/framework/core/js/FluidIL.js","src/framework/core/js/FluidView.js","src/framework/core/js/FluidPTF.js","src/framework/core/js/template-parser.js","src/framework/core/js/FluidView-browser.js"]},"modules":{"wend":"../../js/wend-wend/","beautifulWend":"../../js/wend-beautifulWend/","ponderSite":"../../js/wend-ponderSite/","wendWidgets":"../../sfc/"},"siteImports":["%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue","%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue","%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue","%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue","%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue","%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue","%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue","%beautifulWend/adapt/katex/beautifulWend-document-katex.vue","%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue","%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue","%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue","%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue","%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue","%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue","%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue","%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue","%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue","%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue","%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue","%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue","%beautifulWend/sfc/i18n/beautifulWend-i18n.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue","%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue","%beautifulWend/sfc/kinds/beautifulWend-type-page.vue","%beautifulWend/sfc/kinds/beautifulWend-type-post.vue","%beautifulWend/sfc/beautifulWend-comments-giscus.vue","%wend/sfc/wend-alias.vue","%wend/sfc/wend-content.vue","%beautifulWend/sfc/beautifulWend-document.vue","%beautifulWend/sfc/beautifulWend-footer.vue","%beautifulWend/sfc/beautifulWend-header-bigimg.vue","%beautifulWend/sfc/beautifulWend-header-home.vue","%beautifulWend/sfc/beautifulWend-header-page.vue","%beautifulWend/sfc/beautifulWend-header-post.vue","%beautifulWend/sfc/beautifulWend-header.vue","%beautifulWend/sfc/beautifulWend-head.vue","%beautifulWend/sfc/beautifulWend-listPager.vue","%beautifulWend/sfc/beautifulWend-main-home.vue","%beautifulWend/sfc/beautifulWend-main-list.vue","%beautifulWend/sfc/beautifulWend-main-notFound.vue","%beautifulWend/sfc/beautifulWend-main-single.vue","%beautifulWend/sfc/beautifulWend-main-terms.vue","%beautifulWend/sfc/beautifulWend-main.vue","%beautifulWend/sfc/beautifulWend-mediaIcons.vue","%beautifulWend/sfc/beautifulWend-mediaIcon.vue","%beautifulWend/sfc/beautifulWend-navbar.vue","%beautifulWend/sfc/beautifulWend-navItem-leaf.vue","%beautifulWend/sfc/beautifulWend-navItem-parent.vue","%beautifulWend/sfc/beautifulWend-navItem.vue","%beautifulWend/sfc/beautifulWend-pageMeta.vue","%beautifulWend/sfc/beautifulWend-pager.vue","%beautifulWend/sfc/beautifulWend-postMeta.vue","%beautifulWend/sfc/beautifulWend-postPreview.vue","%beautifulWend/sfc/beautifulWend-relatedPosts.vue","%wend/sfc/wend-scriptTag.vue","%beautifulWend/sfc/beautifulWend-shareLinks.vue","%beautifulWend/sfc/beautifulWend-site.vue","%wend/sfc/wend-stylesheetTag.vue","%beautifulWend/sfc/beautifulWend-tags.vue","%beautifulWend/sfc/beautifulWend-termPanel.vue","%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue","%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue","%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue","%infusion-6/src/components/sfc/fluid-liveExample.vue"],"pageBoot":"../../js/wend-wend/js/pageBoot.js","root":"beautifulWend.site"},"framing":[{"path":"wend/override/beautifulWend/sfc/beautifulWend-footer.vue","kind":"sfc","layer":"beautifulWend.footer","label":"Footer","hash":"sha256-b6e6b8f45ec913f2a9bf5769abe76ec093396dd69d1691fb4d664bc920bd3161","origin":"../../js/wend-beautifulWend/sfc/beautifulWend-footer.vue"},{"path":"wend/override/beautifulWend/sfc/beautifulWend-navbar.vue","kind":"sfc","layer":"beautifulWend.navbar","label":"Navigation bar","hash":"sha256-935ea324f6556ff200175a1942ae05a8ecc2da96b49f0be278c3e02609b38f9c","origin":"../../js/wend-beautifulWend/sfc/beautifulWend-navbar.vue"},{"path":"wend.json","kind":"patch","label":"Site configuration","hash":"sha256-03d74da6e8d126377aab1c5a2e68eaf2cc7d3efbf713ce5df718f673141828cf"}],"source":{"path":"content/wip/2025-12-12-infinite-apps-and-unshaking.md","hash":"sha256-f8c305062acf8db77753a1776f33fe5a45972e07b7f60e866e2e64e6bd5c3c85"},"blocks":[{"selector":"[data-fluid-block=\"markdown\"]","kind":"markdown","key":"content/wip/2025-12-12-infinite-apps-and-unshaking.md#body","layers":["wend.content"]}],"renderers":{"markdown":{"scripts":["../../js/fluid-markdown/markdown-it-14.3.3.js","../../js/fluid-markdown/markdown-it-attrs-5.0.1.js","../../js/fluid-markdown/markdown-it-footnote-4.0.0.js","../../js/fluid-markdown/markdown-it-deflist-4.0.0.js","../../js/fluid-markdown/highlight-fa7fed3307d5.js","../../js/fluid-markdown/katex-28b0123ad292.js","../../js/fluid-markdown/wend-markdown-1.3.0.js"],"global":"wendMarkdown"}},"widgets":{"dir":"static/sfc","layers":[]},"images":{"dir":"static/img"}}</script></head><body class="wip"><nav class="navbar navbar-default navbar-fixed-top navbar-custom"><div class="container-fluid"><div class="navbar-ponder"><a href="../../" class="navbar-ponder-brand">Antranig Basman</a><button aria-controls="main-navbar" popovertarget="main-navbar" type="button" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><svg xmlns="http://www.w3.org/2000/svg" stroke="#888" viewBox="0 0 24 24" height="36" width="36"><path stroke-linecap="round" stroke-width="1.5" d="M20 7L4 7" /><path stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12" /><path stroke-linecap="round" stroke-width="1.5" d="M20 17L4 17" /></svg></button><div popover="" id="main-navbar" class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="../../post" title="Posts">Posts</a></li><li><a href="../../wip" title="WiP">WiP</a></li><li><a href="../../page/about/" title="About">About</a></li><li class="navlinks-container"><a href="../../docs" class="navlinks-parent">Docs</a><div class="navlinks-children"><a href="../../docs/fluid-signals">Fluid Signals</a><a href="../../docs/fluid-integration-language">Fluid Integration Language</a><a href="../../docs/fluid-view">Fluid View</a><a href="../../docs/fluid-ptf">Fluid PTF</a><a href="../../docs/fluid-tldraw">Fluid tldraw integration</a><a href="../../docs/wend">wend</a></div></li><li><a href="../../communities" title="Communities">Communities</a></li><li><a href="../../projects" title="Projects">Projects</a></li><li><a href="../../term" title="Terms">Terms</a></li></ul></div></div></div></nav><header class="header-section"><div class="intro-header no-img"><div class="container"><div class="header-row"><div class="wip-heading ponder-heading"><h1 class="ponder-title">Infinite Apps, Asynchrony and Tree Unshaking</h1><hr class="small"></div></div></div></div></header><div role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><article role="main" class="blog-post"><div data-fluid-block="markdown"><p>This has been a period of consolidation since pushing on demos of Infusion 6 for the
+<!DOCTYPE html><html lang="en" itemtype="http://schema.org/WebPage" itemscope fluid-site-root="../../"><head><meta charset="utf-8"
+><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"
+><title>Infinite Apps, Asynchrony and Tree Unshaking - Antranig Basman</title
+><meta content="This has been a period of consolidation since pushing on demos of Infusion 6 for the Substrates 2025 workshop and my 2025 Live incurred a good amount of technical debt. Lots of de…" name="description"
+><meta content="Antranig Basman" name="author"
+><meta content="Infinite Apps, Asynchrony and Tree Unshaking" property="og:title"
+><meta content="This has been a period of consolidation since pushing on demos of Infusion 6 for the Substrates 2025 workshop and my 2025 Live incurred a good amount of technical debt. Lots of de…" property="og:description"
+><meta content="https://ponder.org.uk/img/pond.jpg" property="og:image"
+><meta content="https://ponder.org.uk/wip/2025-12-12-infinite-apps-and-unshaking/" property="og:url"
+><meta content="website" property="og:type"
+><meta content="Antranig Basman" property="og:site_name"
+><link href="../../img/favicon.ico" type="image/x-icon" rel="icon"
+><meta content="Infusion 6" name="generator"
+><link title="Antranig Basman" href="https://ponder.org.uk/index.xml" type="application/rss+xml" rel="alternate"
+><link href="../../fontawesome/css/all.min.css" rel="stylesheet"
+><link href="../../css/beautifulWend-base.css" rel="stylesheet"
+><link href="../../css/main.css" rel="stylesheet"
+><link href="../../css/highlight.min.css" rel="stylesheet"
+><link href="../../css/codeblock.css" rel="stylesheet"
+><link href="../../css/beautifulWend.css" rel="stylesheet"
+><link href="../../css/ponder.css" rel="stylesheet"
+><script fluid-hydrated="provenance" id="fluid-provenance" type="application/fluid-provenance+json">
+{
+ "version": 1,
+ "repo": "amb26/ponder",
+ "branch": "main",
+ "trace": "../../fluid-trace.json",
+ "previewWorker": "../../wend-preview-sw.js",
+ "page": "/wip/2025-12-12-infinite-apps-and-unshaking/",
+ "model": "index.model.json",
+ "migration": {
+  "framework": {
+   "root": "../../js/infusion-6/",
+   "files": [
+    "src/framework/core/js/FluidCore.js",
+    "src/framework/core/js/FluidSignals.js",
+    "src/framework/core/js/Fluid.js",
+    "src/framework/core/js/FluidModules.js",
+    "src/framework/core/js/FluidIL.js",
+    "src/framework/core/js/FluidView.js",
+    "src/framework/core/js/FluidPTF.js",
+    "src/framework/core/js/template-parser.js",
+    "src/framework/core/js/FluidView-browser.js"
+   ]
+  },
+  "modules": {
+   "wend": "../../js/wend-wend/",
+   "beautifulWend": "../../js/wend-beautifulWend/",
+   "ponderSite": "../../js/wend-ponderSite/",
+   "wendWidgets": "../../sfc/"
+  },
+  "siteImports": [
+   "%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue",
+   "%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue",
+   "%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue",
+   "%beautifulWend/adapt/katex/beautifulWend-document-katex.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue",
+   "%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue",
+   "%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue",
+   "%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue",
+   "%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue",
+   "%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue",
+   "%beautifulWend/sfc/i18n/beautifulWend-i18n.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-type-page.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-type-post.vue",
+   "%beautifulWend/sfc/beautifulWend-comments-giscus.vue",
+   "%wend/sfc/wend-alias.vue",
+   "%wend/sfc/wend-content.vue",
+   "%beautifulWend/sfc/beautifulWend-document.vue",
+   "%beautifulWend/sfc/beautifulWend-footer.vue",
+   "%beautifulWend/sfc/beautifulWend-header-bigimg.vue",
+   "%beautifulWend/sfc/beautifulWend-header-home.vue",
+   "%beautifulWend/sfc/beautifulWend-header-page.vue",
+   "%beautifulWend/sfc/beautifulWend-header-post.vue",
+   "%beautifulWend/sfc/beautifulWend-header.vue",
+   "%beautifulWend/sfc/beautifulWend-head.vue",
+   "%beautifulWend/sfc/beautifulWend-listPager.vue",
+   "%beautifulWend/sfc/beautifulWend-main-home.vue",
+   "%beautifulWend/sfc/beautifulWend-main-list.vue",
+   "%beautifulWend/sfc/beautifulWend-main-notFound.vue",
+   "%beautifulWend/sfc/beautifulWend-main-single.vue",
+   "%beautifulWend/sfc/beautifulWend-main-terms.vue",
+   "%beautifulWend/sfc/beautifulWend-main.vue",
+   "%beautifulWend/sfc/beautifulWend-mediaIcons.vue",
+   "%beautifulWend/sfc/beautifulWend-mediaIcon.vue",
+   "%beautifulWend/sfc/beautifulWend-navbar.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem-leaf.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem-parent.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem.vue",
+   "%beautifulWend/sfc/beautifulWend-pageMeta.vue",
+   "%beautifulWend/sfc/beautifulWend-pager.vue",
+   "%beautifulWend/sfc/beautifulWend-postMeta.vue",
+   "%beautifulWend/sfc/beautifulWend-postPreview.vue",
+   "%beautifulWend/sfc/beautifulWend-relatedPosts.vue",
+   "%wend/sfc/wend-scriptTag.vue",
+   "%beautifulWend/sfc/beautifulWend-shareLinks.vue",
+   "%beautifulWend/sfc/beautifulWend-site.vue",
+   "%wend/sfc/wend-stylesheetTag.vue",
+   "%beautifulWend/sfc/beautifulWend-tags.vue",
+   "%beautifulWend/sfc/beautifulWend-termPanel.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue",
+   "%infusion-6/src/components/sfc/fluid-liveExample.vue"
+  ],
+  "pageBoot": "../../js/wend-wend/js/pageBoot.js",
+  "root": "beautifulWend.site"
+ },
+ "framing": [
+  {
+   "path": "wend/override/beautifulWend/sfc/beautifulWend-footer.vue",
+   "kind": "sfc",
+   "layer": "beautifulWend.footer",
+   "label": "Footer",
+   "hash": "sha256-fdce27b81c8e84b5fc0c94824f8dc90880608dc779ee3167ad7d93c7721d6500",
+   "origin": "../../js/wend-beautifulWend/sfc/beautifulWend-footer.vue"
+  },
+  {
+   "path": "wend/override/beautifulWend/sfc/beautifulWend-navbar.vue",
+   "kind": "sfc",
+   "layer": "beautifulWend.navbar",
+   "label": "Navigation bar",
+   "hash": "sha256-b7cd8d37b0b60e8a0d54aa2367262f43c86c0637c92dee30400dd3ae4cab61d5",
+   "origin": "../../js/wend-beautifulWend/sfc/beautifulWend-navbar.vue"
+  },
+  {
+   "path": "wend.json",
+   "kind": "patch",
+   "label": "Site configuration",
+   "hash": "sha256-03d74da6e8d126377aab1c5a2e68eaf2cc7d3efbf713ce5df718f673141828cf"
+  }
+ ],
+ "renderers": {
+  "markdown": {
+   "scripts": [
+    "../../js/fluid-markdown/markdown-it-14.3.3.js",
+    "../../js/fluid-markdown/markdown-it-attrs-5.0.1.js",
+    "../../js/fluid-markdown/markdown-it-footnote-4.0.0.js",
+    "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
+    "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
+    "../../js/fluid-markdown/katex-28b0123ad292.js",
+    "../../js/fluid-markdown/wend-markdown-1.4.3.js",
+    "../../js/fluid-markdown/wend-pages-1.4.3.js"
+   ],
+   "global": "wendMarkdown"
+  },
+  "pages": {
+   "global": "wendPages",
+   "yaml": "../../js/fluid-markdown/yaml-2.9.1/index.js"
+  }
+ },
+ "source": {
+  "path": "content/wip/2025-12-12-infinite-apps-and-unshaking.md",
+  "hash": "sha256-f8c305062acf8db77753a1776f33fe5a45972e07b7f60e866e2e64e6bd5c3c85"
+ },
+ "blocks": [
+  {
+   "selector": "[data-fluid-block=\"markdown\"]",
+   "kind": "markdown",
+   "key": "content/wip/2025-12-12-infinite-apps-and-unshaking.md#body",
+   "layers": [
+    "wend.content"
+   ]
+  }
+ ],
+ "widgets": {
+  "dir": "static/sfc",
+  "layers": []
+ },
+ "images": {
+  "dir": "static/img"
+ }
+}
+</script
+></head
+><body class="wip"><nav class="navbar navbar-default navbar-fixed-top navbar-custom"><div class="container-fluid"><div class="navbar-ponder"><a href="../../" class="navbar-ponder-brand">Antranig Basman</a><button aria-controls="main-navbar" popovertarget="main-navbar" type="button" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><svg xmlns="http://www.w3.org/2000/svg" stroke="#888" viewBox="0 0 24 24" height="36" width="36"><path stroke-linecap="round" stroke-width="1.5" d="M20 7L4 7" /><path stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12" /><path stroke-linecap="round" stroke-width="1.5" d="M20 17L4 17" /></svg
+></button><div popover="" id="main-navbar" class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="../../post" title="Posts">Posts</a></li
+><li><a href="../../wip" title="WiP">WiP</a></li
+><li><a href="../../page/about/" title="About">About</a></li
+><li class="navlinks-container"><a href="../../docs" class="navlinks-parent">Docs</a><div class="navlinks-children"><a href="../../docs/fluid-signals">Fluid Signals</a><a href="../../docs/fluid-integration-language">Fluid Integration Language</a><a href="../../docs/fluid-view">Fluid View</a><a href="../../docs/fluid-ptf">Fluid PTF</a><a href="../../docs/fluid-tldraw">Fluid tldraw integration</a><a href="../../docs/wend">wend</a></div
+></li
+><li><a href="../../communities" title="Communities">Communities</a></li
+><li><a href="../../projects" title="Projects">Projects</a></li
+><li><a href="../../term" title="Terms">Terms</a></li
+></ul
+></div
+></div
+></div
+></nav
+><header class="header-section"><div class="intro-header no-img"><div class="container"><div class="header-row"><div class="wip-heading ponder-heading"><h1 class="ponder-title">Infinite Apps, Asynchrony and Tree Unshaking</h1
+><hr class="small"
+></div
+></div
+></div
+></div
+></header
+><div role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><article role="main" class="blog-post"><div data-fluid-block="markdown"><p>This has been a period of consolidation since pushing on demos of Infusion 6 for the
 <a href="https://2025.programming-conference.org/home/substrates-2025">Substrates 2025</a> workshop and my
 <a href="https://www.youtube.com/watch?v=ai2fbWi3kUU">2025 Live</a> incurred a good amount of technical debt.
 Lots of demo features were hacked on by banging on framework internals rather than by proper userland constructs, and the
-tidyup has proved more meaty than I imagined, with several test cases still failing for fairly fundamental reasons.</p>
+tidyup has proved more meaty than I imagined, with several test cases still failing for fairly fundamental reasons.</p
+>
 <p>However this has been a great opportunity to deliver more soundly on some of Infusion’s goals and work out more
-of the implications of its model for software’s material.</p>
-<h3 id="infinite-software"><a href="#infinite-software" aria-label="Infinite software" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Infinite software</h3>
+of the implications of its model for software’s material.</p
+>
+<h3 id="infinite-software"><a href="#infinite-software" aria-label="Infinite software" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Infinite software</h3
+>
 <p>In the summer I had a really interesting chat with
 <a href="https://www.komoroske.com/">Alex Komoroske</a> who was in the grip of the notion of <a href="https://abovethelaw.com/2025/07/how-one-1990s-browser-decision-created-big-techs-data-monopolies-and-how-we-might-finally-fix-it/">infinite software</a>,
 contrasted with “infinite apps” which are billed as the “endless custom tools tailored to every conceivable need” that our
 supercharged vehicle of LLMs is rolling out to us. He noted in his rolling <a href="https://groups.google.com/g/komoroske-updates/c/lU04FFJsFuU">Bits and bobs</a>
 journal that “Instead with infinite software, the software will melt away. It will feel like your data coming alive.”
-But how could this work, in practice?</p>
+But how could this work, in practice?</p
+>
 <p>To me, the notion of “infinite apps” suggests something a little different. Rather than an endless <em>profusion</em> of
 isolated, siloed apps<sup class="footnote-ref"><a id="fnref1" href="#fn1">[1]</a></sup>, I imagine apps which are instead <em>infinite in extent</em>, that is, uniting their users and putting them
-into communication via a continuous, catholic<sup class="footnote-ref"><a id="fnref2" href="#fn2">[2]</a></sup> substance.</p>
+into communication via a continuous, catholic<sup class="footnote-ref"><a id="fnref2" href="#fn2">[2]</a></sup> substance.</p
+>
 <p>Now an app which is infinite in extent clearly can’t be expected to load all of its code at once. This brings into
 relief a sharp preoccupation of today’s endlessly frenetic build systems, that of <a href="https://en.wikipedia.org/wiki/Tree_shaking">tree shaking</a>.
 A great virtue of the ES6 modules system is that it hugely eases the static analysis required to eliminate the delivery
 of code that designers of an app’s build have determined that the user is not going to need, and today’s build systems are expected to take
-advantage of this capability aggressively.</p>
+advantage of this capability aggressively.</p
+>
 <p>Readers of this blog with an enthusiasm for malleable software will already be wondering — this is all very well, but
 whose job is it to undo this process when a change in the user’s needs requires some of this dead code to come back again?
 It’s naturally impossible without running the build chain from the start, since the fact that the tree shaken code ever even existed
 has been ruthlessly scrubbed from the system. This pattern of “erasure as virtue” is something of course that we are well
 familiar with, even down to the execution paradigm itself where a function’s arguments on the stack are erased and replaced
 with its return value — it is a central technocratic virtue that a system keeps absolutely the minimum records it needs
-to do its job<sup class="footnote-ref"><a id="fnref3" href="#fn3">[3]</a></sup>, and one that is at the heart of user disempowerment.</p>
-<h3 id="tree-unshaking"><a href="#tree-unshaking" aria-label="Tree unshaking" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Tree unshaking</h3>
+to do its job<sup class="footnote-ref"><a id="fnref3" href="#fn3">[3]</a></sup>, and one that is at the heart of user disempowerment.</p
+>
+<h3 id="tree-unshaking"><a href="#tree-unshaking" aria-label="Tree unshaking" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Tree unshaking</h3
+>
 <p>When the user desires the system to adapt, it needs to gracefully and in-place go through a process of <em>tree unshaking</em> —
 locating and loading code that a previous analysis considered “dead”, or perhaps which the original designer never considered
 relevant at all, and perhaps in the middle of a user gesture (event handler) which invokes the adaptation — or more sharply,
-the system may only discover the need for adaptation partway through the process of constructing a component.</p>
+the system may only discover the need for adaptation partway through the process of constructing a component.</p
+>
 <p>This was a topic of the <a href="https://chee.party/2025/w30/">memorable conversation</a> I had with the lovely <a href="https://chee.party/">Rabbits</a> as we stood at the
-corner of the Old Street roundabout until midnight …</p>
+corner of the Old Street roundabout until midnight …</p
+>
 <p>Things brings into scope a great mesh of issues related to how execution and construction needs to be structured
 in a malleable system. In my 2025 <a href="../../post/2025-06-03-substrates-vision#errors-and-asynchrony">substrates vision</a> I refer
 to Bob Nystrom’s insightful <a href="https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/">What Color is Your Function</a>
 story of how asynchrony, in our current paradigm, is a viral and disruptive issue in a way that is inconsistent with malleable
 software values. The user should not be troubled by the issue of whether a piece of data or implementation is available
-in the current app’s image via a synchronous function call or needs to be unshaken or loaded from somewhere.</p>
+in the current app’s image via a synchronous function call or needs to be unshaken or loaded from somewhere.</p
+>
 <p>These days JavaScript’s <code>async/await</code> construct closes up a lot of the syntactic gap between synchronous and asynchronous
 availability, but as Bob points out, imperfectly. And the ergonomics are not in our favour — whilst the stack is a
 <a href="../../term/divergence">divergent</a> construct, it’s usually our main source of explanation as developers as to why the
-system is in a particular state, which an asynchronous activity largely erases.</p>
-<h3 id="asynchronous-and-partial-construction"><a href="#asynchronous-and-partial-construction" aria-label="Asynchronous and partial construction" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Asynchronous and partial construction</h3>
+system is in a particular state, which an asynchronous activity largely erases.</p
+>
+<h3 id="asynchronous-and-partial-construction"><a href="#asynchronous-and-partial-construction" aria-label="Asynchronous and partial construction" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Asynchronous and partial construction</h3
+>
 <p>Our dominant paradigms (functional, object-oriented,
 procedural, what-have-you) do not permit construction to be interrupted by an asynchronous activity. In a
 <a href="https://fluidproject.atlassian.net/wiki/spaces/fluid/pages/11607547/On+The+End+of+TIME+and+BEING#OnTheEndofTIMEandBEING-TheObject-OrientedTheorist'sHiddenAxiomofAtomicDelivery:">ranty 2014 wiki posting</a>
 which I’m otherwise embarrassed by, I try to uncover this hidden axiom underlying the workflow through which subobjects or subcomponents are expected to be
 instantiated and delivered to their parents. All of their prerequisites are expected to be met before construction
 begins, and they are expected to be delivered to their parents fully constructed when the function returns. Neither
-of these expectations are compatible with the goals of malleable software.</p>
+of these expectations are compatible with the goals of malleable software.</p
+>
 <p>I think that reactive programming paradigms, which are becoming increasingly popular, offer an attractive way
 out of these problems, but only if they are improved substantially by increasing the forgivingness of their
 constructs, and increasing their explanatory power about their workflow, at the same time as we start to work
-with increasingly short call stacks and increasing agnosticism about whether operations are asynchronous.</p>
-<h3 id="signals-from-selectors"><a href="#signals-from-selectors" aria-label="Signals from selectors" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Signals from selectors</h3>
-<p>So what have I managed to do about this?</p>
+with increasingly short call stacks and increasing agnosticism about whether operations are asynchronous.</p
+>
+<h3 id="signals-from-selectors"><a href="#signals-from-selectors" aria-label="Signals from selectors" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Signals from selectors</h3
+>
+<p>So what have I managed to do about this?</p
+>
 <p>A significant painpoint in the implementation of my <a href="https://codestrates.projects.cavi.au.dk/">Codestrates</a>-like in-browser IDE related to the moment of construction
 of the editor pane for a particular layer. The requirements of this editor (in Infusion, the layers it needs to load for its own implementation)
 can’t be known in advance since they are content and context-dependent, yet the user expects it to appear directly and become focused in response to a mouse click.
 This was one of the sites where my summer demo banged horribly on framework internals and also was not even
-prepared for the discipline of asynchronous layer discovery and loading. Now, this site looks like this:</p>
+prepared for the discipline of asynchronous layer discovery and loading. Now, this site looks like this:</p
+>
 <pre><code class="hljs cs">    editorHolderForLayer: {
         $method: {
             func: <span class="hljs-keyword">async</span> (editorsPane, layerName) =&gt; {
@@ -75,82 +305,137 @@ prepared for the discipline of asynchronous layer discovery and loading. Now, th
             args: [<span class="hljs-string">"{editorsPane}"</span>, <span class="hljs-string">"{0}:layerName"</span>]
         }
     },
-</code></pre>
+</code></pre
+>
 <p>You can go through the interaction which passes through this site by opening up the <a href="https://fluid-project.github.io/infusion-6/demo/todo-list-sfc/">simple SFC Todo List demo</a>,
-pressing the Edit button at the top right, and then double clicking on, say, the pale blue <code>fluid.demos.todoApp</code> layer at the top.</p>
+pressing the Edit button at the top right, and then double clicking on, say, the pale blue <code>fluid.demos.todoApp</code> layer at the top.</p
+>
 <p>The code knows that it expects some kind of <code>fluid.editor</code> to be instantiated below a node (<code>editorsPane</code>) in the substrate tree,
 but it can’t know exactly when or what its type or address is going to be. However, it knows that when it does construct, it
 is going to be the one whose <code>layerName</code> matches the one that was clicked on. The new construct <code>fluid.liveQueryILSelector</code> is
 strongly analogous with live selector queries that we are familiar with in jQuery-era DOM manipulation, only in this
 case it returns a signal for a component, which will produce an <em>available value</em> when the reactive graph that it addresses has settled.
-We can then directly gear this into an <code>await</code>able <code>Promise</code> by passing it through <code>fluid.signalToPromise</code>.</p>
+We can then directly gear this into an <code>await</code>able <code>Promise</code> by passing it through <code>fluid.signalToPromise</code>.</p
+>
 <p>I’m pretty pleased with the improvement here and it also seems to have resolved a nasty race condition which would
 sometimes observe when loading the IDE. Whilst in plain JavaScript it is somewhat clunky, I find it fairly readable and
-feel it could plausibly be “sugared away” into a future <a href="../../term/integration-domain">integration language</a>.</p>
-<h3 id="anticipatory-construction"><a href="#anticipatory-construction" aria-label="Anticipatory construction" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Anticipatory construction</h3>
+feel it could plausibly be “sugared away” into a future <a href="../../term/integration-domain">integration language</a>.</p
+>
+<h3 id="anticipatory-construction"><a href="#anticipatory-construction" aria-label="Anticipatory construction" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Anticipatory construction</h3
+>
 <p>Another improvement I’ve made in this period is to relax a central dogma that I’d subscribed to after bad experiences in “old Infusion”, that
 one should refuse to even start to instatiate a component until all of its layers are defined. In old Infusion, there
 were some bad ergonomics related to a layer whose definition was completely missing being treated as equivalent
 to an empty layer, meaning that typos in layer names were hard to diagnose. But since Infusion 6 is a fully
 reactive system with a notion of <a href="../../term/unavailable-value">unavailable values</a>,
 we can now distinguish between a value which is permanently missing as a result of misconfiguration, and one which is
-temporarily missing because it depends on I/O which has not completed yet.</p>
+temporarily missing because it depends on I/O which has not completed yet.</p
+>
 <p>In several situations, for example when implementing SSR, it became necessary to know what DOM node, and hence
 which document, a component was bound to, before knowing anything
 about it at all other than that it was a view component. It became clear that the system needed to be able to make
 progress on the layer merging algorithm as soon as any information was available, whilst at the same time marking the overall
-component value as unavailable until all of its layers were loaded.</p>
-<h3 id="mapping-the-infinite-world"><a href="#mapping-the-infinite-world" aria-label="Mapping the infinite world" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Mapping the infinite world</h3>
+component value as unavailable until all of its layers were loaded.</p
+>
+<h3 id="mapping-the-infinite-world"><a href="#mapping-the-infinite-world" aria-label="Mapping the infinite world" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Mapping the infinite world</h3
+>
 <p>Another crucial improvement during this period is allowing layers which have already loaded to map the space of
 other layers which might potentially load if their names are demanded, using an  <code>$importMap</code> construct, inspired
-by the similarly named highly useful ES6 feature<sup class="footnote-ref"><a id="fnref4" href="#fn4">[4]</a></sup>. This definition of an import map attached to a layer definition</p>
+by the similarly named highly useful ES6 feature<sup class="footnote-ref"><a id="fnref4" href="#fn4">[4]</a></sup>. This definition of an import map attached to a layer definition</p
+>
 <pre><code class="hljs perl">fluid.def(<span class="hljs-string">"fluid.edit"</span>, {
     <span class="hljs-variable">$layers</span>: <span class="hljs-string">"fluid.viewComponent"</span>,
     <span class="hljs-variable">$importMap</span>: {
         <span class="hljs-string">"fluid.fullPageEditor"</span>: <span class="hljs-string">"<span class="hljs-variable">%fluid</span>-edit/sfc/fluid-fullPageEditor.vue"</span>
     },
     <span class="hljs-string">``</span><span class="hljs-string">`
-</span></code></pre>
+</span></code></pre
+>
 <p>will ensure that when a component with the <code>fluid.edit</code> layer enters the substrate, the definition of layer <code>fluid.fullPageEditor</code>
-will become resolvable for a further component with that layer which starts to instantiate<sup class="footnote-ref"><a id="fnref5" href="#fn5">[5]</a></sup>.</p>
+will become resolvable for a further component with that layer which starts to instantiate<sup class="footnote-ref"><a id="fnref5" href="#fn5">[5]</a></sup>.</p
+>
 <p>This definition collaborates with a <em>module definition</em> for <code>fluid-edit</code> which establishes a related family of
 strategies for resolving layer definitions, perhaps via HTTP, local storage or AutoMerge, etc. which definition would typically
 be made by a different substrate author. In this case, the definition is placed directly in the DOM substrate by the
-head integrator with a DOM node</p>
+head integrator with a DOM node</p
+>
 <pre><code class="hljs coffeescript">    &lt;fluid-<span class="hljs-built_in">module</span> id=<span class="hljs-string">"fluid-edit"</span> src=<span class="hljs-string">"../../src/framework/edit"</span>&gt;&lt;/fluid-<span class="hljs-built_in">module</span>&gt;
-</code></pre>
+</code></pre
+>
 <p>I’m excited that this dreamed-of alternative workflow for construction,
 anticipation of construction, and mapping the space of on-demand adaptation is already real. In another posting I will explain the complementary work I’ve done in
 making the underlying reactive primitives more explainable (being able to trace notifications back to their causes) and
 more forgiving (being able to deal with bidirectional and cyclic graphs) in the cause of infinite, or at least indefinite,
-software.</p>
-<hr class="footnotes-sep">
+software.</p
+>
+<hr class="footnotes-sep"
+>
 <section class="footnotes">
 <ol class="footnotes-list">
 <li id="fn1" class="footnote-item"><p>How I see these “infinite apps” is as a swarm of trillions of small, isolated tough steel spheres, malevolently
 fuelled by the planet-busting emissions which produced them, reminiscent of the iconic Dr. Who villain
-<a href="https://tardis.fandom.com/wiki/Toclafane">the Toclafane</a> which is apparently a possible fate of the human race. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
-</li>
-<li id="fn2" class="footnote-item"><p>OED sense 2: Universally prevalent: said e.g. of substances, actions, laws, principles, customs, conditions, etc. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
-</li>
+<a href="https://tardis.fandom.com/wiki/Toclafane">the Toclafane</a> which is apparently a possible fate of the human race. <a href="#fnref1" class="footnote-backref">↩︎</a></p
+>
+</li
+>
+<li id="fn2" class="footnote-item"><p>OED sense 2: Universally prevalent: said e.g. of substances, actions, laws, principles, customs, conditions, etc. <a href="#fnref2" class="footnote-backref">↩︎</a></p
+>
+</li
+>
 <li id="fn3" class="footnote-item"><p>A classic member of this genre is the <a href="https://dl.acm.org/doi/pdf/10.1145/99370.99385">spineless, tagless, G-machine</a>
 which executes programs written in functional languages more efficiently through having erased any type information (“tags”)
 that might make the running program state externally intelligible, and operates through repeated graph reduction
-in which the causes of execution are steadily erased. <a href="#fnref3" class="footnote-backref">↩︎</a></p>
-</li>
+in which the causes of execution are steadily erased. <a href="#fnref3" class="footnote-backref">↩︎</a></p
+>
+</li
+>
 <li id="fn4" class="footnote-item"><p>Note that an important aspect of Infusion import maps is that they are fully reactive, unlike ES6 import maps which <a href="https://tomashubelbauer.github.io/esm-import-map/">may not be modified</a>
-after the moment any module begins to load. <a href="#fnref4" class="footnote-backref">↩︎</a></p>
-</li>
+after the moment any module begins to load. <a href="#fnref4" class="footnote-backref">↩︎</a></p
+>
+</li
+>
 <li id="fn5" class="footnote-item"><p>A mature design would put these definitions elsewhere, perhaps mediated by their own reactive datasource, but this
-is fine as an illustration. <a href="#fnref5" class="footnote-backref">↩︎</a></p>
-</li>
-</ol>
-</section>
-</div><div><hr><section id="social-share"><div class="list-inline footer-links"><div aria-hidden="true" class="share-box"><ul class="share"><li><a href="https://bsky.app/intent/compose?text=Just%20reading%20a%20post%20called%20Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking%20on%20Antranig%20Basman's%20blog%3A%20https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F" title="Share on BlueSky" target="_blank"><i class="fab fa-fw fa-bluesky"></i></a></li><li><a href="https://twitter.com/share?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&text=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking&via=amb26ponder" title="Share on Twitter" target="_blank"><i class="fab fa-twitter"></i></a></li><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F" title="Share on Facebook" target="_blank"><i class="fab fa-facebook"></i></a></li><li><a href="https://reddit.com/submit?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&title=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking" title="Share on Reddit" target="_blank"><i class="fab fa-reddit"></i></a></li><li><a href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&title=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking" title="Share on LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a></li></ul></div></div></section></div></article><ul class="pager blog-pager"><li class="previous"><a title="Josh Horowitz Review" href="../../wip/2025-10-07-josh-horowitz-review/" data-placement="top" data-toggle="tooltip">← Previous Post</a></li><li class="next"><a title="Understanding Reactivity" href="../../wip/2025-12-15-understanding-reactivity/" data-placement="top" data-toggle="tooltip">Next Post →</a></li></ul><script data-lang="en" data-category-id="DIC_kwDOOKllGM4CvhAS" data-category="Announcements" data-repo-id="R_kgDOOKllGA" data-repo="amb26/ponder" async crossorigin="anonymous" data-theme="light" data-input-position="bottom" data-emit-metadata="0" data-reactions-enabled="0" data-strict="0" data-mapping="pathname" src="https://giscus.app/client.js"></script></div></div></div><footer><div class="container"><div class="row ponder-credits-row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><p class="credits copyright text-muted"><a href="../../">Antranig Basman</a>
+is fine as an illustration. <a href="#fnref5" class="footnote-backref">↩︎</a></p
+>
+</li
+>
+</ol
+>
+</section
+>
+</div
+><div><hr
+><section id="social-share"><div class="list-inline footer-links"><div aria-hidden="true" class="share-box"><ul class="share"><li><a href="https://bsky.app/intent/compose?text=Just%20reading%20a%20post%20called%20Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking%20on%20Antranig%20Basman's%20blog%3A%20https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F" title="Share on BlueSky" target="_blank"><i class="fab fa-fw fa-bluesky"></i></a></li
+><li><a href="https://twitter.com/share?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&text=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking&via=amb26ponder" title="Share on Twitter" target="_blank"><i class="fab fa-twitter"></i></a></li
+><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F" title="Share on Facebook" target="_blank"><i class="fab fa-facebook"></i></a></li
+><li><a href="https://reddit.com/submit?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&title=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking" title="Share on Reddit" target="_blank"><i class="fab fa-reddit"></i></a></li
+><li><a href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-12-12-infinite-apps-and-unshaking%2F&title=Infinite%20Apps%2C%20Asynchrony%20and%20Tree%20Unshaking" title="Share on LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a></li
+></ul
+></div
+></div
+></section
+></div
+></article
+><ul class="pager blog-pager"><li class="previous"><a title="Josh Horowitz Review" href="../../wip/2025-10-07-josh-horowitz-review/" data-placement="top" data-toggle="tooltip">← Previous Post</a></li
+><li class="next"><a title="Understanding Reactivity" href="../../wip/2025-12-15-understanding-reactivity/" data-placement="top" data-toggle="tooltip">Next Post →</a></li
+></ul
+><script data-lang="en" data-category-id="DIC_kwDOOKllGM4CvhAS" data-category="Announcements" data-repo-id="R_kgDOOKllGA" data-repo="amb26/ponder" async crossorigin="anonymous" data-theme="light" data-input-position="bottom" data-emit-metadata="0" data-reactions-enabled="0" data-strict="0" data-mapping="pathname" src="https://giscus.app/client.js"></script
+></div
+></div
+></div
+><footer><div class="container"><div class="row ponder-credits-row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><p class="credits copyright text-muted"><a href="../../">Antranig Basman</a>
                         &#160;©
                         2026
-                    </p><p class="credits theme-by text-muted">&#160;•&#160;
+                    </p
+><p class="credits theme-by text-muted">&#160;•&#160;
                         <a href="https://github.com/fluid-project/infusion-6">Infusion 6</a> powered &#160;•&#160;
                         Theme <a href="https://github.com/fluid-project/infusion-6/tree/main/packages/wend-theme-beautiful">Beautiful Wend</a> adapted from <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from
                         <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a> &#160;•&#160;
-                    </p></div></div></div></footer></body></html>
+                    </p
+></div
+></div
+></div
+></footer
+></body
+></html
+>

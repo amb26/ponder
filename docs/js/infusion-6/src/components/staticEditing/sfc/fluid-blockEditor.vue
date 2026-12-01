@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 // The block editor - a mixin layer making a block of rendered markdown editable in place, for people who never want to
 // see a "#". Broadcast by the extension's editing root, beside fluid.withEditing, onto each component rendering a block
 // of content, e.g. wend.content - see bridge.js. A successor of Infusion's pell-edit demo, without execCommand.
@@ -110,10 +112,17 @@ fluid.blockEditor.apply = function (that, container, blocks, on) {
     record.source = that.editSource;
     record.renderer = that.renderer;
     record.elements = [];
-    container.querySelectorAll("[data-fluid-block]").forEach(element => {
-        ["contenteditable", "data-fluid-block", "data-fluid-block-index", "data-fluid-block-current"].forEach(name => element.removeAttribute(name));
+    // Those marked before - which lose their marks, other than being editable, which those still editable keep, since
+    // an element made not editable loses the focus, e.g. a block the user has just gone into as the block they left
+    // is rendered afresh
+    const marked = [...container.querySelectorAll("[data-fluid-block]")];
+    marked.forEach(element => {
+        ["data-fluid-block", "data-fluid-block-index", "data-fluid-block-current"].forEach(name => element.removeAttribute(name));
     });
     container.classList.toggle("fluid-block-editing", !!on);
+    if (!on) {
+        container.classList.remove("fluid-block-empty");
+    }
     if (on) {
         const pipeline = window[that.renderer];
         const md = fluid.blockEditor.renderer(that.renderer);
@@ -140,6 +149,8 @@ fluid.blockEditor.apply = function (that, container, blocks, on) {
             }
         });
         record.blocks = blocks;
+        // A body with nothing in it, e.g. a post just begun, offers a place to click into or drop onto
+        container.classList.toggle("fluid-block-empty", fluid.blockEditor.isEmpty(record));
         // The widget selected stays so, on its element as rendered afresh
         const selectedId = record.selectedIsland ? record.selectedIsland.getAttribute("fluid-id") : null;
         fluid.blockEditor.selectIsland(record, selectedId ?
@@ -156,6 +167,8 @@ fluid.blockEditor.apply = function (that, container, blocks, on) {
         fluid.blockEditor.selectIsland(record, null);
         fluid.blockEditor.toolbar.hide();
     }
+    // Those marked before which are no longer editable blocks, or all of them, when blocks are not edited in place
+    marked.filter(element => element.getAttribute("data-fluid-block") !== "editable").forEach(element => element.removeAttribute("contenteditable"));
 };
 
 /**
@@ -210,9 +223,7 @@ fluid.blockEditor.listen = function (container) {
     container.addEventListener("focusin", event => {
         const element = editableOf(event.target);
         if (element) {
-            record.before = element.innerHTML;
-            fluid.blockEditor.toolbar.show(record, element);
-            fluid.blockEditor.announceFocus(record, element);
+            fluid.blockEditor.takeInHand(record, element);
         }
     });
     // A block which is not edited in place, e.g. one of markup, or a widget, takes no focus - a click on it shows its
@@ -220,7 +231,10 @@ fluid.blockEditor.listen = function (container) {
     container.addEventListener("click", event => {
         const target = event.target && (event.target.nodeType === 1 ? event.target : event.target.parentElement);
         const element = target ? target.closest("[data-fluid-block]") : null;
-        if (element && container.contains(element) && element.getAttribute("data-fluid-block") !== "editable") {
+        // The container itself may be marked as a block, e.g. by wend as [data-fluid-block="markdown"]
+        if (event.target === container && container.classList.contains("fluid-block-editing") && fluid.blockEditor.isEmpty(record)) {
+            fluid.blockEditor.beginParagraph(record);
+        } else if (element && element !== container && container.contains(element) && element.getAttribute("data-fluid-block") !== "editable") {
             fluid.blockEditor.announceFocus(record, element);
         }
     });
@@ -301,8 +315,9 @@ fluid.blockEditor.listen = function (container) {
             const range = document.caretRangeFromPoint ? document.caretRangeFromPoint(event.clientX, event.clientY) : null;
             const target = (range && editableOf(range.startContainer)) || event.target.closest?.("[data-fluid-block-index]");
             const element = target && container.contains(target) ? target : fluid.peek(record.elements.filter(one => one));
-            if (element) {
-                const after = fluid.blockEditor.slotAt(record, element, range);
+            const empty = !element && container.classList.contains("fluid-block-editing") && fluid.blockEditor.isEmpty(record);
+            if (element || empty) {
+                const after = element ? fluid.blockEditor.slotAt(record, element, range) : fluid.blockEditor.endSlot(record);
                 const slot = island ? fluid.blockEditor.islandSlot(record, island, after) : after;
                 if (files.length > 0) {
                     fluid.blockEditor.dropFiles(record, slot, files);
@@ -565,13 +580,15 @@ fluid.blockEditor.placeCaret = function (element, offset) {
  */
 fluid.blockEditor.splice = function (record, first, last, markdown, focus) {
     const lines = record.source.split("\n");
-    const start = record.blocks[first].startLine;
-    const end = record.blocks[last].endLine;
+    // An index past the last block is the end of the source, before any blank line it ends with
+    const atEnd = lines.length > 0 && fluid.peek(lines) === "" ? lines.length - 1 : lines.length;
+    const start = first < record.blocks.length ? record.blocks[first].startLine : atEnd;
+    const end = last < record.blocks.length ? record.blocks[last].endLine : atEnd;
     // A block's lines end at its last - the blank line after it, if any, is kept. A paragraph whose source was wrapped
     // over several lines is wrapped again at the same width, so that the source keeps its shape
     const original = lines.slice(start, end);
     const width = Math.max(...original.map(line => line.length));
-    const rewrap = original.length > 1 && record.blocks[first].kind === "paragraph";
+    const rewrap = original.length > 1 && record.blocks[first]?.kind === "paragraph";
     // A block of markup, e.g. a widget's element, is never wrapped
     const replaced = (rewrap ? markdown.split("\n\n").map(paragraph => /^[#><-]|^\d+\./.test(paragraph) ? paragraph :
         fluid.markdownSerializer.wrapParagraph(paragraph, width)).join("\n\n") : markdown).split("\n");
@@ -588,6 +605,45 @@ fluid.blockEditor.splice = function (record, first, last, markdown, focus) {
 };
 
 /**
+ * Whether a container shows no blocks at all, e.g. the body of a post just begun
+ * @param {Object} record - The container's record
+ * @return {Boolean} `true` if none of its blocks has an element
+ */
+fluid.blockEditor.isEmpty = function (record) {
+    return !record.elements.some(element => element);
+};
+
+/**
+ * The slot at the end of a container's source, after its last block, e.g. the only one of an empty body
+ * @param {Object} record - The container's record
+ * @return {BlockSlot} The slot
+ */
+fluid.blockEditor.endSlot = function (record) {
+    return {index: record.blocks.length, head: "", tail: ""};
+};
+
+/**
+ * Begin a paragraph at the end of a container's source, focused once rendered - as Enter writes an empty paragraph
+ * @param {Object} record - The container's record
+ */
+fluid.blockEditor.beginParagraph = function (record) {
+    const index = record.blocks.length;
+    fluid.blockEditor.splice(record, index, index, "&nbsp;", {index, atEnd: false});
+};
+
+/**
+ * Take a block in hand, as it gains the focus - noting its markup, against which to tell whether it is changed when it
+ * loses the focus, showing the toolbar over it, and announcing it
+ * @param {Object} record - The container's record
+ * @param {Element} element - The block's element
+ */
+fluid.blockEditor.takeInHand = function (record, element) {
+    record.before = element.innerHTML;
+    fluid.blockEditor.toolbar.show(record, element);
+    fluid.blockEditor.announceFocus(record, element);
+};
+
+/**
  * Restore the focus a commit asked for, once its source has rendered - to the start or end of a block, or, for one
  * committed as it was typed in, to where its caret was
  * @param {Object} record - The container's record
@@ -598,7 +654,12 @@ fluid.blockEditor.restoreFocus = function (record) {
     if (element && element.getAttribute("data-fluid-block") === "editable" && record.source === record.that.editSource) {
         record.focus = null;
         if (focus.offset === undefined) {
-            element.focus();
+            if (document.activeElement === element) {
+                // Focused already, kept so as it rendered afresh, so that no "focusin" takes it in hand as it now is
+                fluid.blockEditor.takeInHand(record, element);
+            } else {
+                element.focus();
+            }
             const range = document.createRange();
             range.selectNodeContents(element);
             range.collapse(!focus.atEnd);
@@ -892,6 +953,8 @@ fluid.blockEditor.dropPlace = function (record, event, island, editableOf) {
         togo = {kind: "text", rect: caretRect};
     } else if (element) {
         togo = {kind: "block", rect: element.getBoundingClientRect()};
+    } else if (fluid.blockEditor.isEmpty(record)) {
+        togo = {kind: "block", rect: record.container.getBoundingClientRect()};
     }
     return togo;
 };
@@ -926,7 +989,9 @@ fluid.blockEditor.showDropCaret = function (place) {
 /**
  * Cease showing where something dragged would land
  */
-fluid.blockEditor.hideDropCaret = () => fluid.blockEditor.showDropCaret(null);
+fluid.blockEditor.hideDropCaret = () => {
+    fluid.blockEditor.showDropCaret(null);
+};
 
 // A drag ended anywhere, e.g. abandoned with Escape, leaves no caret behind
 document.addEventListener("dragend", fluid.blockEditor.hideDropCaret);
@@ -1361,6 +1426,21 @@ fluid.blockEditor.toolbar.holds = element => !!(element && fluid.blockEditor.too
 .fluid-block-editing [data-fluid-block="source"],
 .fluid-block-editing [data-fluid-block="island"] {
     box-shadow: -4px 0 0 #bbb;
+}
+
+.fluid-block-editing.fluid-block-empty {
+    min-height: 4em;
+    border: 1px dashed #bbb;
+    border-radius: 3px;
+    cursor: text;
+}
+
+.fluid-block-editing.fluid-block-empty::before {
+    content: "Write here, or drop a widget or an image";
+    display: block;
+    padding: 1em;
+    color: #888;
+    pointer-events: none;
 }
 
 .fluid-block-editing [data-fluid-block-selected] {
