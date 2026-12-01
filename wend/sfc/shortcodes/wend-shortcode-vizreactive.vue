@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 // The {{< vizreactive >}} shortcode - the live visualisation of fluid.cell's test fixtures, rendered as an island within
 // the verbatim content of a page. It shows infusion-6's own visualiser, as its page
 // tests/manual-tests/framework/html/visual-signal-test.html does, from the copy of Infusion the site publishes (see

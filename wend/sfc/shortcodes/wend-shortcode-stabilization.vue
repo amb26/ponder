@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 // The {{< stabilization >}} shortcode - an animation of the regimes of stabilization - rendered as an island within
 // the verbatim content of a page. Its animation is a library which is payload for the browser,
 // stabilization-regimes.js, marked fluid-client so that it is never evaluated whilst rendering. Once the island

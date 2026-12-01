@@ -8,7 +8,7 @@ const readline = require("readline");
 const https = require("https");
 
 const httpsAgent = new https.Agent({
-    rejectUnauthorized: false,
+    rejectUnauthorized: false
 });
 
 const docsDir = "docs";

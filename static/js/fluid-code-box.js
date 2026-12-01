@@ -1,5 +1,3 @@
-/* eslint-env browser */
-/* global globalThis */
 "use strict";
 /**
  * Counter used to mint unique global keys for per-run console shims so that
@@ -37,7 +35,7 @@ const layoutMarkup = `
 `;
 /**
  * Format a single console argument into a String for display.
- * @param {*} value - The value passed to a console method - may be a string, an Error, or any other JS value.
+ * @param {any} value - The value passed to a console method - may be a string, an Error, or any other JS value.
  * @return {String}   A human-readable representation of the value, suitable for insertion as DOM text.
  */
 function formatArg(value) {
