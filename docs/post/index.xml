@@ -8,8 +8,15 @@
     <language>en</language>
     <managingEditor>amb26web@ponder.org.uk (Antranig Basman)</managingEditor>
     <webMaster>amb26web@ponder.org.uk (Antranig Basman)</webMaster>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://ponder.org.uk/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Radical polymorphism for reactivity</title>
+      <link>https://ponder.org.uk/post/2026-12-02-radical-polymorphism-for-reactivity/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><author>amb26web@ponder.org.uk (Antranig Basman)</author>
+      <guid>https://ponder.org.uk/post/2026-12-02-radical-polymorphism-for-reactivity/</guid>
+      <description>This post collects together notes from a Claude session last month where I speculated that the performance and memory footprint of reactive systems could be radically improved whilst at the same time extending their reach into cyclic and bidirectional regimes that are already handled by fluid.cell , as well as notes left in my review for Tom Larkworthy’s “Dataflow Soundness Problems with the Observable Runtime” (in press) presented at the December 2026 Winter Substrates workshop.</description>
+    </item>
     <item>
       <title>Carbon footprint of human developers</title>
       <link>https://ponder.org.uk/post/2026-11-30-carbon-footprint-of-human-developers/</link>
