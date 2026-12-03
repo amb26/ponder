@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "commit": null,
-  "infusion": "6.7.16",
-  "template": "sha256-dba736a816951b2edfcb72a6853b9c4cbcf3ee3564b36501d7ed459654c343a2",
+  "commit": "e3cd44c76c779156fbe5a35ef2c996710edc4478",
+  "infusion": "6.7.17",
+  "template": "sha256-042a04cae4770bf339a4355d43894b1de015602cfd99f9b372c8770ec6c9b165",
   "sources": {
     "content/_index.md": "sha256-fb5a17c32f131c0fb5a87bf807d921fce3ace749274d7cfa59991dc929b9f563",
     "content/communities.md": "sha256-c18cd296a441bb49022fcc4290fd9a2600a3b8270f4939b6c057189cb7b1efa7",
@@ -28,6 +28,7 @@
     "content/post/2026-03-27-ai-cries-out-for-better-notations.md": "sha256-2872999ca45eae3415d26bf5255f77ee35ec1d418ae808835aaefba4426a1f1f",
     "content/post/2026-06-28-fully-deferred-stabilization.md": "sha256-484e420ae619fbfa80301072207a6cf47e48933abfde3606be3dcf0c82637373",
     "content/post/2026-11-30-carbon-footprint-of-human-developers.md": "sha256-2e5ff0017094ea0e1a0fff2b538fe9eb39e7724bd9b433b566ab56b202e59df0",
+    "content/post/2026-12-02-radical-polymorphism-for-reactivity.md": "sha256-bf35ece18d23a031129d020a5d89c9d68d83abda43a60cf567149fea50ff1445",
     "content/projects.md": "sha256-4bb619e86457a63525ec6663722f2723a34b8f33343cf89d28b2ae8589254929",
     "content/term/a-good-function.md": "sha256-fcc14187a43d76cc223fd46984cea783b7c4c0ea04378873f0bae7b8030ad2aa",
     "content/term/cod-reactivity.md": "sha256-facc8e8dc2b3a51bce194d34e348b6de19b2124c06ea6a61f70bd1d8794c81f2",
@@ -68,11 +69,10 @@
       "source": "content/_index.md",
       "headings": [],
       "outputPath": "/index.html",
-      "output": "sha256-97b667eafbc206e3a9455c126a6982a86c39001fca7d98f36d99b7e9f5bac9fd",
+      "output": "sha256-ce479d746b2cf50860fd2c93a9f6d05de7292979a0881c144103c96e1cf19366",
       "inputs": [
         "#template",
         "content/_index.md",
-        "content/post/2025-03-14-development-speed.md",
         "content/post/2025-03-20-ui-as-code.md",
         "content/post/2025-04-13-coming-out-of-the-shadows.md",
         "content/post/2025-04-19-new-notation-era.md",
@@ -81,7 +81,8 @@
         "content/post/2026-02-20-reactivity-for-malleability.md",
         "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
         "content/post/2026-06-28-fully-deferred-stabilization.md",
-        "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
+        "content/post/2026-11-30-carbon-footprint-of-human-developers.md",
+        "content/post/2026-12-02-radical-polymorphism-for-reactivity.md"
       ]
     },
     "/page/2/": {
@@ -91,10 +92,11 @@
       "source": null,
       "headings": [],
       "outputPath": "/page/2/index.html",
-      "output": "sha256-eb7cf2fa0acc1df4893cf4e86c6ac0aa66573d2d70217ead89dceb79fdf04814",
+      "output": "sha256-680d75fafc00462fd052a60446eae0a81a9f625b3ac68a15b68a1d12f0427937",
       "inputs": [
         "#template",
-        "content/post/2025-02-07-benchmarking-dom-reconciliation.md"
+        "content/post/2025-02-07-benchmarking-dom-reconciliation.md",
+        "content/post/2025-03-14-development-speed.md"
       ]
     },
     "/post/": {
@@ -104,10 +106,9 @@
       "source": null,
       "headings": [],
       "outputPath": "/post/index.html",
-      "output": "sha256-a0873da12266fd7d43cac234823d41d8295a07e8b1b8d082bbc345f61bad8c35",
+      "output": "sha256-f04ceae4fc7df0213dfc26e4283829a5aec2acb212d941a1c14558e230fa5262",
       "inputs": [
         "#template",
-        "content/post/2025-03-14-development-speed.md",
         "content/post/2025-03-20-ui-as-code.md",
         "content/post/2025-04-13-coming-out-of-the-shadows.md",
         "content/post/2025-04-19-new-notation-era.md",
@@ -116,7 +117,8 @@
         "content/post/2026-02-20-reactivity-for-malleability.md",
         "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
         "content/post/2026-06-28-fully-deferred-stabilization.md",
-        "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
+        "content/post/2026-11-30-carbon-footprint-of-human-developers.md",
+        "content/post/2026-12-02-radical-polymorphism-for-reactivity.md"
       ]
     },
     "/post/page/2/": {
@@ -126,10 +128,11 @@
       "source": null,
       "headings": [],
       "outputPath": "/post/page/2/index.html",
-      "output": "sha256-5ef2851d601bae996fc2e43726819d299acf60ff04891e0b41e1fdcf1bbd74aa",
+      "output": "sha256-e55a532afcecf3cb76927ea99a4ac5ca30b091532ecd8bc239363bb16cbd4cf0",
       "inputs": [
         "#template",
-        "content/post/2025-02-07-benchmarking-dom-reconciliation.md"
+        "content/post/2025-02-07-benchmarking-dom-reconciliation.md",
+        "content/post/2025-03-14-development-speed.md"
       ]
     },
     "/wip/": {
@@ -139,7 +142,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/wip/index.html",
-      "output": "sha256-fe5e8739cb62c03481a0450f55ae52e01edb4e85df25d4f4f64a59c6f74fb62f",
+      "output": "sha256-959aa5fac8cdeee6ae3c34ea9165d48403fee9a150d91ccb8aa4f9ef9e328b8e",
       "inputs": [
         "#template",
         "content/wip/2025-04-21-co-occurrences-are-here-again.md",
@@ -161,7 +164,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/wip/page/2/index.html",
-      "output": "sha256-79830cf1c23b32249e8bee942859d2b80166b67e2a85d1bc32a919ad82a49453",
+      "output": "sha256-6a059e075af0dc127afcabea42652d1189baeb64a2cff38b4a8f13a46a1318f6",
       "inputs": [
         "#template",
         "content/wip/2025-03-28-hunting-rich-editors.md",
@@ -177,7 +180,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/docs/index.html",
-      "output": "sha256-0306e6fce281625f23079406b12839fe6f108f06a2263488283086cbd609ca6a",
+      "output": "sha256-257d90cfef537d1e26581dac1fedb4d15e1f97d5799088fae485766e78c87e48",
       "inputs": [
         "#template",
         "content/docs/fluid-integration-language.md",
@@ -197,7 +200,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/page/index.html",
-      "output": "sha256-004b4b3c8cf77784e7da393caadd28e0d00ff61f1a05cc04a309777a2e94d18c",
+      "output": "sha256-86af097796a613f7ca932ee0ba96ea5afe663a56f19875a96f814969b80d83b1",
       "inputs": [
         "#template",
         "content/page/about.md"
@@ -210,7 +213,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/term/index.html",
-      "output": "sha256-c51b8452deed573164d48e2ff979a52cba3932ec0f549c424977a8afee424a94",
+      "output": "sha256-126bbb2fb55888152978d150ac98538a567a302291ed51f52ca6130ad46a830f",
       "inputs": [
         "#template",
         "content/term/a-good-function.md",
@@ -232,11 +235,65 @@
       "source": null,
       "headings": [],
       "outputPath": "/term/page/2/index.html",
-      "output": "sha256-2cf9cfc3ef94434358908a88d27df5f4248f48357166419bba0053332604ac51",
+      "output": "sha256-5e2eed2bc05f260cc01e9e5c490ea755632a6f158cd51605140cfac66330425e",
       "inputs": [
         "#template",
         "content/term/substrate.md",
         "content/term/unavailable-value.md"
+      ]
+    },
+    "/post/2026-12-02-radical-polymorphism-for-reactivity/": {
+      "title": "Radical polymorphism for reactivity",
+      "layers": [],
+      "kind": "page",
+      "source": "content/post/2026-12-02-radical-polymorphism-for-reactivity.md",
+      "headings": [
+        {
+          "id": "the-reactive-graph-need-not-be-treated-as-homogenous",
+          "level": 2,
+          "text": "The Reactive Graph Need Not Be Treated as Homogenous"
+        },
+        {
+          "id": "hierarchy-of-good-functions",
+          "level": 3,
+          "text": "Hierarchy of good functions"
+        },
+        {
+          "id": "claudes-plan-for-radical-polymorphism",
+          "level": 2,
+          "text": "Claude’s plan for radical polymorphism"
+        },
+        {
+          "id": "what-solid-20-does-about-cod-reactivity",
+          "level": 2,
+          "text": "What Solid 2.0 does about cod reactivity"
+        },
+        {
+          "id": "other-art-that-matches-the-pieces-of-your-plan",
+          "level": 2,
+          "text": "Other art that matches the pieces of your plan"
+        },
+        {
+          "id": "a-minimal-contract-for-radical-polymorphism",
+          "level": 2,
+          "text": "A minimal contract for “radical polymorphism”"
+        },
+        {
+          "id": "risks-to-plan-for",
+          "level": 2,
+          "text": "Risks to plan for"
+        },
+        {
+          "id": "a-suggested-order-of-work",
+          "level": 2,
+          "text": "A suggested order of work"
+        }
+      ],
+      "outputPath": "/post/2026-12-02-radical-polymorphism-for-reactivity/index.html",
+      "output": "sha256-660690f9135197ee7f249d292e9a3771cda63dec3af10ee4dfe327bf40091dc9",
+      "inputs": [
+        "#template",
+        "content/post/2026-12-02-radical-polymorphism-for-reactivity.md"
       ]
     },
     "/post/2026-11-30-carbon-footprint-of-human-developers/": {
@@ -314,7 +371,7 @@
         }
       ],
       "outputPath": "/post/2026-11-30-carbon-footprint-of-human-developers/index.html",
-      "output": "sha256-c7272e149bb44bca0aede84ed3594cebb6e7891f293fd6ae81d2270b3da70a1b",
+      "output": "sha256-be61662471aee08d5f6cc62139ef213d6607bc14268b8f96442a99912cd6c7e1",
       "inputs": [
         "#template",
         "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
@@ -355,7 +412,7 @@
         }
       ],
       "outputPath": "/post/2026-06-28-fully-deferred-stabilization/index.html",
-      "output": "sha256-476a2043f9a8f3a11d76dce8b1b0f57b0cfc31c04b7629f14bec48a0978b7887",
+      "output": "sha256-5e70b68db5528fc6d9ab854d737ad7050ef14d3d7b5697d4ba1fd01b36d997f4",
       "inputs": [
         "#template",
         "content/post/2026-06-28-fully-deferred-stabilization.md"
@@ -384,7 +441,7 @@
         }
       ],
       "outputPath": "/wip/2026-05-25-towards-deferred-stabilisation/index.html",
-      "output": "sha256-3dc6623ea41dd17b1965f36f1589b7f37efeab8c306c80f820d55884ebd8df36",
+      "output": "sha256-8b009ec6ff5c913cc39ebd67ae2740307b06d599d74eaadede90cf233ab4359c",
       "inputs": [
         "#template",
         "content/wip/2026-05-25-towards-deferred-stabilisation.md"
@@ -553,7 +610,7 @@
         }
       ],
       "outputPath": "/wip/2026-07-31-researching-in-browser-ai/index.html",
-      "output": "sha256-19836175de3ac97ef93b157e178752fae98d0dbc92aca4def74c1249100a0692",
+      "output": "sha256-6539593b98719ffb321e78fb8e46af72554a2e9238d15d687820dd9dfd881f7e",
       "inputs": [
         "#template",
         "content/wip/2026-07-31-researching-in-browser-ai.md"
@@ -566,7 +623,7 @@
       "source": "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
       "headings": [],
       "outputPath": "/post/2026-03-27-ai-cries-out-for-better-notations/index.html",
-      "output": "sha256-55084366cc6f172928e08be1928979a369eeb4968f490fd80246c4511251f094",
+      "output": "sha256-8bca9e3b1c7a8fc4574894a41de2a88d0c4f56cd2843b585346aa909e94e0bcc",
       "inputs": [
         "#template",
         "content/post/2026-03-27-ai-cries-out-for-better-notations.md"
@@ -698,7 +755,7 @@
         }
       ],
       "outputPath": "/post/2026-02-20-reactivity-for-malleability/index.html",
-      "output": "sha256-a8892a8ea53e3e74aa8df07e0febf1b6c679de5458d18dc39809aaa84b89186e",
+      "output": "sha256-2fc9020347d0f561d5e8f2d2aa1aa9b101fc88a4c8899070a8a44d6a8022375e",
       "inputs": [
         "#template",
         "content/post/2026-02-20-reactivity-for-malleability.md"
@@ -749,7 +806,7 @@
         }
       ],
       "outputPath": "/wip/2025-12-15-understanding-reactivity/index.html",
-      "output": "sha256-56727d743a2da0b7f8190be29fd4223e1a3c3ec834867a243bc3791ce023a667",
+      "output": "sha256-a105b37c2aac02a4ce0e79bcf9453a45192d9cb744f25db3b6bd239d252d4d7c",
       "inputs": [
         "#template",
         "content/wip/2025-12-15-understanding-reactivity.md"
@@ -793,7 +850,7 @@
         }
       ],
       "outputPath": "/wip/2025-12-12-infinite-apps-and-unshaking/index.html",
-      "output": "sha256-2fa51cfb56f203ba706029cb67fc6bf4b15cf48e689cb320a36830cd11a5da37",
+      "output": "sha256-8e798360efdeecd29880f086259292926e7b7692798c54e81506292715bc189a",
       "inputs": [
         "#template",
         "content/wip/2025-12-12-infinite-apps-and-unshaking.md"
@@ -812,7 +869,7 @@
         }
       ],
       "outputPath": "/wip/2025-10-07-josh-horowitz-review/index.html",
-      "output": "sha256-4889fa8ca6e89b88531e53067804c2dd127dec4157e1fb4dd490becde592b166",
+      "output": "sha256-c27cb141c8f7c313ce3b3161a06f00d0492456dac4210da6739ad12673523ab7",
       "inputs": [
         "#template",
         "content/wip/2025-10-07-josh-horowitz-review.md"
@@ -836,7 +893,7 @@
         }
       ],
       "outputPath": "/wip/2025-09-30-module-system-once-more/index.html",
-      "output": "sha256-c9e7a3ba4e6b8f8c273668df0089350150d9c2f4aff3209d3e54a58da32f91c1",
+      "output": "sha256-e8797dcd3dff6039919e86dc19a0f030499804e31dac1ff63a314c492857403b",
       "inputs": [
         "#template",
         "content/wip/2025-09-30-module-system-once-more.md"
@@ -900,7 +957,7 @@
         }
       ],
       "outputPath": "/wip/2025-09-26-this-weeks-reactive-chats/index.html",
-      "output": "sha256-ca36b7a126ef30f51947d249bbc284b8b480802d31868fff86ac0de87d5428a7",
+      "output": "sha256-fe1b9c1f3aec4fd46d08a5edc46a708e15210ff7a1bef6b23c7a381c042ac2df",
       "inputs": [
         "#template",
         "content/wip/2025-09-26-this-week's-reactive-chats.md"
@@ -919,7 +976,7 @@
         }
       ],
       "outputPath": "/wip/2025-09-25-more-inaturalist-shenanigans/index.html",
-      "output": "sha256-1584e400cc23a9f15f4584cc460928981f16be2abd40108bc5f261c595ee2193",
+      "output": "sha256-a10773023a4620708ea37606dd8a7f544ccfa37a681bb01859a6e0672d9ad714",
       "inputs": [
         "#template",
         "content/wip/2025-09-25-more-inaturalist-shenanigans.md"
@@ -958,7 +1015,7 @@
         }
       ],
       "outputPath": "/post/2025-07-01-archaeology-of-glitches/index.html",
-      "output": "sha256-80ea5afad3bf1616304f6bc4baab1624fa4dfdabddc51f970163a48eee1a4592",
+      "output": "sha256-2d3b14739b114b01c38e33bbfef05571472f639f2a61211b4169b7bc940105c0",
       "inputs": [
         "#template",
         "content/post/2025-07-01-archaeology-of-glitches.md"
@@ -1027,7 +1084,7 @@
         }
       ],
       "outputPath": "/post/2025-06-03-substrates-vision/index.html",
-      "output": "sha256-3123d6d8880663a4b750639d8b4c723fd201de96800cb51725b6a1fdaf4ae64b",
+      "output": "sha256-99dbeedfe4c63be19fa85b3f8f264bb15561588aa5014b12874e815cf8842d97",
       "inputs": [
         "#template",
         "content/post/2025-06-03-substrates-vision.md"
@@ -1056,7 +1113,7 @@
         }
       ],
       "outputPath": "/wip/2025-04-24-learning-from-codestrates/index.html",
-      "output": "sha256-c5191d742efd8d2bb61af4347bb87fa37bffe8653eb8df125257db860551b5c9",
+      "output": "sha256-bba1b5cca31ac181556fe61569b7f6baccacf2724748aac79b45373184c804a4",
       "inputs": [
         "#template",
         "content/wip/2025-04-24-learning-from-codestrates.md"
@@ -1080,7 +1137,7 @@
         }
       ],
       "outputPath": "/wip/2025-04-21-co-occurrences-are-here-again/index.html",
-      "output": "sha256-61c4fba275a68582c3d4b439c74748a93a62947ab4188e6fa83c4ffa80f52374",
+      "output": "sha256-5694d861c93bde5914ad162e77ae4088a536dde11cf7aa71dd806e6f3b41e538",
       "inputs": [
         "#template",
         "content/wip/2025-04-21-co-occurrences-are-here-again.md"
@@ -1104,7 +1161,7 @@
         }
       ],
       "outputPath": "/post/2025-04-19-new-notation-era/index.html",
-      "output": "sha256-a188c488cfd809fc0c3d603464daa57bddba07729082ed7a824ea32ea6187c4c",
+      "output": "sha256-a5867310f6d93182a09b5d80646d1a15735dd8cf7766b38f9c15e33810299821",
       "inputs": [
         "#template",
         "content/post/2025-04-19-new-notation-era.md"
@@ -1128,7 +1185,7 @@
         }
       ],
       "outputPath": "/post/2025-04-13-coming-out-of-the-shadows/index.html",
-      "output": "sha256-96a328b47498c0d4adf1c4a8cae7f3afd523086ecdc211fbfdda82961982eadd",
+      "output": "sha256-ec4223fe6837e1d16fec3ece54e07cc56464c147b1860d6a79d0575334b71878",
       "inputs": [
         "#template",
         "content/post/2025-04-13-coming-out-of-the-shadows.md"
@@ -1141,7 +1198,7 @@
       "source": "content/wip/2025-04-07-templates-and-weird-attributes-together.md",
       "headings": [],
       "outputPath": "/wip/2025-04-07-templates-and-weird-attributes-together/index.html",
-      "output": "sha256-73462046fb25fc71ce4d16b26abf0ea12ef392f74ece6f8d643532b6943ddb93",
+      "output": "sha256-7205cfcd548448da56253c421f3fb01d30da23814fce97595fecc1f066fc61d7",
       "inputs": [
         "#template",
         "content/wip/2025-04-07-templates-and-weird-attributes-together.md"
@@ -1154,7 +1211,7 @@
       "source": "content/wip/2025-04-04-staring-at-the-wand.md",
       "headings": [],
       "outputPath": "/wip/2025-04-04-staring-at-the-wand/index.html",
-      "output": "sha256-df687ba4c7286cfcd199419d6c192cf690a8217937bbfd9c30d39a29363e5f3b",
+      "output": "sha256-5366316b9aeeed2878d234991bbf58e7a3515531000947733f0b03d69e9401eb",
       "inputs": [
         "#template",
         "content/wip/2025-04-04-staring-at-the-wand.md"
@@ -1167,7 +1224,7 @@
       "source": "content/wip/2025-04-03-change-of-tack-on-templating.md",
       "headings": [],
       "outputPath": "/wip/2025-04-03-change-of-tack-on-templating/index.html",
-      "output": "sha256-784a9bfd7dc5d70bb1c2ae6679c415b283c3b554313213ef3f44a4afcc7305ac",
+      "output": "sha256-bb1b7f8e8baacc9d5604ac19bda1c783eff79bbc2238712d9009846fca02a6eb",
       "inputs": [
         "#template",
         "content/wip/2025-04-03-change-of-tack-on-templating.md"
@@ -1180,7 +1237,7 @@
       "source": "content/wip/2025-03-28-hunting-rich-editors.md",
       "headings": [],
       "outputPath": "/wip/2025-03-28-hunting-rich-editors/index.html",
-      "output": "sha256-a728c269d5229710735bb54eac3ca53f51ee5f019ac37d2a3d9b86570b8fbc82",
+      "output": "sha256-0682343f761e08eb93a9db54681a6f2c5b6fc6a4d033eb8078f419218c629308",
       "inputs": [
         "#template",
         "content/wip/2025-03-28-hunting-rich-editors.md"
@@ -1224,7 +1281,7 @@
         }
       ],
       "outputPath": "/post/2025-03-20-ui-as-code/index.html",
-      "output": "sha256-8fe775ab2937f04942704df0c30ab019a8be7b6047546ad7906d406069124f6f",
+      "output": "sha256-3992bf152e7a275c9ff0f00a0f081bd3cc326da9f2088f7e4b4d79aad8ff57db",
       "inputs": [
         "#template",
         "content/post/2025-03-20-ui-as-code.md"
@@ -1237,7 +1294,7 @@
       "source": "content/post/2025-03-14-development-speed.md",
       "headings": [],
       "outputPath": "/post/2025-03-14-development-speed/index.html",
-      "output": "sha256-0b103c1d04c906dbb74f607227dbf375c85f11ce2405ff1d053e3e9921dd5278",
+      "output": "sha256-ac198f64b01bd2eb47af42d5f62070b34ad1c3c7200877e75481040f5034ae02",
       "inputs": [
         "#template",
         "content/post/2025-03-14-development-speed.md"
@@ -1271,7 +1328,7 @@
         }
       ],
       "outputPath": "/post/2025-02-07-benchmarking-dom-reconciliation/index.html",
-      "output": "sha256-7de47cbb898d4a346930ae269d78e15a513bcde134596afea58f4b55d3c4242e",
+      "output": "sha256-cbb49d01033f2d4e210ddc050850f899f3da8e863410dfbc3448c01f65ed41e9",
       "inputs": [
         "#template",
         "content/post/2025-02-07-benchmarking-dom-reconciliation.md"
@@ -1284,7 +1341,7 @@
       "source": "content/communities.md",
       "headings": [],
       "outputPath": "/communities/index.html",
-      "output": "sha256-0277971e9de3ab5064090749ea2eec1bb45fcc5c0c65c2535bdc2058af6826c3",
+      "output": "sha256-2d3474e882dd0a2cc674540a379cf5737f330ebc7e7d9646f9776183d3d20bfb",
       "inputs": [
         "#template",
         "content/communities.md"
@@ -1500,7 +1557,7 @@
         }
       ],
       "outputPath": "/docs/fluid-integration-language/index.html",
-      "output": "sha256-213bec5dff6efd96f1d23bf961a53781fb41e6417f3fc8291e68e2f0f996f443",
+      "output": "sha256-741cdcaa62c0d905ecfa01903c27a385dbbd50989738a2bdb8cecd7d8e7521d5",
       "inputs": [
         "#template",
         "content/docs/fluid-integration-language.md"
@@ -1596,7 +1653,7 @@
         }
       ],
       "outputPath": "/docs/fluid-ptf/index.html",
-      "output": "sha256-26006f252896603e1115e344df2e84a2270ba207a062042d3e18bc3edf08ceaf",
+      "output": "sha256-ae49e29dd6fd32571f2c74a2b80049b12dbe1e062d0940bcbb449e827ac65a00",
       "inputs": [
         "#template",
         "content/docs/fluid-ptf.md"
@@ -1645,7 +1702,7 @@
         }
       ],
       "outputPath": "/docs/fluid-signals-background/index.html",
-      "output": "sha256-c036dc46ae738725f8f0644f5a4074614c938bb618793869a8492327f0a20f77",
+      "output": "sha256-47050251010f0cc73a1bfc9f9f09c35ee27e381ad07c7810136d7a42b4e17b74",
       "inputs": [
         "#template",
         "content/docs/fluid-signals-background.md"
@@ -1791,7 +1848,7 @@
         }
       ],
       "outputPath": "/docs/fluid-signals/index.html",
-      "output": "sha256-1ca76a5079b09447ce4cfb64cdf797ee162561212371e99828263c528015dab6",
+      "output": "sha256-de5d6839b80c43733b964b158b9347687faa2131c4a9de62a21dd053b3b46591",
       "inputs": [
         "#template",
         "content/docs/fluid-signals.md"
@@ -1827,7 +1884,7 @@
         }
       ],
       "outputPath": "/docs/fluid-tldraw/index.html",
-      "output": "sha256-3113fdaf61f355cd218683659b4e28c6ccc05b3c69f4ce3d39e9368f65107e61",
+      "output": "sha256-1bb84ee4876b6d56158131b4ce958fe91d2a958725a88d38d0cdff0439acf004",
       "inputs": [
         "#template",
         "content/docs/fluid-tldraw.md"
@@ -1988,7 +2045,7 @@
         }
       ],
       "outputPath": "/docs/fluid-view/index.html",
-      "output": "sha256-eff4baab406f6532fdc98c0c5b90dc94dcbb3a89d551bb0da6cfd0878f496ab5",
+      "output": "sha256-4cfb40b6a26c966cb67228ec4b5712a2d138570540047c2537f1f3a3de2972aa",
       "inputs": [
         "#template",
         "content/docs/fluid-view.md"
@@ -2044,7 +2101,7 @@
         }
       ],
       "outputPath": "/docs/linearisation-algorithm/index.html",
-      "output": "sha256-6f8ee3a89dee24ad6fe5555690d7502352db08634904a008713ce50b5bcf166d",
+      "output": "sha256-46172665fae8e9f3384e81f2b01bf71636120b4f608f9d564c971cf212c46590",
       "inputs": [
         "#template",
         "content/docs/linearisation-algorithm.md"
@@ -2068,7 +2125,7 @@
         }
       ],
       "outputPath": "/docs/wend/index.html",
-      "output": "sha256-2cfe3107788980ba5ef18344d4abdee644a01999cc8b25344fd2765232ba65d3",
+      "output": "sha256-9c37decf63992476945957cb7e4da70fa1f4705022d714ffa5482e1319ac4714",
       "inputs": [
         "#template",
         "content/docs/wend.md"
@@ -2112,7 +2169,7 @@
         }
       ],
       "outputPath": "/edit-in-infusion-privacy/index.html",
-      "output": "sha256-85f00ca05a3a7dbaab5337cf0328d9f42af214c0f0fd23f3e09322b9b2b04466",
+      "output": "sha256-8c567cc910da371e17788354090baab8da151d3bc4615299608a23675ce2444e",
       "inputs": [
         "#template",
         "content/edit-in-infusion-privacy.md"
@@ -2125,7 +2182,7 @@
       "source": "content/infusion.md",
       "headings": [],
       "outputPath": "/infusion/index.html",
-      "output": "sha256-ca7db3c18d99a5b6acd1c6d251c817b05d948b19a6fbefb0ac99dfe21b7ba9a2",
+      "output": "sha256-c7fcf79d4b6b876cd63c88c44cf06daa565f5be331863cfd3574200c90a41028",
       "inputs": [
         "#template",
         "content/infusion.md"
@@ -2138,7 +2195,7 @@
       "source": "content/page/about.md",
       "headings": [],
       "outputPath": "/page/about/index.html",
-      "output": "sha256-1dd5b5a03108b90fee8489b38d28cfb259718f13e70d959ad20cc8900991afda",
+      "output": "sha256-24a9e90accc3fb6e2c759d10b1804b22e5d10b89e49a74780d5872f365d2ed66",
       "inputs": [
         "#template",
         "content/page/about.md"
@@ -2151,7 +2208,7 @@
       "source": "content/projects.md",
       "headings": [],
       "outputPath": "/projects/index.html",
-      "output": "sha256-dade30751164a2a3271a4c0e1136f183d1167c8ec6f6c12795ddaeab05d6942a",
+      "output": "sha256-6a7ae38254f374b11c4f65062e69035fc7231874413182cda843cd7d110e4553",
       "inputs": [
         "#template",
         "content/projects.md"
@@ -2164,7 +2221,7 @@
       "source": "content/term/a-good-function.md",
       "headings": [],
       "outputPath": "/term/a-good-function/index.html",
-      "output": "sha256-755a36fc132e12157ff0f1b9273a7f69b2043951ec91ed3a7643d00f7faf6d16",
+      "output": "sha256-2f04473ccd629dd568b2ce1739e6c5197f2190a43d3a73e4cfa36fe908e4e53b",
       "inputs": [
         "#template",
         "content/term/a-good-function.md"
@@ -2183,7 +2240,7 @@
         }
       ],
       "outputPath": "/term/cod-reactivity/index.html",
-      "output": "sha256-6ef1b4ff9502c3b8919fd13ee186267945aaa893687298e15a5edc1d8e9a8ea9",
+      "output": "sha256-41a38b0813b0672add329e5a6351c9ceffea5ba062c8d2591747d359df8936f5",
       "inputs": [
         "#template",
         "content/term/cod-reactivity.md"
@@ -2196,7 +2253,7 @@
       "source": "content/term/disclosable-computing.md",
       "headings": [],
       "outputPath": "/term/disclosable-computing/index.html",
-      "output": "sha256-c216823d8ff19412d72d339d4f2df3b959cf5a536fc8600a1f04d57b403e926b",
+      "output": "sha256-5a586d385636c7dab1f61b08c9d6e9ce874bf216a2fe5c4abad2a8268676f3ae",
       "inputs": [
         "#template",
         "content/term/disclosable-computing.md"
@@ -2209,7 +2266,7 @@
       "source": "content/term/divergence.md",
       "headings": [],
       "outputPath": "/term/divergence/index.html",
-      "output": "sha256-c18d148529f3f7ceb6c368ba726de9a52f68f8367da56954a6b4da7c5d8ee69b",
+      "output": "sha256-5563c87ede8245a635792c2a928c0acbbffe58365a478d321dff2e03cbe4b276",
       "inputs": [
         "#template",
         "content/term/divergence.md"
@@ -2222,7 +2279,7 @@
       "source": "content/term/end-user-programming.md",
       "headings": [],
       "outputPath": "/term/end-user-programming/index.html",
-      "output": "sha256-1e3184833c3e0b057c2cc1628b2cd698ae5b270b3104c25cb665a9bfe9911061",
+      "output": "sha256-3d804ee549d7bd5c03c3c04eec0683619c7bc0549fa101dcc4f4df765e90c5b8",
       "inputs": [
         "#template",
         "content/term/end-user-programming.md"
@@ -2235,7 +2292,7 @@
       "source": "content/term/externalisability.md",
       "headings": [],
       "outputPath": "/term/externalisability/index.html",
-      "output": "sha256-1c8a10ac9c269960e1a3978ee11717ea807559e04d93fbbcdf7f15eeb4339b6a",
+      "output": "sha256-88652bf3eea29cd886362cb6865b8d65b0fb094aef297ad57101017ac9fd1af7",
       "inputs": [
         "#template",
         "content/term/externalisability.md"
@@ -2269,7 +2326,7 @@
         }
       ],
       "outputPath": "/term/glitch/index.html",
-      "output": "sha256-5cf6820faa038dc558505cbc74db2ac7c08975bf8dc9d7389f745c6a8a1c9fa2",
+      "output": "sha256-2ba45d49b83374e031ef46f2df01c872f61122ad5f3f3c5ba9cdd0b90080d493",
       "inputs": [
         "#template",
         "content/term/glitch.md"
@@ -2282,7 +2339,7 @@
       "source": "content/term/habitable.md",
       "headings": [],
       "outputPath": "/term/habitable/index.html",
-      "output": "sha256-8c0c121d79ff08fa7668074b5d05ee8f3754b6f0434e2c5dbe4b4b46a9215b50",
+      "output": "sha256-88d0ef6ebc68cd44e203ac5bebb500fa067f7851f108558653a02c72736760e0",
       "inputs": [
         "#template",
         "content/term/habitable.md"
@@ -2295,7 +2352,7 @@
       "source": "content/term/integration-domain.md",
       "headings": [],
       "outputPath": "/term/integration-domain/index.html",
-      "output": "sha256-63c1a13327ad8db36ad8ddf170d87db837118e025e19ed0792969fd4f0cb4647",
+      "output": "sha256-b50b768cace245c714e61de544c9de0892480540d7c5b7c8e01e42df8da80e7f",
       "inputs": [
         "#template",
         "content/term/integration-domain.md"
@@ -2308,7 +2365,7 @@
       "source": "content/term/lithification.md",
       "headings": [],
       "outputPath": "/term/lithification/index.html",
-      "output": "sha256-a5f3100d03624e7ffd59559e85732e91fda89885a072b08f044fdc8dcb116a08",
+      "output": "sha256-84460b14b425823723ecefced6a69141a7d20e0b107583b35c11f96e050791c5",
       "inputs": [
         "#template",
         "content/term/lithification.md"
@@ -2321,7 +2378,7 @@
       "source": "content/term/substrate.md",
       "headings": [],
       "outputPath": "/term/substrate/index.html",
-      "output": "sha256-6c4a183745e85397d94e956ed710a4617b8780e7469c9eb431408cab0f1ca80d",
+      "output": "sha256-50afb0e32d398ee14b5d01e8cfe8705e6e8ca250694b06c4221e44566b55b95c",
       "inputs": [
         "#template",
         "content/term/substrate.md"
@@ -2334,7 +2391,7 @@
       "source": "content/term/unavailable-value.md",
       "headings": [],
       "outputPath": "/term/unavailable-value/index.html",
-      "output": "sha256-0bfb8a8af46f3bf883302c599e97edecf2993d7a9308a56ff1121bbb5f7056bd",
+      "output": "sha256-3d0f003fac85bf9fccaabf45170d5b52f81e9e802bff66986f8371a3c73f4041",
       "inputs": [
         "#template",
         "content/term/unavailable-value.md"
@@ -2347,7 +2404,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/tags/index.html",
-      "output": "sha256-d5358c04fa2753f50f8dea55bd7f09df5b73da864e9391a30c570bdbe8ba6fe0",
+      "output": "sha256-70c66ab2854f7859de4f96b0f436cb85e8f50d8bb4b609adf443ecfff13bb7dd",
       "inputs": [
         "#template"
       ]
@@ -2359,7 +2416,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/categories/index.html",
-      "output": "sha256-961b90e009a17a15bae9dc66096645ca24010a1940d23033d54c9e0b673df4d5",
+      "output": "sha256-273e29b17886bdfabcfd458d9059c5ee5ff8f59b1efd6c7ef1ab620fa87b5df9",
       "inputs": [
         "#template",
         "content/term/a-good-function.md",
@@ -2383,7 +2440,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/categories/term/index.html",
-      "output": "sha256-1ccd36dc76099a97d901d2e08a7e979d60275eadbb19932c72ce00bfec636c3e",
+      "output": "sha256-d23393dba70c2d2c2e0fba30d6b9ebc8af166feb0b629e75bcbb2fe36cf9c052",
       "inputs": [
         "#template",
         "content/term/a-good-function.md",
@@ -2405,7 +2462,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/categories/term/page/2/index.html",
-      "output": "sha256-a0b2d42edf09a515be6012ea84e9191b4c1ef41ac9dcbeecd53999f4a49aa51a",
+      "output": "sha256-834af463332d16775b482588bc0ad2b555c02c916186ed72a94a42ea9e723826",
       "inputs": [
         "#template",
         "content/term/substrate.md",
@@ -2419,7 +2476,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/404.html",
-      "output": "sha256-ff462813c410daf0b2415edba288be505858a5162613d28007025045b45c4b2c",
+      "output": "sha256-ab2fea3ac6ed1f04f6305a4ec6e1343ba4c941dbe24c35bae0f0a8dbaa065121",
       "inputs": [
         "#template"
       ]
