@@ -53,10 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       built: ${{ steps.bases.outputs.build }}
-    env:
-      # Where the site is built: a worktree of gh-pages
-      SITE_DIR: ${{ runner.temp }}/site
     steps:
+      # Where the site is built: a worktree of gh-pages. The runner context, which names the runner's temporary
+      # directory, is not available to a job's env, so it is set from the shell, for all the steps after
+      - name: Name the site's directory
+        run: echo "SITE_DIR=$RUNNER_TEMP/site" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
