@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 /* Shared pure helpers for both energy chart renderers, held with the layer they serve. */
 var energy = window.energy || {};
 window.energy = energy;

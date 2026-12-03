@@ -19,6 +19,116 @@
 ><link href="../../css/codeblock.css" rel="stylesheet"
 ><link href="../../css/beautifulWend.css" rel="stylesheet"
 ><link href="../../css/ponder.css" rel="stylesheet"
+><style id="fl-style-ponder.codeBox-0">
+.fluid-code-box-wrapper {
+    display: flex;
+    gap: 1em;
+    align-items: flex-start;
+    margin: 1em 0;
+}
+
+/* The box is rendered onto the <pre> placing it, whose styling as a block of code is undone */
+pre.fluid-code-box-wrapper {
+    white-space: normal;
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    overflow: visible;
+    word-break: normal;
+}
+
+.fluid-code-box-wrapper .fa {
+    font-size: 14px;
+}
+
+.fluid-code-box-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.fluid-code-box-editor textarea.fluid-code-box {
+    font-family: "Consolas", monospace;
+    font-size: 0.9em;
+    padding: 0.5em;
+}
+
+.fluid-code-box-editor-frame {
+    position: relative;
+    display: inline-block;
+}
+
+.fluid-code-box-copy {
+    position: absolute;
+    top: 0.4em;
+    right: 0.4em;
+    border: none;
+    background: transparent;
+    padding: 0.25em 0.4em;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1;
+    border-radius: 3px;
+}
+
+.fluid-code-box-copy:hover {
+    color: #000;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.fluid-code-box-copy:focus-visible {
+    outline: 2px solid #4a90e2;
+    outline-offset: 1px;
+}
+
+.fluid-code-box-run {
+    align-self: flex-start;
+    padding: 0.1em 0.6em;
+    cursor: pointer;
+}
+
+.fluid-code-box-results {
+    flex: 1;
+    min-width: 20em;
+    border: 1px solid #ccc;
+    background: #f7f7f7;
+    font-family: "Consolas", monospace;
+    font-size: 0.9em;
+}
+
+.fluid-code-box-results-header {
+    padding: 0.4em 0.6em;
+    background: #e4e4e4;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+}
+
+@media (prefers-color-scheme: dark) {
+    .fluid-code-box-results-header {
+        background: #505050;
+    }
+    .fluid-code-box-results {
+        background: #222;
+    }
+}
+
+.fluid-code-box-results-panel {
+    padding: 0.5em 0.6em;
+    min-height: 4em;
+    white-space: pre-wrap;
+}
+
+.fluid-code-box-output-line {
+    padding: 0.1em 0;
+}
+
+.fluid-code-box-output-error {
+    color: #b00020;
+}
+</style
 ><style id="fl-style-fluid.liveExample-0">
 .fl-live-example {
     display: grid;
@@ -178,6 +288,8 @@
    "%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue",
    "%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue",
    "%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue",
+   "%beautifulWend/adapt/giscus/beautifulWend-document-giscus.vue",
+   "%beautifulWend/adapt/giscus/beautifulWend-feature-giscus.vue",
    "%beautifulWend/adapt/katex/beautifulWend-document-katex.vue",
    "%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue",
    "%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue",
@@ -244,7 +356,8 @@
    "%wendWidgets/energy-chartSvg.vue",
    "%wendWidgets/energy-dataExtrapolated.vue",
    "%wendWidgets/energy-dataHistory.vue",
-   "%wendWidgets/energy-driver.vue"
+   "%wendWidgets/energy-driver.vue",
+   "%wendWidgets/ponder-codeBox.vue"
   ],
   "pageBoot": "../../js/wend-wend/js/pageBoot.js",
   "root": "beautifulWend.site"
@@ -282,8 +395,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.4.5.js",
-    "../../js/fluid-markdown/wend-pages-1.4.5.js"
+    "../../js/fluid-markdown/wend-markdown-1.4.6.js",
+    "../../js/fluid-markdown/wend-pages-1.4.6.js"
    ],
    "global": "wendMarkdown"
   },
@@ -294,7 +407,7 @@
  },
  "source": {
   "path": "content/docs/fluid-signals.md",
-  "hash": "sha256-24d42abc79f0cc6c63035921e856bebe86798b54896f761f2dedac3552d62489"
+  "hash": "sha256-b489ca658884e3d6fc6f61f47539a3b4a9ccaaf6005f63e758cb587db95f213a"
  },
  "blocks": [
   {
@@ -338,10 +451,6 @@
 ></div
 ></header
 ><div role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><article role="main" class="blog-post"><div data-fluid-block="markdown"><link crossorigin="anonymous" rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
->
-<script src="../../js/fluid-code-box.js"></script
->
-<link href="../../css/fluid-code-box.css" rel="stylesheet"
 >
 <p>This page documents the API of <code>fluid.cell</code>, the primitive of the reactive library underlying Fluid Infusion 6.
 You can read <a href="../../docs/fluid-signals-background">background information</a> on how <code>fluid.cell</code> offers extra capabilities
@@ -529,14 +638,13 @@ If an existing relation is present on the target cell with the same key, it will
 >
 <p>Here is a basic example setting up two cells connected by a simple computation:</p
 >
-<textarea class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="7" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
 const B = fluid.cell().computed(a => a + 1, [A]);
 
-console.log("B's value computed to ", B.get()); // Outputs 2
-</textarea
+console.log("B's value computed to ", B.get()); // Outputs 2</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <p>For a more advanced example setting up and tearing down bidirectional relationships, you can see the
 visual test sample for <a href="https://ponder.org.uk/post/2026-02-20-reactivity-for-malleability/?selectedTest=bidirectional_tests_-_temperature_conversion_with_two_nodes">Bidirectional temperature conversion</a>
@@ -565,22 +673,25 @@ promise, but once its value is available.</p
 an <code>async</code> function, and a plain function which returns a promise, are treated alike. Once a computation has returned a
 promise or async iterator, its cell is marked pending from the outset of each later run.</p
 >
+<p>The examples which load <code>fluid.cell</code> on its own, as here, load it from the latest release of Infusion 6 on npm, 6.7.3,
+which predates this discovery - there, an asynchronous computation is declared by <code>Cell.asyncComputed</code> in place of
+<code>Cell.computed</code>, with the same arguments.</p
+>
 <p>Here’s an example receiving a result through an asynchronous computation. Rather than manually waiting for event turns
 as here, asynchronous results are more conveniently received through <a href="#fluidcellsignaltopromisevalsignal">fluid.cell.signalToPromise</a>, see below.</p
 >
-<textarea rows="13" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="12" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().computed(a =>
+const B = fluid.cell().asyncComputed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 B.get(); // Trigger fetch of B - returns unavailable value
 
 await new Promise(resolve => setTimeout(() => resolve(), 0)); // Wait for async propagation
 
-console.log("B's value computed to ", B.get()); // Outputs B's value computed to 2
-</textarea
+console.log("B's value computed to ", B.get()); // Outputs B's value computed to 2</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <h3 id="fluidcelleffectfn-staticsources-props"><a href="#fluidcelleffectfn-staticsources-props" aria-label="fluid.cell.effect(fn, [staticSources], [props])" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>fluid.cell.effect(fn, [staticSources], [props])</h3
 >
@@ -650,7 +761,7 @@ is disposed via <code>Effect.dispose()</code>.</p
 <p>This simple example follows the pattern of previous examples, but actively pulls updates to B using an effect
 rather than manually pulling them via <code>get()</code>:</p
 >
-<textarea class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="16" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
@@ -665,15 +776,14 @@ A.set(2);
 
 fluid.cell.stabilize() // Outputs B's value computed to 3
 
-Blogger.dispose();
-</textarea
+Blogger.dispose();</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <p>This example shows <code>fluid.cell</code>’s <em><strong>source tracking</strong></em> facility. If a source of changes is tagged by using the
 <code>source</code> argument to <a href="#cellsetnewvalue-options"><code>Cell.set</code></a>, changes due to this source can skip notifying an effect with a matching
 <code>excludeSource</code> argument. This can be helpful when interfacing with external systems which should not be
 notified of changes that they themselves have caused:</p
 >
-<textarea class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="17" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell();
 const B = fluid.cell().computed(a => a + 1, [A]);
@@ -689,8 +799,7 @@ fluid.cell.stabilize(); // Outputs B's value computed to 3
 
 A.set(3, {source: "scrollbar"});
 
-fluid.cell.stabilize(); // No notification: B excludes scrollbar source
-</textarea
+fluid.cell.stabilize(); // No notification: B excludes scrollbar source</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <p>An effect which is skipped - because its arguments are unchanged, or through <code>includeSource</code> or <code>excludeSource</code> - keeps
 observing every cell it read dynamically when it last ran, and still waits on any of them which is pending. An effect
@@ -774,7 +883,7 @@ reaction will be used instead.</li
 in progress, in the form of an array of nodes reaching back from the supplied cell to the one whose modification
 triggered the reaction. The triggering cell appears first in the array.</p
 >
-<textarea class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="19" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1, {name: "A"});
 
@@ -792,8 +901,7 @@ A.set(2);
 
 fluid.cell.stabilize(); // Outputs "Blogger, B, A"
 
-Blogger.dispose();
-</textarea
+Blogger.dispose();</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <h2 id="utilities"><a href="#utilities" aria-label="Utilities" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Utilities</h2
 >
@@ -810,16 +918,15 @@ Blogger.dispose();
 >
 <p>The <a href="#asynchronous-computations">asynchronous computation</a> example from above is more conveniently written:</p
 >
-<textarea class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs";
+<pre class="fluid-code-box-wrapper" fluid-layers="ponder.codeBox"><div class="fluid-code-box-editor"><div class="fluid-code-box-editor-frame"><textarea rows="9" cols="80" spellcheck="false" class="fluid-code-box">import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs";
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().computed(a =>
+const B = fluid.cell().asyncComputed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 console.log("B's value computed to ",
-    await (fluid.cell.signalToPromise(B))); // Outputs B's value computed to 2
-</textarea
+    await (fluid.cell.signalToPromise(B))); // Outputs B's value computed to 2</textarea><button title="Copy to clipboard" aria-label="Copy code to clipboard" type="button" class="fluid-code-box-copy"><i aria-hidden="true" class="fa fa-clone"></i></button></div><button type="button" class="fluid-code-box-run">Run it</button></div><div class="fluid-code-box-results"><div class="fluid-code-box-results-header">Results</div><div class="fluid-code-box-results-panel"></div></div></pre
 >
 <h3 id="cellrefreshstaticsources"><a href="#cellrefreshstaticsources" aria-label="Cell.refresh(staticSources)" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Cell.refresh(staticSources)</h3
 >
@@ -978,7 +1085,7 @@ and in this context, “Error propagation across async graph”, “Error propag
 ><ul class="pager blog-pager"><li class="previous"><a title="Fluid tldraw integration" href="../../docs/fluid-tldraw/" data-placement="top" data-toggle="tooltip">← Previous Post</a></li
 ><li class="next"><a title="Fluid Signals background" href="../../docs/fluid-signals-background/" data-placement="top" data-toggle="tooltip">Next Post →</a></li
 ></ul
-><script data-lang="en" data-category-id="DIC_kwDOOKllGM4CvhAS" data-category="Announcements" data-repo-id="R_kgDOOKllGA" data-repo="amb26/ponder" async crossorigin="anonymous" data-theme="light" data-input-position="bottom" data-emit-metadata="0" data-reactions-enabled="0" data-strict="0" data-mapping="pathname" src="https://giscus.app/client.js"></script
+><div data-giscus="{&quot;lang&quot;:&quot;en&quot;,&quot;params&quot;:{&quot;theme&quot;:&quot;light&quot;,&quot;reactionsEnabled&quot;:&quot;0&quot;,&quot;emitMetadata&quot;:&quot;0&quot;,&quot;inputPosition&quot;:&quot;bottom&quot;,&quot;repo&quot;:&quot;amb26/ponder&quot;,&quot;repoId&quot;:&quot;R_kgDOOKllGA&quot;,&quot;category&quot;:&quot;Announcements&quot;,&quot;categoryId&quot;:&quot;DIC_kwDOOKllGM4CvhAS&quot;,&quot;strict&quot;:&quot;0&quot;,&quot;term&quot;:&quot;docs/fluid-signals/&quot;}}" class="giscus"></div
 ></div
 ></div
 ></div
@@ -995,7 +1102,8 @@ and in this context, “Error propagation across async graph”, “Error propag
 ></div
 ></div
 ></footer
-><fluid-module src="../../js/wend-wend/" id="wend"></fluid-module><fluid-module src="../../js/wend-beautifulWend/" id="beautifulWend"></fluid-module><fluid-module src="../../js/wend-ponderSite/" id="ponderSite"></fluid-module><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/katex/beautifulWend-document-katex.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-comments-giscus.vue"></fluid-import><fluid-import src="%wend/sfc/wend-alias.vue"></fluid-import><fluid-import src="%wend/sfc/wend-content.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-document.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-footer.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-bigimg.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-head.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-listPager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-list.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-notFound.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-single.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-terms.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcons.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcon.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navbar.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-leaf.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-parent.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pageMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postPreview.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-relatedPosts.vue"></fluid-import><fluid-import src="%wend/sfc/wend-scriptTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-shareLinks.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-site.vue"></fluid-import><fluid-import src="%wend/sfc/wend-stylesheetTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-tags.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-termPanel.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue"></fluid-import><fluid-import src="%infusion-6/src/components/sfc/fluid-liveExample.vue"></fluid-import><fluid-module src="../../sfc/" id="wendWidgets"></fluid-module><fluid-import src="%wendWidgets/energy-chartBase.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartChartJs.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartSvg.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataExtrapolated.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataHistory.vue"></fluid-import><fluid-import src="%wendWidgets/energy-driver.vue"></fluid-import><script fluid-hydrated="%infusion-6" src="../../js/infusion-6/src/framework/core/js/FluidBoot.js"></script
+><script src="../../js/beautifulWend-giscus.js" fluid-client=""></script
+><fluid-module src="../../js/wend-wend/" id="wend"></fluid-module><fluid-module src="../../js/wend-beautifulWend/" id="beautifulWend"></fluid-module><fluid-module src="../../js/wend-ponderSite/" id="ponderSite"></fluid-module><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-document-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-feature-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/katex/beautifulWend-document-katex.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-comments-giscus.vue"></fluid-import><fluid-import src="%wend/sfc/wend-alias.vue"></fluid-import><fluid-import src="%wend/sfc/wend-content.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-document.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-footer.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-bigimg.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-head.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-listPager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-list.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-notFound.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-single.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-terms.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcons.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcon.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navbar.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-leaf.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-parent.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pageMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postPreview.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-relatedPosts.vue"></fluid-import><fluid-import src="%wend/sfc/wend-scriptTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-shareLinks.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-site.vue"></fluid-import><fluid-import src="%wend/sfc/wend-stylesheetTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-tags.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-termPanel.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue"></fluid-import><fluid-import src="%infusion-6/src/components/sfc/fluid-liveExample.vue"></fluid-import><fluid-module src="../../sfc/" id="wendWidgets"></fluid-module><fluid-import src="%wendWidgets/energy-chartBase.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartChartJs.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartSvg.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataExtrapolated.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataHistory.vue"></fluid-import><fluid-import src="%wendWidgets/energy-driver.vue"></fluid-import><fluid-import src="%wendWidgets/ponder-codeBox.vue"></fluid-import><script fluid-hydrated="%infusion-6" src="../../js/infusion-6/src/framework/core/js/FluidBoot.js"></script
 ><script data-fluid-boot-page="" fluid-hydrated="%wend" src="../../js/wend-wend/js/pageBoot.js"></script
 ></body
 ></html

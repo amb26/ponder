@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 /* Data layer: the history of the best frontier model's energy per task. */
 fluid.def("energy.dataHistory", {
     $layers: "energy.chartBase",
@@ -7,9 +9,9 @@ fluid.def("energy.dataHistory", {
     yMin: 100,
     rawSeries: [
         { label: "Total (energy per attempt ÷ success rate)", color: "blue", width: 2.5,
-          data: [6430, 3420, 2200, 1450, 940, 620, 470, 350, 270] },
+            data: [6430, 3420, 2200, 1450, 940, 620, 470, 350, 270] },
         { label: "Energy per attempt only", color: "orange", width: 2.5,
-          data: [2250, 1710, 1300, 990, 750, 570, 430, 330, 250] }
+            data: [2250, 1710, 1300, 990, 750, 570, 430, 330, 250] }
     ]
 });
 </script>

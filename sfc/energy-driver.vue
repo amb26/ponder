@@ -4,6 +4,8 @@
 <fluid-import src="./energy-chartSvg.vue"></fluid-import>
 <fluid-import src="./energy-chartChartJs.vue"></fluid-import>
 <script>
+"use strict";
+
 /* Concrete charts: renderer layer + data layer, both resting on energy.chartBase. */
 fluid.def("energy.historyChart", { $layers: ["energy.chartSvg", "energy.dataHistory"] });
 fluid.def("energy.extrapolatedChart", { $layers: ["energy.chartChartJs", "energy.dataExtrapolated"] });

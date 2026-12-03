@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 var energy = window.energy = window.energy || {};
 /* Renderer layer 1: dependency-free SVG, standing in for the app-native chart widget. */
 energy.renderSvg = function (container, labels, series, yMin, yMax, yTitle) {
