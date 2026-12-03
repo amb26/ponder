@@ -8,7 +8,7 @@ a fellow [substratist](https://2025.programming-conference.org/home/substrates-2
 many other works is the maintainer of a powerful, user-friendly parsing toolkit [Ohm](https://ohmjs.org/).
 
 Patrick pinged me last week
-explaining that he was contemplating a collaboration with [Camille](https://www.lri.fr/~gobert/) and 
+explaining that he was contemplating a collaboration with [Camille](https://camillegobert.fr/) and 
 [Yann](https://www.yanntrividic.fr/?lang=en) who were building a document publishing pipeline sourced from, amongst other
 formats, [AsciiDoc](https://asciidoc.org/)
 (for related details see Camille's recent [PhD thesis](https://theses.hal.science/tel-04551620v1/file/125450_GOBERT_2024_diffusion.pdf)).

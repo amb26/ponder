@@ -5,8 +5,6 @@ type: infusion-docs
 ---
 
 <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" crossorigin="anonymous">
-<script src="/js/fluid-code-box.js"></script>
-<link rel="stylesheet" href="/css/fluid-code-box.css" />
 
 This page documents the API of `fluid.cell`, the primitive of the reactive library underlying Fluid Infusion 6.
 You can read [background information](/docs/fluid-signals-background) on how `fluid.cell` offers extra capabilities
@@ -155,15 +153,15 @@ The additional `ComputedProps` argument can contain the following fields:
 
 Here is a basic example setting up two cells connected by a simple computation:
 
-<textarea class="fluid-code-box">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
 const B = fluid.cell().computed(a => a + 1, [A]);
 
 console.log("B's value computed to ", B.get()); // Outputs 2
-</textarea>
+</pre>
 
 For a more advanced example setting up and tearing down bidirectional relationships, you can see the
 visual test sample for [Bidirectional temperature conversion](https://ponder.org.uk/post/2026-02-20-reactivity-for-malleability/?selectedTest=bidirectional_tests_-_temperature_conversion_with_two_nodes)
@@ -188,15 +186,19 @@ Whether a computation is asynchronous is discovered from what its function retur
 an `async` function, and a plain function which returns a promise, are treated alike. Once a computation has returned a
 promise or async iterator, its cell is marked pending from the outset of each later run.
 
+The examples which load `fluid.cell` on its own, as here, load it from the latest release of Infusion 6 on npm, 6.7.3,
+which predates this discovery - there, an asynchronous computation is declared by `Cell.asyncComputed` in place of
+`Cell.computed`, with the same arguments.
+
 Here's an example receiving a result through an asynchronous computation. Rather than manually waiting for event turns
 as here, asynchronous results are more conveniently received through [fluid.cell.signalToPromise](#fluidcellsignaltopromisevalsignal), see below.
 
-<textarea class="fluid-code-box" rows="13">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().computed(a =>
+const B = fluid.cell().asyncComputed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 B.get(); // Trigger fetch of B - returns unavailable value
@@ -204,7 +206,7 @@ B.get(); // Trigger fetch of B - returns unavailable value
 await new Promise(resolve => setTimeout(() => resolve(), 0)); // Wait for async propagation
 
 console.log("B's value computed to ", B.get()); // Outputs B's value computed to 2
-</textarea>
+</pre>
 
 ### fluid.cell.effect(fn, [staticSources], [props])
 
@@ -241,8 +243,8 @@ is disposed via `Effect.dispose()`.
 This simple example follows the pattern of previous examples, but actively pulls updates to B using an effect
 rather than manually pulling them via `get()`:
 
-<textarea class="fluid-code-box">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
@@ -258,15 +260,15 @@ A.set(2);
 fluid.cell.stabilize() // Outputs B's value computed to 3
 
 Blogger.dispose();
-</textarea>
+</pre>
 
 This example shows `fluid.cell`'s ___source tracking___ facility. If a source of changes is tagged by using the 
 `source` argument to [`Cell.set`](#cellsetnewvalue-options), changes due to this source can skip notifying an effect with a matching
 `excludeSource` argument. This can be helpful when interfacing with external systems which should not be
 notified of changes that they themselves have caused:
 
-<textarea class="fluid-code-box">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell();
 const B = fluid.cell().computed(a => a + 1, [A]);
@@ -283,7 +285,7 @@ fluid.cell.stabilize(); // Outputs B's value computed to 3
 A.set(3, {source: "scrollbar"});
 
 fluid.cell.stabilize(); // No notification: B excludes scrollbar source
-</textarea>
+</pre>
 
 An effect which is skipped - because its arguments are unchanged, or through `includeSource` or `excludeSource` - keeps
 observing every cell it read dynamically when it last ran, and still waits on any of them which is pending. An effect
@@ -352,8 +354,8 @@ Reports the cause of any reaction which has updated a given cell, or else the on
 in progress, in the form of an array of nodes reaching back from the supplied cell to the one whose modification
 triggered the reaction. The triggering cell appears first in the array.
 
-<textarea class="fluid-code-box">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs"
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1, {name: "A"});
 
@@ -372,7 +374,7 @@ A.set(2);
 fluid.cell.stabilize(); // Outputs "Blogger, B, A"
 
 Blogger.dispose();
-</textarea>
+</pre>
 
 ## Utilities
 
@@ -384,17 +386,17 @@ Gear from the world of signals into a Promise that can be `await`ed.
 
 The [asynchronous computation](#asynchronous-computations) example from above is more conveniently written:
 
-<textarea class="fluid-code-box">
-import fluid from "https://unpkg.com/infusion-6@6.1.0/dist/FluidCell.mjs";
+<pre fluid-layers="ponder.codeBox">
+import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs";
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().computed(a =>
+const B = fluid.cell().asyncComputed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 console.log("B's value computed to ",
     await (fluid.cell.signalToPromise(B))); // Outputs B's value computed to 2
-</textarea>
+</pre>
 
 ### Cell.refresh(staticSources)
 

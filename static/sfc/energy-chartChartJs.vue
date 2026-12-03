@@ -1,5 +1,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" data-fl-scope="global" fluid-client></script>
 <script>
+"use strict";
+
 var energy = window.energy = window.energy || {};
 /* Renderer layer 2: Chart.js canvas, as in the iframe widget. */
 energy.renderChartJs = function (container, labels, series, yMin, yMax, yTitle) {

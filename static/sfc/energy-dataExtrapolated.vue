@@ -1,4 +1,6 @@
 <script>
+"use strict";
+
 /* Data layer: frontier vs flash, extrapolated past the history. */
 var energy = window.energy = window.energy || {};
 energy.nul = energy.nul || (n => Array(n).fill(null));
