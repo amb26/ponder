@@ -16,7 +16,7 @@ wend/             The site's own parts - see wend/README.md
   site.html         The host document, which declares Infusion and imports every SFC of the site's modules
   editing.json      The editing configuration - the repository and branch edits are committed to, and what may be edited
   sfc/shortcodes/   The site's shortcodes, as components
-docs/             The built site, which GitHub Pages publishes - written by the build, never edited by hand
+docs/             The site as built locally, to be browsed - never committed, see Publishing
 notes/            Design notes and requirements gathered while building wend, to be moved elsewhere
 checklinks.js     Checks that every link of the built site resolves - npm test
 ```
@@ -64,8 +64,10 @@ Within the markdown:
 ## Publishing
 
 `.github/workflows/build-site.yml` builds the site whenever its sources change on the branch named in
-`wend/editing.json`, and commits the rebuilt `docs/` to that branch. GitHub Pages serves ponder.org.uk from `docs/` on
-`main`.
+`wend/editing.json`, and deploys it to GitHub Pages, which serves ponder.org.uk - the repository's Pages source is
+"GitHub Actions". The built site is never committed to that branch: the workflow keeps it on `gh-pages`, of which it is
+the only writer, and builds against what it built before, so that only what a change invalidates is rebuilt. Nobody need
+check `gh-pages` out, and `docs/`, where a local build writes the site, is ignored by git.
 
 ## Editing in place
 
@@ -73,7 +75,7 @@ The "Edit in Infusion" extension for Chrome, from Infusion 6's `extension/edit-i
 published site in place: its content, and the parts of its framing which `wend/editing.json` lists, e.g. the footer.
 Each edit is committed, as the user signed in to GitHub, to the repository and branch which `wend/editing.json` names.
 The workflow then rebuilds the site, and the extension recognises the edit as published once the rebuilt site's
-`docs/fluid-trace.json` records it.
+`fluid-trace.json` records it.
 
 An edit to a file of the theme is not made in `node_modules/@fluid-project/wend-theme-beautiful` but in the site's own copy of the file, under
 `wend/override/`, which takes the place of the theme's - see `overrides` in `wend.site.json`.

@@ -8,8 +8,7 @@
   "scripts": {
     "test": "node checklinks.js",
     "lint": "eslint --format ./node_modules/@fluid-project/fluid-lint/eslint-summary-formatter.cjs .",
-    "build": "wend-build",
-    "bump": "git add -A && git checkout --no-overlay HEAD -- docs && git commit"
+    "build": "wend-build"
   },
   "repository": {
     "type": "git",

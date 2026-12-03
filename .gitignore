@@ -5,3 +5,7 @@ node_modules/
 
 # Names a local checkout of Infusion 6 to build against - see README.md
 moduleOverrides.json5
+
+# The built site - built and deployed by .github/workflows/build-site.yml, which keeps it on the gh-pages branch. A local
+# build writes it here, to be browsed, and never committed
+docs/
