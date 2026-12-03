@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en" itemtype="http://schema.org/WebPage" itemscope fluid-site-root="../../"><head><meta charset="utf-8"
+><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"
+><title>Hunting rich editors - Antranig Basman</title
+><meta content="The substrate’s transition to editability will need to present a “mostly rendered” view of itself – managed by some form of rich text editor. A huge “grab-bag list” is at JefMari’…" name="description"
+><meta content="Antranig Basman" name="author"
+><meta content="Hunting rich editors" property="og:title"
+><meta content="The substrate’s transition to editability will need to present a “mostly rendered” view of itself – managed by some form of rich text editor. A huge “grab-bag list” is at JefMari’…" property="og:description"
+><meta content="https://ponder.org.uk/img/pond.jpg" property="og:image"
+><meta content="https://ponder.org.uk/wip/2025-03-28-hunting-rich-editors/" property="og:url"
+><meta content="website" property="og:type"
+><meta content="Antranig Basman" property="og:site_name"
+><link href="../../img/favicon.ico" type="image/x-icon" rel="icon"
+><meta content="Infusion 6" name="generator"
+><link title="Antranig Basman" href="https://ponder.org.uk/index.xml" type="application/rss+xml" rel="alternate"
+><link href="../../fontawesome/css/all.min.css" rel="stylesheet"
+><link href="../../css/beautifulWend-base.css" rel="stylesheet"
+><link href="../../css/main.css" rel="stylesheet"
+><link href="../../css/highlight.min.css" rel="stylesheet"
+><link href="../../css/codeblock.css" rel="stylesheet"
+><link href="../../css/beautifulWend.css" rel="stylesheet"
+><link href="../../css/ponder.css" rel="stylesheet"
+><script fluid-hydrated="provenance" id="fluid-provenance" type="application/fluid-provenance+json">
+{
+ "version": 1,
+ "repo": "amb26/ponder",
+ "branch": "main",
+ "trace": "../../fluid-trace.json",
+ "previewWorker": "../../wend-preview-sw.js",
+ "page": "/wip/2025-03-28-hunting-rich-editors/",
+ "model": "index.model.json",
+ "migration": {
+  "framework": {
+   "root": "../../js/infusion-6/",
+   "files": [
+    "src/framework/core/js/FluidCore.js",
+    "src/framework/core/js/FluidSignals.js",
+    "src/framework/core/js/Fluid.js",
+    "src/framework/core/js/FluidModules.js",
+    "src/framework/core/js/FluidIL.js",
+    "src/framework/core/js/FluidView.js",
+    "src/framework/core/js/FluidPTF.js",
+    "src/framework/core/js/template-parser.js",
+    "src/framework/core/js/FluidView-browser.js"
+   ]
+  },
+  "modules": {
+   "wend": "../../js/wend-wend/",
+   "beautifulWend": "../../js/wend-beautifulWend/",
+   "ponderSite": "../../js/wend-ponderSite/",
+   "wendWidgets": "../../sfc/"
+  },
+  "siteImports": [
+   "%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue",
+   "%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue",
+   "%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue",
+   "%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue",
+   "%beautifulWend/adapt/katex/beautifulWend-document-katex.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue",
+   "%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue",
+   "%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue",
+   "%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue",
+   "%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue",
+   "%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue",
+   "%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue",
+   "%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue",
+   "%beautifulWend/sfc/i18n/beautifulWend-i18n.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-type-page.vue",
+   "%beautifulWend/sfc/kinds/beautifulWend-type-post.vue",
+   "%beautifulWend/sfc/beautifulWend-comments-giscus.vue",
+   "%wend/sfc/wend-alias.vue",
+   "%wend/sfc/wend-content.vue",
+   "%beautifulWend/sfc/beautifulWend-document.vue",
+   "%beautifulWend/sfc/beautifulWend-footer.vue",
+   "%beautifulWend/sfc/beautifulWend-header-bigimg.vue",
+   "%beautifulWend/sfc/beautifulWend-header-home.vue",
+   "%beautifulWend/sfc/beautifulWend-header-page.vue",
+   "%beautifulWend/sfc/beautifulWend-header-post.vue",
+   "%beautifulWend/sfc/beautifulWend-header.vue",
+   "%beautifulWend/sfc/beautifulWend-head.vue",
+   "%beautifulWend/sfc/beautifulWend-listPager.vue",
+   "%beautifulWend/sfc/beautifulWend-main-home.vue",
+   "%beautifulWend/sfc/beautifulWend-main-list.vue",
+   "%beautifulWend/sfc/beautifulWend-main-notFound.vue",
+   "%beautifulWend/sfc/beautifulWend-main-single.vue",
+   "%beautifulWend/sfc/beautifulWend-main-terms.vue",
+   "%beautifulWend/sfc/beautifulWend-main.vue",
+   "%beautifulWend/sfc/beautifulWend-mediaIcons.vue",
+   "%beautifulWend/sfc/beautifulWend-mediaIcon.vue",
+   "%beautifulWend/sfc/beautifulWend-navbar.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem-leaf.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem-parent.vue",
+   "%beautifulWend/sfc/beautifulWend-navItem.vue",
+   "%beautifulWend/sfc/beautifulWend-pageMeta.vue",
+   "%beautifulWend/sfc/beautifulWend-pager.vue",
+   "%beautifulWend/sfc/beautifulWend-postMeta.vue",
+   "%beautifulWend/sfc/beautifulWend-postPreview.vue",
+   "%beautifulWend/sfc/beautifulWend-relatedPosts.vue",
+   "%wend/sfc/wend-scriptTag.vue",
+   "%beautifulWend/sfc/beautifulWend-shareLinks.vue",
+   "%beautifulWend/sfc/beautifulWend-site.vue",
+   "%wend/sfc/wend-stylesheetTag.vue",
+   "%beautifulWend/sfc/beautifulWend-tags.vue",
+   "%beautifulWend/sfc/beautifulWend-termPanel.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue",
+   "%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue",
+   "%infusion-6/src/components/sfc/fluid-liveExample.vue",
+   "%wendWidgets/energy-chartBase.vue",
+   "%wendWidgets/energy-chartChartJs.vue",
+   "%wendWidgets/energy-chartSvg.vue",
+   "%wendWidgets/energy-dataExtrapolated.vue",
+   "%wendWidgets/energy-dataHistory.vue",
+   "%wendWidgets/energy-driver.vue"
+  ],
+  "pageBoot": "../../js/wend-wend/js/pageBoot.js",
+  "root": "beautifulWend.site"
+ },
+ "framing": [
+  {
+   "path": "wend/override/beautifulWend/sfc/beautifulWend-footer.vue",
+   "kind": "sfc",
+   "layer": "beautifulWend.footer",
+   "label": "Footer",
+   "hash": "sha256-fdce27b81c8e84b5fc0c94824f8dc90880608dc779ee3167ad7d93c7721d6500",
+   "origin": "../../js/wend-beautifulWend/sfc/beautifulWend-footer.vue"
+  },
+  {
+   "path": "wend/override/beautifulWend/sfc/beautifulWend-navbar.vue",
+   "kind": "sfc",
+   "layer": "beautifulWend.navbar",
+   "label": "Navigation bar",
+   "hash": "sha256-b7cd8d37b0b60e8a0d54aa2367262f43c86c0637c92dee30400dd3ae4cab61d5",
+   "origin": "../../js/wend-beautifulWend/sfc/beautifulWend-navbar.vue"
+  },
+  {
+   "path": "wend.json",
+   "kind": "patch",
+   "label": "Site configuration",
+   "hash": "sha256-03d74da6e8d126377aab1c5a2e68eaf2cc7d3efbf713ce5df718f673141828cf"
+  }
+ ],
+ "renderers": {
+  "markdown": {
+   "scripts": [
+    "../../js/fluid-markdown/markdown-it-14.3.3.js",
+    "../../js/fluid-markdown/markdown-it-attrs-5.0.1.js",
+    "../../js/fluid-markdown/markdown-it-footnote-4.0.0.js",
+    "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
+    "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
+    "../../js/fluid-markdown/katex-28b0123ad292.js",
+    "../../js/fluid-markdown/wend-markdown-1.4.5.js",
+    "../../js/fluid-markdown/wend-pages-1.4.5.js"
+   ],
+   "global": "wendMarkdown"
+  },
+  "pages": {
+   "global": "wendPages",
+   "yaml": "../../js/fluid-markdown/yaml-2.9.1/index.js"
+  }
+ },
+ "source": {
+  "path": "content/wip/2025-03-28-hunting-rich-editors.md",
+  "hash": "sha256-8cbd8ba2957ac755ea28271e253a7b9833d8a845a34f6c39977b54f8e0e262b7"
+ },
+ "blocks": [
+  {
+   "selector": "[data-fluid-block=\"markdown\"]",
+   "kind": "markdown",
+   "key": "content/wip/2025-03-28-hunting-rich-editors.md#body",
+   "layers": [
+    "wend.content"
+   ]
+  }
+ ],
+ "widgets": {
+  "dir": "static/sfc",
+  "layers": []
+ },
+ "images": {
+  "dir": "static/img"
+ }
+}
+</script
+></head
+><body class="wip"><nav class="navbar navbar-default navbar-fixed-top navbar-custom"><div class="container-fluid"><div class="navbar-ponder"><a href="../../" class="navbar-ponder-brand">Antranig Basman</a><button aria-controls="main-navbar" popovertarget="main-navbar" type="button" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><svg xmlns="http://www.w3.org/2000/svg" stroke="#888" viewBox="0 0 24 24" height="36" width="36"><path stroke-linecap="round" stroke-width="1.5" d="M20 7L4 7" /><path stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12" /><path stroke-linecap="round" stroke-width="1.5" d="M20 17L4 17" /></svg
+></button><div popover="" id="main-navbar" class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="../../post" title="Posts">Posts</a></li
+><li><a href="../../wip" title="WiP">WiP</a></li
+><li><a href="../../page/about/" title="About">About</a></li
+><li class="navlinks-container"><a href="../../docs" class="navlinks-parent">Docs</a><div class="navlinks-children"><a href="../../docs/fluid-signals">Fluid Signals</a><a href="../../docs/fluid-integration-language">Fluid Integration Language</a><a href="../../docs/fluid-view">Fluid View</a><a href="../../docs/fluid-ptf">Fluid PTF</a><a href="../../docs/fluid-tldraw">Fluid tldraw integration</a><a href="../../docs/wend">wend</a></div
+></li
+><li><a href="../../communities" title="Communities">Communities</a></li
+><li><a href="../../projects" title="Projects">Projects</a></li
+><li><a href="../../term" title="Terms">Terms</a></li
+></ul
+></div
+></div
+></div
+></nav
+><header class="header-section"><div class="intro-header no-img"><div class="container"><div class="header-row"><div class="wip-heading ponder-heading"><h1 class="ponder-title">Hunting rich editors</h1
+><hr class="small"
+></div
+></div
+></div
+></div
+></header
+><div role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><article role="main" class="blog-post"><div data-fluid-block="markdown"><p>The substrate’s transition to editability will need to present a “mostly rendered” view of itself – managed
+by some form of rich text editor. A huge “grab-bag list” is at JefMari’s curated list of
+<a href="https://github.com/JefMari/awesome-wysiwyg-editors">Awesome Wysiwyg Editors</a> which can rapidly be whittled down
+to a shortlist. <a href="https://github.com/ckeditor/ckeditor5">CKEditor 5</a> and <a href="https://github.com/tinymce/tinymce">TinyMCE</a>
+are familiar from decades ago. But the gold standard is clearly Marijn’s <a href="https://prosemirror.net/">ProseMirror</a> –
+<a href="https://prosemirror.net/examples/basic/">basic example</a> here and really nice markdown editing example here.</p
+>
+<p>It feels as if an Infusion component tree could very easily be the backing of one of Marijn’s <a href="https://prosemirror.net/docs/guide/#doc">document models</a>
+but we’d need to produce a <a href="https://prosemirror.net/docs/guide/#schema">schema</a>. Indeed the whole thing is feeling
+rather heavyweight and not the kind of thing we could bash into a demo in a couple of weeks. A checkin confirms that
+a minimal sort of bundle size of ProseMirror is in the region of 200K, <a href="https://discuss.prosemirror.net/t/reduce-size-of-bundle/1705">Marijn concurs</a>.
+TinyMCE and CKEditor don’t seem much different.</p
+>
+<p>In the meantime we run into a principled rant from a former mathematician and Medium Engineering lead Nick Santos
+<a href="https://medium.engineering/why-contenteditable-is-terrible-122d8a40e480">Why ContentEditable is Terrible</a>. I’ve often
+reflected that perhaps the only benefit of my mathematical education is equipping me to tell anyone armed with an
+impressive abstraction to eff off, but the analysis here seems sound and warns of pretty dreadful problems if we
+start round-tripping stuff in earnest. Along the way we run into Steve Yegge’s salutory 2004 rant on the
+<a href="https://sites.google.com/site/steveyegge2/nonesuch-beast">Nonesuch Beast</a> which warns us that what we are trying to do
+is likely impossible — “People need to understand when they’re asking for something that’s going to be too complex to learn and use.”</p
+>
+<p>But still — we need to get off the ground more quickly and carry less
+weight with us for a while. Let’s put these warnings in our back pocket and look for something a bit more minimal.
+This <a href="https://www.reddit.com/r/webdev/comments/1dfq69v/looking_for_a_very_basic_wysiwyg_editor_in_js_to/">Reddit thread</a>
+gives a few pointers but TipTap is itself based on ProseMirror. The AI suggestions for “rich text editor with smallest bundle size”
+bring up the hilariously named <a href="https://github.com/Alex-D/Trumbowyg">Trumbowyg</a> which is sadly jQuery-based and then
+the peculiarly promising <a href="https://github.com/jaredreich/pell/blob/master/src/pell.js">Pell</a> which weighs in at an amazing
+145 lines. The <a href="https://codepen.io/meanbard/pen/rdjMQg">live demo</a> seems perfectly reasonable, and when we look at the
+implementation, we find that it is, surprise surprise, based wholly around <code>contentEditable</code>!</p
+>
+<p>This really does feel like something we can work with[^1], and morning noodlings suggest that contentEditable might not
+have to be such a great unwashed. For a start, if we are tracking provenance of each rendered region to its source,
+each one might need to be editable (or read-only) in a different way anyway. We should research what the effects are
+of stringing together adjacent sibling nodes with <code>contentEditable</code> versus promoting up to the parent.</p
+>
+<p>In any case we have a workable lift-off vehicle – the entire (tiny) design can be Infusionised and first experiment
+is to check that it is perfectly workable to embed a self-hosted demo inside Infusion’s README file – it’s puzzling
+that pell’s own demo takes the form of a little video.</p
+>
+<p>[Edit 2025-03-30:] This experiment failed, as one might have predicted it would. Of course we can’t inject arbitary JavaScript into
+GitHub’s rendering of the README markdown in its own interface. It appeared there might be a
+<a href="https://stackoverflow.com/questions/14951321/how-to-display-html-content-in-github-readme-md">loophole</a> involving
+the use of SVG files referencing a <code>foreignObject</code> holding arbitrary HTML but it seems that GitHub carefully renders
+any images in a <a href="https://stackoverflow.com/questions/57857193/github-image-without-camo">sandboxed environment</a>
+which are then hosted in a special domain <code>camo.githubusercontent.com</code>. We’ll have to host our experiment in a
+standard GitHub page. Looks like there was a live demo on Jared’s personal Netlify website as recently as 2024.</p
+>
+<p>[^1] And to me the “pell” name is a pleasing signpost back to the great
+<a href="https://www.interaction-design.org/literature/author/pelle-ehn">Pelle Ehn</a>
+one of the founding fathers of malleable software thinking.</p
+>
+</div
+><div><hr
+><section id="social-share"><div class="list-inline footer-links"><div aria-hidden="true" class="share-box"><ul class="share"><li><a href="https://bsky.app/intent/compose?text=Just%20reading%20a%20post%20called%20Hunting%20rich%20editors%20on%20Antranig%20Basman's%20blog%3A%20https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-03-28-hunting-rich-editors%2F" title="Share on BlueSky" target="_blank"><i class="fab fa-fw fa-bluesky"></i></a></li
+><li><a href="https://twitter.com/share?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-03-28-hunting-rich-editors%2F&text=Hunting%20rich%20editors&via=amb26ponder" title="Share on Twitter" target="_blank"><i class="fab fa-twitter"></i></a></li
+><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-03-28-hunting-rich-editors%2F" title="Share on Facebook" target="_blank"><i class="fab fa-facebook"></i></a></li
+><li><a href="https://reddit.com/submit?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-03-28-hunting-rich-editors%2F&title=Hunting%20rich%20editors" title="Share on Reddit" target="_blank"><i class="fab fa-reddit"></i></a></li
+><li><a href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fponder.org.uk%2Fwip%2F2025-03-28-hunting-rich-editors%2F&title=Hunting%20rich%20editors" title="Share on LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a></li
+></ul
+></div
+></div
+></section
+></div
+></article
+><ul class="pager blog-pager"><li class="next"><a title="Change of Tack on Templating" href="../../wip/2025-04-03-change-of-tack-on-templating/" data-placement="top" data-toggle="tooltip">Next Post →</a></li
+></ul
+><script data-lang="en" data-category-id="DIC_kwDOOKllGM4CvhAS" data-category="Announcements" data-repo-id="R_kgDOOKllGA" data-repo="amb26/ponder" async crossorigin="anonymous" data-theme="light" data-input-position="bottom" data-emit-metadata="0" data-reactions-enabled="0" data-strict="0" data-mapping="pathname" src="https://giscus.app/client.js"></script
+></div
+></div
+></div
+><footer><div class="container"><div class="row ponder-credits-row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><p class="credits copyright text-muted"><a href="../../">Antranig Basman</a>
+                        &#160;©
+                        2026
+                    </p
+><p class="credits theme-by text-muted">&#160;•&#160;
+                        <a href="https://github.com/fluid-project/infusion-6">Infusion 6</a> powered &#160;•&#160;
+                        Theme <a href="https://github.com/fluid-project/infusion-6/tree/main/packages/wend-theme-beautiful">Beautiful Wend</a> adapted from <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from
+                        <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a> &#160;•&#160;
+                    </p
+></div
+></div
+></div
+></footer
+></body
+></html
+>
