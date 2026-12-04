@@ -473,9 +473,19 @@ fluid.def("my.titled", {
 
 An element bearing `@if` is rendered only while its condition is truthy. The condition is any expression which
 `@{...}` accepts (a bare path, a context reference or a function call), optionally enclosed in `@{` and `}`, and
-optionally preceded by `!` to negate it. As for [`$if`](/docs/fluid-integration-language#if), an unavailable value
-counts as false. An element bearing `@else` is rendered while the condition of the `@if` element preceding it, separated
-from it by nothing but whitespace, is false. An `@else` without such a predecessor is an error.
+optionally preceded by `!` to negate it. An element bearing `@else` is rendered while the condition of the `@if` element
+preceding it, separated from it by nothing but whitespace, is false. An `@else` without such a predecessor is an error.
+
+An unavailable value, e.g. one still loading, doesn't count as false. It makes the condition itself unavailable, and
+while it is, the element is left as it stands:
+
+* An element which was rendered stays rendered, and its `@else` stays absent, or the other way round. Neither is
+  removed and replaced while a value is fetched afresh, e.g. as its component turns over.
+* An element whose condition is unavailable when it is first rendered renders neither branch, `@if` or `@else`, until
+  its condition is known.
+* The rest of the template renders as usual, so that a condition waiting on one value doesn't hold up the whole view.
+
+This differs from [`$if`](/docs/fluid-integration-language#if), for which an unavailable value counts as false.
 
 References within a conditional element resolve against the component whose template it is, as for the rest of the
 template. While its condition holds, the element is rendered by an anonymous child component, so its bindings and any

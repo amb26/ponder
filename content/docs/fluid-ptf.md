@@ -228,6 +228,13 @@ Details:
   left empty by dropping them, e.g. a `view` record holding only a container. The receiver supplies its own.
 * **Subcomponents.** Subcomponents are visited recursively. A subcomponent created by a `$component` record in a layer
   needs no `potentia` part, because its layer recreates it, but its live state is still transmitted.
+* **Sending a document as text.** A document copied to the clipboard or dragged out of a page may be pasted into a
+  chat or an email, whose client may treat it as plain-text mail: wrapping lines longer than about 76 characters,
+  adding a space to lines that begin with one, and stripping trailing spaces. Any of these breaks a layer's code or a
+  JSON part. So such a document gives each part `Content-Transfer-Encoding: quoted-printable`. Every line is at most
+  72 characters, longer ones continued after a trailing `=`. `=` itself, characters beyond ASCII, and any space that
+  begins or ends a line are written as `=XX`. Long headers are folded. A document that stays within the browser, or
+  is written for or by an AI, is sent as it stands, and a reader accepts either.
 
 ## Reconstruction
 
@@ -361,9 +368,13 @@ To write a widget as a ZIP file that a site will accept, for instance as an agen
    `fluid-id`s to two parts of the same layer. A part which other layers should be able to configure or remove with
    `null` is declared instead as a member of the driver's layer, `historyChart: {$component: {$layers:
    "energy.historyChart"}}`, and placed by `<div @id="historyChart"></div>`. An element may not bear both.
-4. Fold any shared helper script into the `<script>` of the base SFC which needs it.
-5. Put any images in `img/`, and refer to them from templates as `/img/<name>`.
-6. Zip the files, with the layers at the top level, or under `layers/` if you prefer. Add `components/potentia.json`
+4. Give each part which an author may insert into a page on its own the layer `fluid.topLevelWidget`, as the weakest of
+   its layers, e.g. `fluid.def("energy.historyChart", {$layers: ["fluid.topLevelWidget", "energy.chartSvg",
+   "energy.dataHistory"]})`. An editor offers only these for insertion - not the layers they are made from, e.g. those
+   of their data or their rendering, and not a driver which merely lays them out.
+5. Fold any shared helper script into the `<script>` of the base SFC which needs it.
+6. Put any images in `img/`, and refer to them from templates as `/img/<name>`.
+7. Zip the files, with the layers at the top level, or under `layers/` if you prefer. Add `components/potentia.json`
    only to give the root potentia of its own, or when there are several candidates for the driver.
 
 For example:
@@ -374,9 +385,10 @@ energy-chart.zip
 ├── energy-chartSvg.vue         defines energy.chartSvg, on energy.chartBase - an SVG renderer
 ├── energy-chartChartJs.vue     defines energy.chartChartJs - a Chart.js renderer, loaded from a CDN
 ├── energy-dataHistory.vue      defines energy.dataHistory, on energy.chartBase - the data
-└── energy-driver.vue           defines energy.driver - imports the four files above, and defines and lays out
-                                energy.historyChart, as [energy.chartSvg, energy.dataHistory], placing
-                                it by fluid-layers in its template
+├── energy-historyChart.vue     defines energy.historyChart, a top-level widget, as [fluid.topLevelWidget,
+│                               energy.chartSvg, energy.dataHistory] - imports the three files it is made from
+└── energy-driver.vue           defines energy.driver - imports energy-historyChart.vue, and lays out
+                                energy.historyChart, placing it by fluid-layers in its template
 ```
 
 Here `energy.driver` is the root, since none of the other files refers to it.
@@ -389,8 +401,11 @@ Here `energy.driver` is the root, since none of the other files refers to it.
   subcomponents.
 * `fluid.ptf.componentToParts(component)` returns `{PTFPart[]}`, the parts without encoding them. This is useful for
   embedding a component's parts in a larger document.
-* `fluid.ptf.encode(parts, [preamble])` returns `{String}`, encoding any parts as a PTF document. A part with `parts`
-  in place of `body` is encoded as a nested multipart entity.
+* `fluid.ptf.encode(parts, [preamble], [options])` returns `{String}`, encoding any parts as a PTF document. A part
+  with `parts` in place of `body` is encoded as a nested multipart entity. With `options.transferEncoding` set to
+  `"quoted-printable"`, each body is encoded so.
+* `fluid.ptf.encodeForTransport(parts, [preamble])` returns `{String}`, the same document encoded to survive being
+  sent as text - see [sending a document as text](#what-is-transmitted).
 * `fluid.layerMimeType(layerName)` returns `{String}`, the MIME type a layer will be transmitted in.
 
 A `PTFPart` is `{kind, contentType, filename, body}`, or `{kind, filename, parts}` for a nested document. Decoded parts
@@ -401,7 +416,7 @@ also carry `headers`, all of their headers with lower-cased names.
 * `fluid.ptf.isPTF(text)` returns `{Boolean}`: `true` if `text` begins with `MIME-Version:` and declares a multipart
   boundary. It is cheap enough to sniff every paste.
 * `fluid.ptf.decode(text)` returns `{PTFPart[]|Unavailable}`. It decodes nested multipart parts recursively, and
-  returns an unavailable value if `text` is not a PTF document.
+  quoted-printable bodies, and returns an unavailable value if `text` is not a PTF document.
 * `fluid.ptf.instantiate(text, [options])` returns `{Promise<{that, unresolved}>}` and runs
   [reconstruction](#reconstruction). Its options are:
     * `options.potentia` - Extra potentia merged over the root's, e.g. `{container}`.

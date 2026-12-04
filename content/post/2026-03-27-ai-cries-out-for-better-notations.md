@@ -12,41 +12,6 @@ clanker buddy Claude online \[Sonnet 4.6] whom I can get to reflect on the meani
 you will be able to see the conversation in its context [here](https://claude.ai/share/43038859-0c49-45ee-ab52-123707ac90b5), but
 the central interaction is pasted out here:
 
-<style>
-@font-face {
-    font-family: "Anthropic Serif";
-    src: url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c66fc489e-C-BHYa_K.woff2) format("woff2");
-    font-weight: 300 800;
-    font-style: normal;
-    font-display: swap
-}
-
-.claude-interaction {
-  background-color: rgb(248, 248, 246);
-  padding: 1.5rem 2rem;
-  border-radius: 1rem;
-  display: flex;
-  flex-direction: column;
-  font-family: "Anthropic Serif", Georgia, "Arial Hebrew", "Noto Sans Hebrew", "Times New Roman", Times, "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", serif;
-  font-size: 16px;
-  margin: 2rem 0;
-}
-
-.claude-interaction p+p {
-  margin: 10px 0;
-}
-
-.human-question {
-   background-color: rgb(239, 238, 235);
-   padding: 1rem 1.5rem;
-   border-radius: 1rem;
-   align-self: flex-end;
-   max-width: 85%;
-   margin: 2rem 0;
-}
-
-</style>
-
 <div class="claude-interaction">
 ...
 
