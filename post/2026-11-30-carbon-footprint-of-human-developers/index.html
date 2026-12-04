@@ -19,9 +19,6 @@
 ><link href="../../css/codeblock.css" rel="stylesheet"
 ><link href="../../css/beautifulWend.css" rel="stylesheet"
 ><link href="../../css/ponder.css" rel="stylesheet"
-><style id="fl-style-energy.driver-0">
-.energy-driver { max-width: 720px; margin: 0 auto; padding: 1rem; }
-</style
 ><style id="fl-style-energy.chartBase-0">
 .energy-chart { margin: 1rem 0 2rem; font-family: system-ui, sans-serif; }
 .energy-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
@@ -188,7 +185,7 @@
  },
  "source": {
   "path": "content/post/2026-11-30-carbon-footprint-of-human-developers.md",
-  "hash": "sha256-2e5ff0017094ea0e1a0fff2b538fe9eb39e7724bd9b433b566ab56b202e59df0"
+  "hash": "sha256-1bb4a9b13981421f7e38c09e2282a6038a7a7e866a96726b0cf7a659f1274644"
  },
  "blocks": [
   {
@@ -243,18 +240,11 @@
 >
 <p>The whole exchange follows, complete with its graphs, delivered by wend’s new <a href="../../docs/fluid-ptf/">PTF</a>-based Infusion widget support. Another interesting observation is that future frontier models will reach energy parity with today’s flash models in 2-4 years - unfortunately they will be racing the AI apocalypse, where we will see data centre contents being hawked on street corners by forklift trucks, to do so.</p
 >
-<style>
-.turn-indent {
-  
-}
-</style
->
-<div class="turn-indent">
-<h2 id="user"><a href="#user" aria-label="User" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>User</h2
->
+<div class="claude-interaction">
+<div class="human-question">
 <p>Could you make an attempt to compare the carbon emissions produced by human coders with respect to a selection of agents (mixture of flash-grade and frontier) models based on some published figures of equivalent work-times on tasks of comparable difficulty. Produce variants of these figures that also try to on the one hand account for the amortised costs of training a model over its expected lifetime, as well as its actual emissions during training, and on the other hand that human coders will spend some proportion of their time sleeping rather than working.</p
 >
-<h2 id="claude"><a href="#claude" aria-label="Claude" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Claude</h2
+</div
 >
 <p>I’ll pull current figures for task time-horizons, per-task agent energy, and training emissions, then build the comparison.</p
 >
@@ -430,25 +420,16 @@
 >
 <p>I can turn this into a doc, or into a spreadsheet where you can change the assumptions (grid intensity, success rates, footprint per person, review time) and see the effect.</p
 >
-<h2 id="user-1"><a href="#user-1" aria-label="User" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>User</h2
->
+<div class="human-question">
 <p>Try to plot the curve of the decrease of the energetic cost of performing this standardised unit of work over the last two years by frontier models. What kind of functional form would you fit to this curve?</p
 >
-<h2 id="claude-1"><a href="#claude-1" aria-label="Claude" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Claude</h2
+</div
 >
 <p>By my estimate, the energy for a frontier model to complete the one-hour task fell about 24-fold in two years, from roughly 6.4 kWh in November 2024 to about 270 Wh now. The curve falls steeply at first and then levels into a slower, steady decline. One caveat first: nobody has measured this series. I built it from two published trends and pinned the end of it to the current per-session estimates from last time.</p
 >
-<div class="energy-driver" fluid-id="driver-1" fluid-layers="energy.driver"><div class="energy-chart"><figcaption class="energy-title">Estimated energy per successful 1-hour coding task, best frontier model at each date</figcaption
-><div class="energy-legend"><span class="energy-key"><span style="width:18px;border-top:2.5px solid #2a78d6"></span>Total (energy per attempt ÷ success rate)</span><span class="energy-key"><span style="width:18px;border-top:2.5px solid #eb6834"></span>Energy per attempt only</span></div
-><div class="energy-area"><svg viewBox="0 0 680 380" width="100%" height="100%" role="img" aria-label="Wh per one-hour task (log)"><line x1="62" x2="668" y1="324" y2="324" stroke="rgba(137,135,129,0.18)" /><text x="56" y="328" text-anchor="end" font-size="11" fill="#898781">100</text><line x1="62" x2="668" y1="276.738290680755" y2="276.738290680755" stroke="rgba(137,135,129,0.18)" /><text x="56" y="280.738290680755" text-anchor="end" font-size="11" fill="#898781">200</text><line x1="62" x2="668" y1="214.26170931924506" y2="214.26170931924506" stroke="rgba(137,135,129,0.18)" /><text x="56" y="218.26170931924506" text-anchor="end" font-size="11" fill="#898781">500</text><line x1="62" x2="668" y1="167" y2="167" stroke="rgba(137,135,129,0.18)" /><text x="56" y="171" text-anchor="end" font-size="11" fill="#898781">1,000</text><line x1="62" x2="668" y1="119.73829068075494" y2="119.73829068075494" stroke="rgba(137,135,129,0.18)" /><text x="56" y="123.73829068075494" text-anchor="end" font-size="11" fill="#898781">2,000</text><line x1="62" x2="668" y1="57.26170931924506" y2="57.26170931924506" stroke="rgba(137,135,129,0.18)" /><text x="56" y="61.26170931924506" text-anchor="end" font-size="11" fill="#898781">5,000</text><line x1="62" x2="668" y1="10" y2="10" stroke="rgba(137,135,129,0.18)" /><text x="56" y="14" text-anchor="end" font-size="11" fill="#898781">10,000</text><text transform="translate(62,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Nov 24</text><text transform="translate(137.75,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Feb 25</text><text transform="translate(213.5,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">May 25</text><text transform="translate(289.25,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Aug 25</text><text transform="translate(365,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Nov 25</text><text transform="translate(440.75,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Feb 26</text><text transform="translate(516.5,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">May 26</text><text transform="translate(592.25,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Aug 26</text><text transform="translate(668,338) rotate(-45)" text-anchor="end" font-size="11" fill="#898781">Nov 26</text><text transform="translate(14,162) rotate(-90)" text-anchor="middle" font-size="11" fill="#898781">Wh per one-hour task (log)</text><polyline fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="62.0,40.1 137.8,83.2 213.5,113.2 289.3,141.7 365.0,171.2 440.8,199.6 516.5,218.5 592.3,238.6 668.0,256.3"><title>Total (energy per attempt ÷ success rate)</title
-></polyline><polyline fill="none" stroke="#eb6834" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="62.0,111.7 137.8,130.4 213.5,149.1 289.3,167.7 365.0,186.6 440.8,205.3 516.5,224.5 592.3,242.6 668.0,261.5"><title>Energy per attempt only</title
-></polyline></svg
-></div
-></div
-><div class="energy-chart"><figcaption class="energy-title">Frontier vs flash, with extrapolation to frontier reaching today's flash cost</figcaption
-><div class="energy-legend"><span class="energy-key"><span style="width:18px;border-top:2.5px solid #2a78d6"></span>Frontier, per success</span><span class="energy-key"><span style="width:18px;border-top:1px solid #2a78d6;opacity:.55"></span>Frontier, per attempt</span><span class="energy-key"><span style="width:18px;border-top:2.5px solid #eb6834"></span>Flash, per success</span><span class="energy-key"><span style="width:18px;border-top:1px solid #eb6834;opacity:.55"></span>Flash, per attempt</span><span class="energy-key"><span style="width:18px;border-top:2px dashed #898781"></span>Human, per hour of life (~2,000 Wh-eq)</span><span class="energy-key"><span style="width:18px;border-top:1.5px dotted #eb6834"></span>Flash today (50 Wh)</span></div
+<div class="energy-chart" fluid-layers="energy.historyChart"><figcaption class="energy-title">Estimated energy per successful 1-hour coding task, best frontier model at each date</figcaption
+><div class="energy-legend"></div
 ><div class="energy-area"></div
-></div
 ></div
 >
 <h2 id="how-the-curve-is-built"><a href="#how-the-curve-is-built" aria-label="How the curve is built" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>How the curve is built</h2
@@ -514,11 +495,15 @@
 >
 </ul
 >
-<h2 id="user-2"><a href="#user-2" aria-label="User" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>User</h2
->
+<div class="human-question">
 <p>Draw the graph again, with a dashed line showing the “human footprint per hour of life” central estimate, and then also add the two curves for flash models, and then finally extrapolate out with dashed lines, out to a point where on the current trajectory one could expect the unit cost of frontier models to reach the current unit cost of flash models.</p
 >
-<h2 id="claude-2"><a href="#claude-2" aria-label="Claude" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Claude</h2
+</div
+>
+<div class="energy-chart" fluid-layers="energy.extrapolatedChart"><figcaption class="energy-title">Frontier vs flash, with extrapolation to frontier reaching today's flash cost</figcaption
+><div class="energy-legend"></div
+><div class="energy-area"></div
+></div
 >
 <p>Here’s the redrawn chart. The human line is the “per hour of life” footprint (about 800 g CO₂e per hour) converted to the same units: at 0.4 kg per kWh, that’s about 2,000 Wh-equivalent.</p
 >

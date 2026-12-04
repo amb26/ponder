@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "0e31cae40f1edc517599f0d0fa340f462fa8ef2c",
+  "commit": "aa10418f1ae3f1990863c2ad97acdf63d0741368",
   "infusion": "6.7.22",
   "template": "sha256-94df43b7cf53f4b0acf55ba126386acd9debd3e3023d4f2b2f072639eb0db244",
   "sources": {
@@ -27,7 +27,7 @@
     "content/post/2026-02-20-reactivity-for-malleability.md": "sha256-5e065042edc1d56fc9ddcc91243dec0d06066fd71638929bf02f13f44961be6b",
     "content/post/2026-03-27-ai-cries-out-for-better-notations.md": "sha256-668c8fd68ad0bf520e98029d929995860458f0e920954c91030cb261f485ca02",
     "content/post/2026-06-28-fully-deferred-stabilization.md": "sha256-484e420ae619fbfa80301072207a6cf47e48933abfde3606be3dcf0c82637373",
-    "content/post/2026-11-30-carbon-footprint-of-human-developers.md": "sha256-2e5ff0017094ea0e1a0fff2b538fe9eb39e7724bd9b433b566ab56b202e59df0",
+    "content/post/2026-11-30-carbon-footprint-of-human-developers.md": "sha256-1bb4a9b13981421f7e38c09e2282a6038a7a7e866a96726b0cf7a659f1274644",
     "content/post/2026-12-02-radical-polymorphism-for-reactivity.md": "sha256-c82dea223fba1c20ce43dcc0566e1ee819582afca2b5d239fd3684e65f349e86",
     "content/projects.md": "sha256-4bb619e86457a63525ec6663722f2723a34b8f33343cf89d28b2ae8589254929",
     "content/term/a-good-function.md": "sha256-fcc14187a43d76cc223fd46984cea783b7c4c0ea04378873f0bae7b8030ad2aa",
@@ -299,21 +299,12 @@
     "/post/2026-11-30-carbon-footprint-of-human-developers/": {
       "title": "Carbon footprint of human developers",
       "layers": [
-        "energy.driver"
+        "energy.extrapolatedChart",
+        "energy.historyChart"
       ],
       "kind": "page",
       "source": "content/post/2026-11-30-carbon-footprint-of-human-developers.md",
       "headings": [
-        {
-          "id": "user",
-          "level": 2,
-          "text": "User"
-        },
-        {
-          "id": "claude",
-          "level": 2,
-          "text": "Claude"
-        },
         {
           "id": "carbon-per-hour-of-coding-work-human-developers-vs-ai-agents-frontier-and-flash-models",
           "level": 1,
@@ -340,16 +331,6 @@
           "text": "What I take from it"
         },
         {
-          "id": "user-1",
-          "level": 2,
-          "text": "User"
-        },
-        {
-          "id": "claude-1",
-          "level": 2,
-          "text": "Claude"
-        },
-        {
           "id": "how-the-curve-is-built",
           "level": 2,
           "text": "How the curve is built"
@@ -358,20 +339,10 @@
           "id": "the-functional-form-id-fit",
           "level": 2,
           "text": "The functional form I’d fit"
-        },
-        {
-          "id": "user-2",
-          "level": 2,
-          "text": "User"
-        },
-        {
-          "id": "claude-2",
-          "level": 2,
-          "text": "Claude"
         }
       ],
       "outputPath": "/post/2026-11-30-carbon-footprint-of-human-developers/index.html",
-      "output": "sha256-2e61c18d32ab80ea6e4898a1f105c49b165707b50aa4abcaa554c351226673ab",
+      "output": "sha256-f1a33fd96f0dbdb97498ca8bcd181cef03a351c568620197883c024bde6aebfd",
       "inputs": [
         "#template",
         "content/post/2026-11-30-carbon-footprint-of-human-developers.md"
