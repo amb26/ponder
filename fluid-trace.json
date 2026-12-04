@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "2ed65cd587321de86eaccd63a8f9b235aac30a46",
+  "commit": "0e31cae40f1edc517599f0d0fa340f462fa8ef2c",
   "infusion": "6.7.22",
   "template": "sha256-94df43b7cf53f4b0acf55ba126386acd9debd3e3023d4f2b2f072639eb0db244",
   "sources": {
@@ -28,7 +28,7 @@
     "content/post/2026-03-27-ai-cries-out-for-better-notations.md": "sha256-668c8fd68ad0bf520e98029d929995860458f0e920954c91030cb261f485ca02",
     "content/post/2026-06-28-fully-deferred-stabilization.md": "sha256-484e420ae619fbfa80301072207a6cf47e48933abfde3606be3dcf0c82637373",
     "content/post/2026-11-30-carbon-footprint-of-human-developers.md": "sha256-2e5ff0017094ea0e1a0fff2b538fe9eb39e7724bd9b433b566ab56b202e59df0",
-    "content/post/2026-12-02-radical-polymorphism-for-reactivity.md": "sha256-bf35ece18d23a031129d020a5d89c9d68d83abda43a60cf567149fea50ff1445",
+    "content/post/2026-12-02-radical-polymorphism-for-reactivity.md": "sha256-c82dea223fba1c20ce43dcc0566e1ee819582afca2b5d239fd3684e65f349e86",
     "content/projects.md": "sha256-4bb619e86457a63525ec6663722f2723a34b8f33343cf89d28b2ae8589254929",
     "content/term/a-good-function.md": "sha256-fcc14187a43d76cc223fd46984cea783b7c4c0ea04378873f0bae7b8030ad2aa",
     "content/term/cod-reactivity.md": "sha256-facc8e8dc2b3a51bce194d34e348b6de19b2124c06ea6a61f70bd1d8794c81f2",
@@ -290,7 +290,7 @@
         }
       ],
       "outputPath": "/post/2026-12-02-radical-polymorphism-for-reactivity/index.html",
-      "output": "sha256-ea3181292c946a3196a44424c64ff83768aea7fb2e8691f7ddc28267ae631dc3",
+      "output": "sha256-39aa72a9fb11363c511dd2c6523af164d0d95836ff8658ce3a20fcff4eb6647c",
       "inputs": [
         "#template",
         "content/post/2026-12-02-radical-polymorphism-for-reactivity.md"
