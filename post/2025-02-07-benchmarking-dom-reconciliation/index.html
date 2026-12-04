@@ -127,6 +127,8 @@
    "%wendWidgets/energy-dataExtrapolated.vue",
    "%wendWidgets/energy-dataHistory.vue",
    "%wendWidgets/energy-driver.vue",
+   "%wendWidgets/energy-extrapolatedChart.vue",
+   "%wendWidgets/energy-historyChart.vue",
    "%wendWidgets/ponder-codeBox.vue"
   ],
   "pageBoot": "../../js/wend-wend/js/pageBoot.js",
@@ -191,7 +193,16 @@
  ],
  "widgets": {
   "dir": "static/sfc",
-  "layers": []
+  "layers": [
+   {
+    "layer": "energy.extrapolatedChart",
+    "src": "../../sfc/energy-extrapolatedChart.vue"
+   },
+   {
+    "layer": "energy.historyChart",
+    "src": "../../sfc/energy-historyChart.vue"
+   }
+  ]
  },
  "images": {
   "dir": "static/img"

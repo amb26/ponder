@@ -1,15 +1,9 @@
-<fluid-import src="./energy-chartBase.vue"></fluid-import>
-<fluid-import src="./energy-dataHistory.vue"></fluid-import>
-<fluid-import src="./energy-dataExtrapolated.vue"></fluid-import>
-<fluid-import src="./energy-chartSvg.vue"></fluid-import>
-<fluid-import src="./energy-chartChartJs.vue"></fluid-import>
+<fluid-import src="./energy-historyChart.vue"></fluid-import>
+<fluid-import src="./energy-extrapolatedChart.vue"></fluid-import>
 <script>
 "use strict";
 
-/* Concrete charts: renderer layer + data layer, both resting on energy.chartBase. */
-fluid.def("energy.historyChart", { $layers: ["energy.chartSvg", "energy.dataHistory"] });
-fluid.def("energy.extrapolatedChart", { $layers: ["energy.chartChartJs", "energy.dataExtrapolated"] });
-
+/* Both charts together - each a top-level widget of its own, energy.historyChart and energy.extrapolatedChart. */
 fluid.def("energy.driver", {
     $layers: "fluid.component",
     historyChart: { $component: { $layers: "energy.historyChart" } },

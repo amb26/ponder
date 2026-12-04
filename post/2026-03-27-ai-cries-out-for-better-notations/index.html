@@ -126,6 +126,8 @@
    "%wendWidgets/energy-dataExtrapolated.vue",
    "%wendWidgets/energy-dataHistory.vue",
    "%wendWidgets/energy-driver.vue",
+   "%wendWidgets/energy-extrapolatedChart.vue",
+   "%wendWidgets/energy-historyChart.vue",
    "%wendWidgets/ponder-codeBox.vue"
   ],
   "pageBoot": "../../js/wend-wend/js/pageBoot.js",
@@ -176,7 +178,7 @@
  },
  "source": {
   "path": "content/post/2026-03-27-ai-cries-out-for-better-notations.md",
-  "hash": "sha256-2872999ca45eae3415d26bf5255f77ee35ec1d418ae808835aaefba4426a1f1f"
+  "hash": "sha256-668c8fd68ad0bf520e98029d929995860458f0e920954c91030cb261f485ca02"
  },
  "blocks": [
   {
@@ -190,7 +192,16 @@
  ],
  "widgets": {
   "dir": "static/sfc",
-  "layers": []
+  "layers": [
+   {
+    "layer": "energy.extrapolatedChart",
+    "src": "../../sfc/energy-extrapolatedChart.vue"
+   },
+   {
+    "layer": "energy.historyChart",
+    "src": "../../sfc/energy-historyChart.vue"
+   }
+  ]
  },
  "images": {
   "dir": "static/img"
@@ -226,41 +237,6 @@ of the kind we so regularly tell each other is unvirtuous. The difference since 
 clanker buddy Claude online [Sonnet 4.6] whom I can get to reflect on the meaning of this exercise. Until the next AI winter bites,
 you will be able to see the conversation in its context <a href="https://claude.ai/share/43038859-0c49-45ee-ab52-123707ac90b5">here</a>, but
 the central interaction is pasted out here:</p
->
-<style>
-@font-face {
-    font-family: "Anthropic Serif";
-    src: url(https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c66fc489e-C-BHYa_K.woff2) format("woff2");
-    font-weight: 300 800;
-    font-style: normal;
-    font-display: swap
-}
-
-.claude-interaction {
-  background-color: rgb(248, 248, 246);
-  padding: 1.5rem 2rem;
-  border-radius: 1rem;
-  display: flex;
-  flex-direction: column;
-  font-family: "Anthropic Serif", Georgia, "Arial Hebrew", "Noto Sans Hebrew", "Times New Roman", Times, "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", serif;
-  font-size: 16px;
-  margin: 2rem 0;
-}
-
-.claude-interaction p+p {
-  margin: 10px 0;
-}
-
-.human-question {
-   background-color: rgb(239, 238, 235);
-   padding: 1rem 1.5rem;
-   border-radius: 1rem;
-   align-self: flex-end;
-   max-width: 85%;
-   margin: 2rem 0;
-}
-
-</style
 >
 <div class="claude-interaction">
 ...

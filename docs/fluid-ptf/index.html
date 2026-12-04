@@ -247,6 +247,8 @@
    "%wendWidgets/energy-dataExtrapolated.vue",
    "%wendWidgets/energy-dataHistory.vue",
    "%wendWidgets/energy-driver.vue",
+   "%wendWidgets/energy-extrapolatedChart.vue",
+   "%wendWidgets/energy-historyChart.vue",
    "%wendWidgets/ponder-codeBox.vue"
   ],
   "pageBoot": "../../js/wend-wend/js/pageBoot.js",
@@ -297,7 +299,7 @@
  },
  "source": {
   "path": "content/docs/fluid-ptf.md",
-  "hash": "sha256-c3428f553fa6c285699b12fc9dc20f77c4f9cd1211d55fcdec7f3f4c00d6cc34"
+  "hash": "sha256-8f1596bdbbb9d8da6d7a249ef2e04f2b703b8730c0ce9cd0bf8e9194210af00e"
  },
  "blocks": [
   {
@@ -311,7 +313,16 @@
  ],
  "widgets": {
   "dir": "static/sfc",
-  "layers": []
+  "layers": [
+   {
+    "layer": "energy.extrapolatedChart",
+    "src": "../../sfc/energy-extrapolatedChart.vue"
+   },
+   {
+    "layer": "energy.historyChart",
+    "src": "../../sfc/energy-historyChart.vue"
+   }
+  ]
  },
  "images": {
   "dir": "static/img"
@@ -700,6 +711,14 @@ left empty by dropping them, e.g. a <code>view</code> record holding only a cont
 <li><strong>Subcomponents.</strong> Subcomponents are visited recursively. A subcomponent created by a <code>$component</code> record in a layer
 needs no <code>potentia</code> part, because its layer recreates it, but its live state is still transmitted.</li
 >
+<li><strong>Sending a document as text.</strong> A document copied to the clipboard or dragged out of a page may be pasted into a
+chat or an email, whose client may treat it as plain-text mail: wrapping lines longer than about 76 characters,
+adding a space to lines that begin with one, and stripping trailing spaces. Any of these breaks a layer’s code or a
+JSON part. So such a document gives each part <code>Content-Transfer-Encoding: quoted-printable</code>. Every line is at most
+72 characters, longer ones continued after a trailing <code>=</code>. <code>=</code> itself, characters beyond ASCII, and any space that
+begins or ends a line are written as <code>=XX</code>. Long headers are folded. A document that stays within the browser, or
+is written for or by an AI, is sent as it stands, and a reader accepts either.</li
+>
 </ul
 >
 <h2 id="reconstruction"><a href="#reconstruction" aria-label="Reconstruction" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Reconstruction</h2
@@ -951,6 +970,13 @@ segment - here <code>historyChart</code> and <code>projection</code>. Two elemen
 </li
 >
 <li>
+<p>Give each part which an author may insert into a page on its own the layer <code>fluid.topLevelWidget</code>, as the weakest of
+its layers, e.g. <code>fluid.def("energy.historyChart", {$layers: ["fluid.topLevelWidget", "energy.chartSvg", "energy.dataHistory"]})</code>. An editor offers only these for insertion - not the layers they are made from, e.g. those
+of their data or their rendering, and not a driver which merely lays them out.</p
+>
+</li
+>
+<li>
 <p>Fold any shared helper script into the <code>&lt;script&gt;</code> of the base SFC which needs it.</p
 >
 </li
@@ -975,9 +1001,10 @@ only to give the root potentia of its own, or when there are several candidates 
 ├── energy-chartSvg.vue         defines energy.chartSvg, on energy.chartBase - an SVG renderer
 ├── energy-chartChartJs.vue     defines energy.chartChartJs - a Chart.js renderer, loaded from a CDN
 ├── energy-dataHistory.vue      defines energy.dataHistory, on energy.chartBase - the data
-└── energy-driver.vue           defines energy.driver - imports the four files above, and defines and lays out
-                                energy.historyChart, as [energy.chartSvg, energy.dataHistory], placing
-                                it by fluid-layers in its template
+├── energy-historyChart.vue     defines energy.historyChart, a top-level widget, as [fluid.topLevelWidget,
+│                               energy.chartSvg, energy.dataHistory] - imports the three files it is made from
+└── energy-driver.vue           defines energy.driver - imports energy-historyChart.vue, and lays out
+                                energy.historyChart, placing it by fluid-layers in its template
 </code></pre
 >
 <p>Here <code>energy.driver</code> is the root, since none of the other files refers to it.</p
@@ -993,8 +1020,12 @@ subcomponents.</li
 <li><code>fluid.ptf.componentToParts(component)</code> returns <code>{PTFPart[]}</code>, the parts without encoding them. This is useful for
 embedding a component’s parts in a larger document.</li
 >
-<li><code>fluid.ptf.encode(parts, [preamble])</code> returns <code>{String}</code>, encoding any parts as a PTF document. A part with <code>parts</code>
-in place of <code>body</code> is encoded as a nested multipart entity.</li
+<li><code>fluid.ptf.encode(parts, [preamble], [options])</code> returns <code>{String}</code>, encoding any parts as a PTF document. A part
+with <code>parts</code> in place of <code>body</code> is encoded as a nested multipart entity. With <code>options.transferEncoding</code> set to
+<code>"quoted-printable"</code>, each body is encoded so.</li
+>
+<li><code>fluid.ptf.encodeForTransport(parts, [preamble])</code> returns <code>{String}</code>, the same document encoded to survive being
+sent as text - see <a href="#what-is-transmitted">sending a document as text</a>.</li
 >
 <li><code>fluid.layerMimeType(layerName)</code> returns <code>{String}</code>, the MIME type a layer will be transmitted in.</li
 >
@@ -1010,7 +1041,7 @@ also carry <code>headers</code>, all of their headers with lower-cased names.</p
 boundary. It is cheap enough to sniff every paste.</li
 >
 <li><code>fluid.ptf.decode(text)</code> returns <code>{PTFPart[]|Unavailable}</code>. It decodes nested multipart parts recursively, and
-returns an unavailable value if <code>text</code> is not a PTF document.</li
+quoted-printable bodies, and returns an unavailable value if <code>text</code> is not a PTF document.</li
 >
 <li><code>fluid.ptf.instantiate(text, [options])</code> returns <code>{Promise&lt;{that, unresolved}&gt;}</code> and runs
 <a href="#reconstruction">reconstruction</a>. Its options are:
@@ -1072,7 +1103,7 @@ parts to an existing component, and resolves with the filenames of any it could 
 ></div
 ></footer
 ><script src="../../js/beautifulWend-giscus.js" fluid-client=""></script
-><fluid-module src="../../js/wend-wend/" id="wend"></fluid-module><fluid-module src="../../js/wend-beautifulWend/" id="beautifulWend"></fluid-module><fluid-module src="../../js/wend-ponderSite/" id="ponderSite"></fluid-module><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-document-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-feature-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/katex/beautifulWend-document-katex.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-comments-giscus.vue"></fluid-import><fluid-import src="%wend/sfc/wend-alias.vue"></fluid-import><fluid-import src="%wend/sfc/wend-content.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-document.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-footer.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-bigimg.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-head.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-listPager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-list.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-notFound.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-single.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-terms.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcons.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcon.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navbar.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-leaf.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-parent.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pageMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postPreview.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-relatedPosts.vue"></fluid-import><fluid-import src="%wend/sfc/wend-scriptTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-shareLinks.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-site.vue"></fluid-import><fluid-import src="%wend/sfc/wend-stylesheetTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-tags.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-termPanel.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue"></fluid-import><fluid-import src="%infusion-6/src/components/sfc/fluid-liveExample.vue"></fluid-import><fluid-module src="../../sfc/" id="wendWidgets"></fluid-module><fluid-import src="%wendWidgets/energy-chartBase.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartChartJs.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartSvg.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataExtrapolated.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataHistory.vue"></fluid-import><fluid-import src="%wendWidgets/energy-driver.vue"></fluid-import><fluid-import src="%wendWidgets/ponder-codeBox.vue"></fluid-import><script fluid-hydrated="%infusion-6" src="../../js/infusion-6/src/framework/core/js/FluidBoot.js"></script
+><fluid-module src="../../js/wend-wend/" id="wend"></fluid-module><fluid-module src="../../js/wend-beautifulWend/" id="beautifulWend"></fluid-module><fluid-module src="../../js/wend-ponderSite/" id="ponderSite"></fluid-module><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-footer-disclaimer.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-document-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-feature-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navbar-gcse.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/gcse/beautifulWend-navItem-gcseSearch.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/hljs/beautifulWend-document-hljs.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-document-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/giscus/beautifulWend-feature-giscus.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/katex/beautifulWend-document-katex.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-feature-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navbar-multilingual.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-navItem-languages.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/multilingual/beautifulWend-postMeta-translations.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-document-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/piwik/beautifulWend-feature-piwik.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-document-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/selfHosted/beautifulWend-feature-selfHosted.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-document-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-feature-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/adapt/staticman/beautifulWend-postMeta-staticman.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n-en.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/i18n/beautifulWend-i18n.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-404.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-section.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-taxonomy.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-kind-term.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/kinds/beautifulWend-type-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-comments-giscus.vue"></fluid-import><fluid-import src="%wend/sfc/wend-alias.vue"></fluid-import><fluid-import src="%wend/sfc/wend-content.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-document.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-footer.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-bigimg.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-page.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header-post.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-header.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-head.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-listPager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-home.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-list.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-notFound.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-single.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main-terms.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-main.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcons.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-mediaIcon.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navbar.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-leaf.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem-parent.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-navItem.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pageMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-pager.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postMeta.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-postPreview.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-relatedPosts.vue"></fluid-import><fluid-import src="%wend/sfc/wend-scriptTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-shareLinks.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-site.vue"></fluid-import><fluid-import src="%wend/sfc/wend-stylesheetTag.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-tags.vue"></fluid-import><fluid-import src="%beautifulWend/sfc/beautifulWend-termPanel.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-figure.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-stabilization.vue"></fluid-import><fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue"></fluid-import><fluid-import src="%infusion-6/src/components/sfc/fluid-liveExample.vue"></fluid-import><fluid-module src="../../sfc/" id="wendWidgets"></fluid-module><fluid-import src="%wendWidgets/energy-chartBase.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartChartJs.vue"></fluid-import><fluid-import src="%wendWidgets/energy-chartSvg.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataExtrapolated.vue"></fluid-import><fluid-import src="%wendWidgets/energy-dataHistory.vue"></fluid-import><fluid-import src="%wendWidgets/energy-driver.vue"></fluid-import><fluid-import src="%wendWidgets/energy-extrapolatedChart.vue"></fluid-import><fluid-import src="%wendWidgets/energy-historyChart.vue"></fluid-import><fluid-import src="%wendWidgets/ponder-codeBox.vue"></fluid-import><script fluid-hydrated="%infusion-6" src="../../js/infusion-6/src/framework/core/js/FluidBoot.js"></script
 ><script data-fluid-boot-page="" fluid-hydrated="%wend" src="../../js/wend-wend/js/pageBoot.js"></script
 ></body
 ></html
