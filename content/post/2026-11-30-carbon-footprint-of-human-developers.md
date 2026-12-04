@@ -6,20 +6,15 @@ date: 2026-11-30
 One of Clayton Lewis' reflections on Clemens and my contribution to tomorrow's [Winter Substrates workshop](https://luma.com/22dqjy3t), "Slop as a Language Design Problem) (in print) asked about how much of our analysis would be valid if the energetic costs of running LLMs decreased greatly. This prompted me to speculate what the status quo already was with respect to carbon usage and was sobered to be told by Claude that frontier LLMs already reached energy parity with human developers at their desks some in late 2025.
 
 The whole exchange follows, complete with its graphs, delivered by wend's new [PTF](/docs/fluid-ptf/)-based Infusion widget support. Another interesting observation is that future frontier models will reach energy parity with today's flash models in 2-4 years - unfortunately they will be racing the AI apocalypse, where we will see data centre contents being hawked on street corners by forklift trucks, to do so.
-<style>
-.turn-indent {
-  
-}
-</style>
-
-<div class="turn-indent">
 
 
-## User
+<div class="claude-interaction">
+
+
+<div class="human-question">
 
 Could you make an attempt to compare the carbon emissions produced by human coders with respect to a selection of agents (mixture of flash-grade and frontier) models based on some published figures of equivalent work-times on tasks of comparable difficulty. Produce variants of these figures that also try to on the one hand account for the amortised costs of training a model over its expected lifetime, as well as its actual emissions during training, and on the other hand that human coders will spend some proportion of their time sleeping rather than working.
-
-## Claude
+</div>
 
 I'll pull current figures for task time-horizons, per-task agent energy, and training emissions, then build the comparison.
 
@@ -82,15 +77,15 @@ If you instead charge a task with the model's entire training run, the number pe
 
 I can turn this into a doc, or into a spreadsheet where you can change the assumptions (grid intensity, success rates, footprint per person, review time) and see the effect.
 
-## User
+<div class="human-question">
 
 Try to plot the curve of the decrease of the energetic cost of performing this standardised unit of work over the last two years by frontier models. What kind of functional form would you fit to this curve?
 
-## Claude
+</div>
 
 By my estimate, the energy for a frontier model to complete the one-hour task fell about 24-fold in two years, from roughly 6.4 kWh in November 2024 to about 270 Wh now. The curve falls steeply at first and then levels into a slower, steady decline. One caveat first: nobody has measured this series. I built it from two published trends and pinned the end of it to the current per-session estimates from last time.
 
-<div fluid-layers="energy.driver" fluid-id="driver-1"></div>
+<div fluid-layers="energy.historyChart"></div>
 
 ## How the curve is built
 
@@ -129,12 +124,13 @@ If you just want something simple, a single exponential fitted to the last year 
 - This counts energy only. Grid carbon intensity has also been falling: Google reported a 33× fall in energy and a 44× fall in carbon per prompt over one year, so emissions per task are falling somewhat faster than energy.
 - The early points depend heavily on assumptions about failures. If failed attempts are cut short, they cost less, and the left-hand end of the curve drops.
 
-## User
+<div class="human-question">
 
 Draw the graph again, with a dashed line showing the "human footprint per hour of life" central estimate, and then also add the two curves for flash models, and then finally extrapolate out with dashed lines, out to a point where on the current trajectory one could expect the unit cost of frontier models to reach the current unit cost of flash models.
 
-## Claude
+</div>
 
+<div fluid-layers="energy.extrapolatedChart" ></div>
 
 Here's the redrawn chart. The human line is the "per hour of life" footprint (about 800 g CO₂e per hour) converted to the same units: at 0.4 kg per kWh, that's about 2,000 Wh-equivalent.
 
