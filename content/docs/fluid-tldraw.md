@@ -11,7 +11,7 @@ the [Fluid Integration Language](/docs/fluid-integration-language) (layers, refe
 
 The layers marking and receiving hosting, `fluid.topLevelWidget` and `fluid.topLevelWidgetView`, are part of the
 framework, in `FluidView.js`, and say nothing about tldraw. The tldraw host itself is in the
-[tldraw demo](https://github.com/fluid-project/infusion-6/tree/main/demo/tldraw), mostly in
+[tldraw demo](https://fluid-project.github.io/infusion-6/demo/tldraw/), mostly in
 `demo/tldraw/js/tldraw-driver.js`.
 
 The raw markdown underlying these docs is available on [GitHub](https://raw.githubusercontent.com/amb26/ponder/refs/heads/main/content/docs/fluid-tldraw.md),
