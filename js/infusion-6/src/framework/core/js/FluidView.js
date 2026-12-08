@@ -1082,9 +1082,11 @@ const fluidViewScope = function (fluid) {
      */
     fluid.acquireModules = function (dokkument, root) {
         const moduleNodes = fluid.querySelectorAll(root, "fluid-module");
+        // The roots of modules overridden by a page in development, recorded by FluidBoot.js from moduleOverrides.json5
+        const overrides = globalThis.fluidModuleOverrides || {};
         const entries = moduleNodes.map(node => {
             const id = node.attrs.id;
-            const rawSrc = node.attrs.src;
+            const rawSrc = overrides[id] || node.attrs.src;
             const origSrc = fluid.deSlash(rawSrc);
             const abs = fluid.isAbsolutePath(origSrc);
             const src = abs ? origSrc : fluid.deSlash(new URL(origSrc, dokkument.location.href).href);
@@ -1143,6 +1145,44 @@ const fluidViewScope = function (fluid) {
             .forEach(([layerName]) => fluid.subscribeDocToInjections(layerName, dokkument));
 
         return importMap;
+    };
+
+    /**
+     * Acquire the Single File Components held inline in a document, each in a `<fluid-sfc layer="...">` element, as the
+     * text of the `<template>` element which is its child, e.g.
+     *     <fluid-sfc layer="my.counter"><template>
+     *         <script>fluid.def("my.counter", {...});</script>
+     *         <template><div>@{count}</div></template>
+     *         <style>...</style>
+     *     </template></fluid-sfc>
+     * This is the transport for a page which must be a single file, e.g. a document of social.wiki, which may have no
+     * companion files to import. The outer `<template>` holds the SFC inert: its scripts are not run nor its styles
+     * applied as the page is parsed, and the `</script>` its text contains, which would end a `<script>` holding it as
+     * text, is harmless. The SFC is then loaded just as one imported by `<fluid-import>`, its injections bound into the
+     * document at once, as for an import bearing `eager`. The element is left in the document, so that a page serialised
+     * from its live DOM still holds its source.
+     * Since the SFC is read through the browser's parser, its markup is normalised as any HTML is - e.g. the names of
+     * attributes are folded to lower case.
+     * @param {Document} dokkument - The document holding the elements, into which their SFCs' injections are bound
+     * @return {String[]} The names of the layers whose SFCs were acquired
+     */
+    fluid.acquireInlineSFCs = function (dokkument) {
+        const elements = [...dokkument.querySelectorAll("fluid-sfc")];
+        const url = fluid.documentLocation(dokkument)?.href;
+        return elements.map(element => {
+            const layerName = element.getAttribute("layer");
+            const template = [...element.children].find(child => child.tagName === "TEMPLATE");
+            let togo = null;
+            if (!layerName || !template) {
+                fluid.log(fluid.logLevel.FAIL, "Error in document structure: a <fluid-sfc> needs a layer attribute and " +
+                    "a <template> child holding its SFC: ", element);
+            } else {
+                fluid.loadSFCText(layerName, template.innerHTML, url);
+                fluid.subscribeDocToInjections(layerName, dokkument);
+                togo = layerName;
+            }
+            return togo;
+        }).filter(layerName => layerName !== null);
     };
 
     /**
@@ -2302,7 +2342,8 @@ const fluidViewScope = function (fluid) {
 
     /**
      * Bind the root VNode of a component's rendered tree to its container, registering the container against the
-     * component in `fluid.viewContainerRegistry` and exposing it as the `renderedContainer` member of its view.
+     * component in `fluid.viewContainerRegistry` and relaying it into the rendered element cell of its view, from which
+     * the view's `container` is published - see fluid.renderedElementCell
      * @param {Effect[]} templateEffects - An array of effects to contribute any allocated effects to
      * @param {VNode} vnode - The root VNode of the component's rendered tree
      * @param {ComponentComputer} self - The component whose view is rendered
@@ -2319,8 +2360,7 @@ const fluidViewScope = function (fluid) {
             return togo;
         });
         templateEffects.push(bindEffect);
-        const renderedContainer = view[$m].that.renderedContainer;
-        renderedContainer.computed(x => x, [vnode.elementSignal]);
+        fluid.renderedElementCell(view[$m]).computed(x => x, [vnode.elementSignal]);
     };
 
     fluid.removeDomListeners = function (vTreeRec) {
@@ -2519,7 +2559,8 @@ const fluidViewScope = function (fluid) {
      * Resolve the model site to which a template reference bound to an attribute could write back a user's change.
      * A write beneath a member sourced from another site is directed upstream, as for a write through the component
      * proxy - see `fluid.lensedWriteSite`. A site holding a signal product such as `$compute` is not writeable - although
-     * a linked member of a reactive root is, since its link only writes into it.
+     * a linked member of a reactive root is, since its link only writes into it, and a `$lens` is, together with any
+     * path within it, since a write to it is applied to its source through its backward arc - see fluid.findLensSite.
      * @param {Signal} token - The live reference bound to the attribute, as resolved by `fluid.fetchContextReference`
      * @return {Site|null} The writeable site, or `null` if there is none
      */
@@ -2528,12 +2569,12 @@ const fluidViewScope = function (fluid) {
         const site = fluid.isSignal(sited) && sited.$variety === "$sitedRef" ? fluid.lensedWriteSite(sited.site) : null;
         // Refuse a write to a computed member, or to any path within one, which would otherwise replace the member
         // with a writable value holding only the path written, detaching it from its inputs. A reactive root is
-        // writable throughout, so the search ends at one
+        // writable throughout, as is a lens, so the search ends at either
         let isProduct = false;
         if (site) {
             for (let i = 1; i <= site.segs.length; ++i) {
                 const rec = fluid.get(site.shadow.shadowMap, [...site.segs.slice(0, i), $m]);
-                if (rec?.reactiveRoot) {
+                if (rec?.reactiveRoot || rec?.handlerRecord?.key === "$lens") {
                     break;
                 } else if (rec?.signalRecord && rec.handlerRecord !== fluid.reactiveLinkExpanderRecord) {
                     isProduct = true;
@@ -3075,13 +3116,13 @@ const fluidViewScope = function (fluid) {
         const container = fluid.find(shadows, oneShadow => {
             const viewShadow = oneShadow.that && fluid.hasLayer(oneShadow.that, "fluid.viewComponent") ? oneShadow : fluid.viewShadowFor(oneShadow);
             if (viewShadow) {
-                return viewShadow.that.container;
+                return viewShadow.that.targetContainer;
             } else {
                 // Before a component's view exists, its container may be found in the configuration of its view,
                 // and before a view is instantiated, in its own configuration
                 const layers = (oneShadow.mergeRecords || []).map(mergeRecord => mergeRecord.layer).reverse();
                 return fluid.find(layers, layer => {
-                    const container = layer.view?.$component?.container ?? layer.container;
+                    const container = layer.view?.$component?.targetContainer ?? layer.container;
                     return fluid.isSignal(container) || fluid.isDOMNode(container) ? container : undefined;
                 });
             }
@@ -3107,11 +3148,13 @@ const fluidViewScope = function (fluid) {
     /**
      * Parse the condition of an element bearing `@if` in a template into a signal for its truth. The condition is an
      * expression as interpolated by `@{...}`, which may also be written enclosed in `@{` and `}` - a context reference,
-     * a function call or a bare path - optionally preceded by `!` to negate it. As for `$if`, an unavailable value is
-     * false.
+     * a function call or a bare path - optionally preceded by `!` to negate it. An unavailable value is not taken as
+     * false: the condition short-circuits, and is itself unavailable, whereupon the element is left as it stands - shown
+     * if it was shown, and omitted if it was omitted - until the condition is known. A value pending, e.g. one fetched as
+     * its component turns over, therefore neither removes the element nor inserts its alternative in the meantime
      * @param {String} condition - The value of the `@if` attribute
      * @param {Shadow} shadow - The shadow of the component against which the condition is resolved
-     * @return {Signal<Boolean>} A signal for the truth of the condition
+     * @return {Signal<Boolean>} A signal for the truth of the condition, which is unavailable whilst its value is
      */
     fluid.parseBlockCondition = function (condition, shadow) {
         const trimmed = condition.trim();
@@ -3120,9 +3163,36 @@ const fluidViewScope = function (fluid) {
         const exp = body.startsWith("@{") && body.endsWith("}") ? body.substring(2, body.length - 1).trim() : body;
         const signal = fluid.templateTokenSignal(fluid.parseAtExpression(exp), shadow);
         return fluid.cell(undefined, {name: `@if condition ${condition} at path ${shadow.path}`}).computed(value => {
-            const truthy = !!value && !fluid.isUnavailable(value);
+            const truthy = !!value;
             return negate ? !truthy : truthy;
-        }, [signal], {mapArg: fluid.deproxyAndDesignal, isFree: true});
+        }, [signal], {mapArg: fluid.deproxyAndDesignal});
+    };
+
+    /**
+     * Determine whether an element of a template bearing `@if` or `@else`, or omitted since its member is removed, is
+     * absent from the rendered markup - see fluid.blockPresence
+     * @param {VNode} vnode - The element
+     * @return {Boolean} `true` if the element is absent
+     */
+    fluid.isAbsentBlock = function (vnode) {
+        return vnode.presenceSignal !== undefined && !vnode.presenceSignal.get();
+    };
+
+    /**
+     * Allocate the signal by which the rendering decides whether an element bearing `@if` or `@else` is present. Its
+     * condition is unavailable whilst its value is - but the rendering of the template holding it must go on: an effect
+     * which read the condition itself would be skipped whilst it was unavailable, so that a single condition pending,
+     * e.g. as its component turns over, would hold up the rendering of the whole view, and with it the binding of every
+     * element it renders afresh. The rendering therefore reads this free signal, which follows the condition whilst it
+     * is known, and otherwise leaves the element as it stands - present if its block was shown when its condition was
+     * last known
+     * @param {Signal<Boolean>} condition - The element's condition, which may be unavailable
+     * @param {Function} isShown - Returns `true` if the element's block was shown when its condition was last known
+     * @return {Signal<Boolean>} A signal for whether the element is present, which is always available
+     */
+    fluid.blockPresence = function (condition, isShown) {
+        return fluid.cell(undefined, {name: `presence for ${condition.name}`}).computed(value =>
+            fluid.isUnavailable(value) ? isShown() : !!value, [condition], {isFree: true});
     };
 
     /**
@@ -3293,7 +3363,7 @@ const fluidViewScope = function (fluid) {
     /**
      * @typedef {Object} TemplateSlot
      * @property {String} viewLayer - The layer of the view the slot's record configures
-     * @property {Cell|Object} container - The view's container - a cell relaying the element of the slot's current
+     * @property {Cell|Object} container - The view's targetContainer - a cell relaying the element of the slot's current
      * vnode, or the unavailable value marking a fragment slot
      * @property {Cell|Object|null} containerSource - The element signal of the vnode the container currently relays
      * @property {Cell<VNode>} parentTemplate - The markup found at the slot in the parent's template
@@ -3334,7 +3404,7 @@ const fluidViewScope = function (fluid) {
                         view: {
                             $component: {
                                 $layers: viewLayer,
-                                container,
+                                targetContainer: container,
                                 parentTemplate: parentTemplateCell
                             }
                         }
@@ -3436,8 +3506,11 @@ const fluidViewScope = function (fluid) {
             vnode.elementSignal ||= fluid.cell(fluid.unavailableElement, {name: `Element signal for vnode ${vnode._id}`});
             const view = {
                 $component: {
-                    container: vnode.elementSignal,
-                    parentTemplate
+                    targetContainer: vnode.elementSignal,
+                    // Held in a cell, as by fluid.templateSlotRecord, since the markup is not configuration - were it
+                    // supplied bare it would be expanded as such, and an attribute of the element whose value begins
+                    // with "{", e.g. the handler of @onclick="{self}.hit()", would be resolved as a reference
+                    parentTemplate: fluid.cell(parentTemplate, {name: `parentTemplate of template block ${memberName} at path ${shadow.path}`})
                 }
             };
             // An element bearing @id renders its member just as it would without @if - otherwise its markup is
@@ -3457,12 +3530,29 @@ const fluidViewScope = function (fluid) {
             vnode.ifSignal = vnode.blockCondition;
             vnode.blockKey = memberName;
             const pushShadow = idValue ? shadow : selfShadow;
+            // Whether each block was shown when its condition was last known, keyed by member - held on the shadow
+            // rather than the vnode, since a fresh activation of the template, e.g. as the component turns over, makes
+            // fresh vnodes whilst the block's member, and its element, remain
+            const shownBlocks = pushShadow.shownBlocks ||= Object.create(null);
+            vnode.presenceSignal = fluid.blockPresence(vnode.ifSignal, () => !!shownBlocks[memberName]);
             const blockEffect = fluid.cell.effect(function () {
-                if (vnode.ifSignal.get()) {
-                    fluid.pushPotentia(pushShadow, memberName, [templateRecord]);
+                const condition = vnode.ifSignal.get();
+                let togo;
+                if (fluid.isUnavailable(condition)) {
+                    // Whilst the condition is unavailable the block is left as it stands - see fluid.parseBlockCondition.
+                    // The effect returns the condition, so that whilst it is pending the effect is pending too, holding
+                    // open the fit in which it was pulled - fluid.cell.settle, and hence a static rendering, then waits
+                    // for it, rather than finding the graph settled with the element's fate undecided
+                    togo = condition;
                 } else {
-                    fluid.withdrawTemplateRecord(pushShadow, memberName);
+                    shownBlocks[memberName] = !!condition;
+                    if (condition) {
+                        fluid.pushPotentia(pushShadow, memberName, [templateRecord]);
+                    } else {
+                        fluid.withdrawTemplateRecord(pushShadow, memberName);
+                    }
                 }
+                return togo;
             }, [], {name: `@${vnode.blockKind} block effect for member ${memberName} at path ${pushShadow.path}`});
             blockEffect.$variety = "templateBlock";
             templateEffects.push(blockEffect);
@@ -3482,6 +3572,7 @@ const fluidViewScope = function (fluid) {
             delete vnode.children;
             vnode.attrs = {};
             vnode.ifSignal = fluid.removedMemberCondition;
+            vnode.presenceSignal = fluid.removedMemberCondition;
             vnode.blockKey = memberName;
             removedNames.push(memberName);
             const withdrawEffect = fluid.cell.effect(function () {
@@ -3531,7 +3622,7 @@ const fluidViewScope = function (fluid) {
                         $component: {
                             ...potentia.view?.$component,
                             $layers: "fluid.viewComponent",
-                            container: vnode.elementSignal,
+                            targetContainer: vnode.elementSignal,
                             parentTemplate
                         }
                     }
@@ -4130,8 +4221,7 @@ const fluidViewScope = function (fluid) {
         // It may be undefined because this is a joint to a subcomponent as applied in fluid.processAttributeDirective
         if (vnode.children !== undefined) {
             // An element bearing @if is omitted whilst its condition is false, and its node is then not reused
-            const isAbsent = vchild => vchild.ifSignal !== undefined && !vchild.ifSignal.get();
-            const vchildren = vnode.children.filter(vchild => !isAbsent(vchild)).flatMap(fluid.expandFragmentSlot);
+            const vchildren = vnode.children.filter(vchild => !fluid.isAbsentBlock(vchild)).flatMap(fluid.expandFragmentSlot);
             const nodes = fluid.assignChildNodes(element, vchildren);
             fluid.placeChildNodes(element, vchildren, nodes);
             element.flPatched = true;
@@ -4171,6 +4261,44 @@ const fluidViewScope = function (fluid) {
         self.view.vTree = fluid.unavailable({cause: "Rendering is disabled", variety: "config"});
     };
 
+    /**
+     * Retrieve the cell holding the element onto which a view has rendered the root of its tree - unavailable until the
+     * root has been patched onto it, which it is as the view renders, by fluid.bindContainer. Held by the view's shadow
+     * rather than as a member: it is the machinery from which the view's `container` is published
+     * @param {Shadow} viewShadow - The shadow of a view
+     * @return {Cell<Element|Unavailable>} The cell holding the element once rendered
+     */
+    fluid.renderedElementCell = function (viewShadow) {
+        return viewShadow.renderedElement ||= fluid.cell(fluid.unavailable({cause: "Component not rendered", variety: "config"}),
+            {name: `Rendered element of view at path ${viewShadow.path}`});
+    };
+
+    /**
+     * Determine whether a view has rendered its tree - e.g. one of a member of a list is rendered by the list, though it
+     * has no target container of its own
+     * @param {Shadow} viewShadow - The shadow of a view
+     * @return {Boolean} `true` if the view's tree has been rendered onto an element
+     */
+    fluid.isViewRendered = viewShadow => !fluid.isUnavailable(fluid.renderedElementCell(viewShadow).get());
+
+    /**
+     * Choose the element a view publishes as its `container` - see fluid.viewComponent. This is the element once the
+     * view's template has been rendered into it, so that whatever reaches into the view's markup does so only once it
+     * is there. A view with no template, which never renders, e.g. one whose component reaches only the element itself,
+     * publishes the element it was given at once. Whilst the view's template is pending, e.g. whilst the SFC holding it
+     * loads, it publishes nothing.
+     * @param {ComponentComputer} self - The view
+     * @param {Element|Unavailable} targetContainer - The element the view renders into
+     * @param {VNode|Unavailable} templateTree - The view's template
+     * @return {Element|Unavailable} The element the view publishes as its container
+     */
+    fluid.publishedContainer = function (self, targetContainer, templateTree) {
+        // Read within the computation, so that it is tracked as a dynamic source
+        const rendered = fluid.renderedElementCell(self[$m]).get();
+        return !fluid.isUnavailable(rendered) ? rendered :
+            fluid.isConfigUnavailable(templateTree) && !fluid.isUnavailable(targetContainer) ? targetContainer : rendered;
+    };
+
     // The view of a component, held as its subcomponent "view", which holds all of its view configuration, e.g. its
     // container and template, as well as all the machinery which renders it. A component acquires a view by writing a
     // record at view.$component holding this layer or one derived from it - the component itself bears no view layer.
@@ -4183,19 +4311,30 @@ const fluidViewScope = function (fluid) {
         // of top-level nodes, all of which are rendered within the container, and keeps its whitespace. Elements within
         // it bearing `fluid-layers` are rendered as islands - see fluid.activateTemplate
         verbatim: false,
-        container: "$compute:fluid.unavailable(Container not specified)",
+        // The element the view renders into - e.g. the element bearing @id or @if in the parent's template, the element
+        // bearing `fluid-layers` of an island, or the `container` argument of a free component's creator. A member of a
+        // component list, rendered by the list rather than by its own view, has none
+        targetContainer: fluid.unavailable({cause: "Container not specified", variety: "config"}),
+        // The element holding the view's markup, once its template has been rendered into it - see
+        // fluid.publishedContainer. Code reaching into the view's DOM, e.g. an effect drawing a chart into an element of
+        // the template, waits on this - before the first rendering, which may claim markup rendered statically, whatever
+        // is written into an element the template leaves empty is taken as stale. A view which writes its markup by
+        // some other means than renderView patching its vTree publishes its targetContainer instead
+        container: {
+            $compute: {
+                func: "fluid.publishedContainer",
+                args: ["{self}", "{self}.targetContainer", "{self}.templateTree"],
+                isFree: true
+            }
+        },
         // The markup at our container in our parent's template, supplied by the template record of a parent whose
         // template designates our container with @id
         parentTemplate: fluid.unavailable({cause: "No virtual DOM tree is configured", variety: "config"}),
         // A view with no template of its own renders the markup found at its container in its parent's template - for
         // example, once the $if of a conditional component has become false, and only its parent's template record remains
         templateTree: "$compute:fluid.placeholderTree({self}.parentTemplate)",
-        // Mashed in live by bindContainer called at the end of activateTemplate
-        renderedContainer: {
-            $reactiveRoot: fluid.unavailable({cause: "Component not rendered", variety: "config"})
-        },
         vTree: "$compute:fluid.activateTemplate({self}.templateTree, {$parent}, {self})",
-        renderView: "$effect:fluid.renderView({self}, {self}.container, {self}.vTree)",
+        renderView: "$effect:fluid.renderView({self}, {self}.targetContainer, {self}.vTree)",
         $variety: "framework"
     });
 
@@ -4212,7 +4351,8 @@ const fluidViewScope = function (fluid) {
 
     /**
      * Forward any `container` supplied as an argument to a free component's creator function to the component's view,
-     * as a courtesy to its callers
+     * as a courtesy to its callers. It becomes the view's `targetContainer`, the element the view renders into - see
+     * fluid.viewComponent
      * @param {Object} argLayer - The user arguments
      * @return {Object} The upgraded user arguments
      */
@@ -4222,7 +4362,7 @@ const fluidViewScope = function (fluid) {
             togo = argLayer;
         } else {
             const {container, ...rest} = argLayer;
-            togo = {...rest, view: {...rest.view, $component: {...rest.view?.$component, container}}};
+            togo = {...rest, view: {...rest.view, $component: {...rest.view?.$component, targetContainer: container}}};
         }
         return togo;
     };
@@ -4238,24 +4378,24 @@ const fluidViewScope = function (fluid) {
     };
 
     /**
-     * Retrieve the DOM element onto which a component's view is currently rendered
+     * Retrieve the element holding the markup of a component's view - its view's `container`
      * @param {Shadow} shadow - The shadow of a component
-     * @return {Element|Unavailable|undefined} The rendered container, or an unavailable value if the component's view
-     * is not rendered, or `undefined` if it has no view
+     * @return {Element|Unavailable|undefined} The container, or an unavailable value if the component's view has not
+     * rendered, or `undefined` if it has no view
      */
-    fluid.renderedContainerFor = function (shadow) {
+    fluid.containerFor = function (shadow) {
         const viewShadow = fluid.viewShadowFor(shadow);
-        return viewShadow && fluid.deSignal(viewShadow.that.renderedContainer);
+        return viewShadow && fluid.deSignal(viewShadow.that.container);
     };
 
     // A self-templating component that uses the existing DOM document contents as its template
     fluid.def("fluid.selfTemplateRootViewComponent", {
         $layers: "fluid.viewComponent",
         templateContainer: fluid.unavailable({cause: "No template container is configured", variety: "config"}),
-        container: "{self}.templateContainer",
+        targetContainer: "{self}.templateContainer",
         templateTree: {
             $bindable: {
-                bind: "fluid.captureViewTemplate({self}.container)"
+                bind: "fluid.captureViewTemplate({self}.targetContainer)"
             }
         },
         elideParent: false,
@@ -4514,7 +4654,7 @@ const fluidViewScope = function (fluid) {
      */
     fluid.potentiaContainer = function (shadow) {
         const mergeRecords = shadow.potentia._value.mergeRecords;
-        return mergeRecords.reduce((acc, record) => record.layer?.view?.$component?.container || record.layer?.container || acc, null);
+        return mergeRecords.reduce((acc, record) => record.layer?.view?.$component?.targetContainer || record.layer?.container || acc, null);
     };
 
     fluid.possiblyRenderError = function (shadow) {
@@ -4531,7 +4671,8 @@ const fluidViewScope = function (fluid) {
         } else if (that?.$layers.includes("fluid.viewComponent")) {
             const vTree = fluid.deSignal(that.vTree);
             if (fluid.isErrorUnavailable(vTree)) {
-                fluid.reportRenderError({shadow, container: fluid.deSignal(that.container), unavailable: vTree});
+                // Reported into the element it was to render into, since a view which fails to render has no container
+                fluid.reportRenderError({shadow, container: fluid.deSignal(that.targetContainer), unavailable: vTree});
             }
         }
     };
@@ -4707,7 +4848,7 @@ const fluidViewScope = function (fluid) {
                             ...potentia.view,
                             $component: {
                                 ...potentia.view?.$component,
-                                container: element
+                                targetContainer: element
                             }
                         }
                     });
@@ -4741,7 +4882,8 @@ const fluidViewScope = function (fluid) {
      * This function performs the following steps:
      * - On document load, it acquires all `<fluid-module>` elements and registers them, together with the modules
      *   located by any of their module maps, which are first fetched.
-     * - It processes all `<fluid-import>` elements to build the import map and initiate SFC loading.
+     * - It processes all `<fluid-import>` elements to build the import map and initiate SFC loading, and loads the SFCs
+     *   held inline in `<fluid-sfc>` elements - see `fluid.acquireInlineSFCs`.
      * - It returns an effect that tracks and instantiates self-booting components found in the document.
      *
      * @param {Document} dokkument - The document to boot the Fluid framework within.
@@ -4749,6 +4891,7 @@ const fluidViewScope = function (fluid) {
      */
     fluid.bootDocument = function (dokkument) {
         fluid.applyOnLoad(() => {
+            fluid.acquireInlineSFCs(dokkument);
             const modules = fluid.acquireModules(dokkument, dokkument.documentElement);
             const mapUrls = Object.values(modules).map(rec => rec.mapUrl).filter(mapUrl => mapUrl);
             if (mapUrls.length === 0) {

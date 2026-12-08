@@ -287,8 +287,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.4.8.js",
-    "../../js/fluid-markdown/wend-pages-1.4.8.js"
+    "../../js/fluid-markdown/wend-markdown-1.4.9.js",
+    "../../js/fluid-markdown/wend-pages-1.4.9.js"
    ],
    "global": "wendMarkdown"
   },
@@ -299,7 +299,7 @@
  },
  "source": {
   "path": "content/docs/fluid-tldraw.md",
-  "hash": "sha256-752ce39a2f7a00de6af90f94e35b92e7905c09290d47b695356a44af15c9b6d9"
+  "hash": "sha256-dacd8acd7d59473be1452fd41bce9e59b150fc31b322f66a4f80fb59249efe91"
  },
  "blocks": [
   {
@@ -419,12 +419,12 @@ whenever it is created, for as long as the host exists.</li
 </ul
 >
 <p>Each tldraw shape of type <code>infusion</code> hosts one widget. When the shape mounts, the widget is constructed from its layer
-and given two things for its view: a <code>container</code>, the element inside the shape, and the <code>shapeId</code> of the shape.
+and given two things for its view: a <code>targetContainer</code>, the element inside the shape, and the <code>shapeId</code> of the shape.
 <code>fluid.tldrawViewComponent</code> binds the view’s <code>hostBounds</code> to that shape’s page bounds through tldraw’s own signals, so
 that it updates only when that shape, or an ancestor of it, moves or is resized.</p
 >
 <p>If the widget’s view is <a href="../../docs/fluid-view#views">shared</a> from one of its subcomponents, e.g. by
-<code>view: "{first}.view"</code>, the widget has no view of its own, so the container and shape id are directed at the view of
+<code>view: "{first}.view"</code>, the widget has no view of its own, so the target container and shape id are directed at the view of
 that subcomponent instead.</p
 >
 <p>A widget therefore needs nothing beyond <code>fluid.topLevelWidget</code> to know where it is. For example, a widget showing the

@@ -269,6 +269,14 @@ A layer's text is kept exactly as you send it, including any functions which it 
 exist until the \`fluid.def\` call creates it - so either assign them after that call, or create the namespace \
 first with \`fluid.registerNamespace("fluid.demos.othello")\` if the definition itself calls any of them.
 
+A \`fluid.def\` call's definition must bind to nothing in an outer scope, so that it may be carried to another \
+environment and mean the same there. It holds only literals, references and function expressions - never a call, \
+e.g. \`materials: readMaterials()\`, nor a \`new\` expression, outside a function's body - and every name it uses, \
+within its functions too, is a global name, e.g. \`fluid.demos.othello.legalMoves\`, never a variable declared \
+outside the definition. State the page or widget comes to hold is gathered after it is created, e.g. by a \
+\`$compute\` or a \`$bindable\`, rather than by calling a function as it is defined. The material of a layer's \
+definition is never altered: a write within a member holding it is applied to the widget, not to the definition.
+
 A layer in the workspace may record the model, prompt and date from which it was generated in a \`<provenance>\` \
 block - in an SFC, as a block of its own, and in a \`text/javascript\` layer, in line comments at its end. The \
 workspace maintains these records itself - never write one, and leave any you find unchanged.
@@ -1388,7 +1396,7 @@ fluid.ai.arena.diagnose = function (component, includePending) {
             };
             const [userMembers, otherMembers] = fluid.partition(memberNames, userLayerMember);
             [...userMembers, ...otherMembers].forEach(memberName => {
-                if (!memberName.startsWith("$") && !shadow.childComponents?.[memberName] && !["container", "vTree"].includes(memberName)) {
+                if (!memberName.startsWith("$") && !shadow.childComponents?.[memberName] && !["container", "targetContainer", "vTree"].includes(memberName)) {
                     const cell = fluid.getForComponent(shadow, memberName);
                     const value = fluid.deSignal(cell);
                     if (fluid.isUnavailable(value) && fluid.ai.arena.isFailedMember(value, cell)) {
@@ -1398,13 +1406,15 @@ fluid.ai.arena.diagnose = function (component, includePending) {
             });
             let childHidden = hidden;
             if (fluid.deSignal(that.$layers).includes("fluid.viewComponent")) {
-                const container = fluid.deSignal(that.container);
+                // The element the view renders into - its `container` may be the element once rendered, which a view
+                // that fails to render never has - see fluid.viewComponent
+                const container = fluid.deSignal(that.targetContainer);
                 const vTree = fluid.deSignal(that.vTree);
                 // A view rendered by its parent, e.g. that of a member of a list whose items are spliced into the
                 // list's container by fluid.listViewTree, has no container of its own, but is rendered nonetheless
-                const rendered = !fluid.isUnavailable(fluid.deSignal(that.renderedContainer));
+                const rendered = fluid.isViewRendered(shadow);
                 if (reportable(container) && !hidden && !rendered) {
-                    report(shadow, container, "Container of view", fluid.getForComponent(shadow, "container"));
+                    report(shadow, container, "Target container of view", fluid.getForComponent(shadow, "targetContainer"));
                 } else if (reportable(vTree)) {
                     report(shadow, vTree, "Rendering of view", fluid.getForComponent(shadow, "vTree"));
                 } else if (!fluid.isUnavailable(vTree)) {
@@ -1436,7 +1446,7 @@ fluid.ai.arena.diagnose = function (component, includePending) {
     visit(rootShadow, false);
     // A widget which has rendered without failure may still show nothing at all, e.g. having rendered a template other
     // than the one intended
-    const rendered = problems.length === 0 ? fluid.renderedContainerFor(rootShadow) : undefined;
+    const rendered = problems.length === 0 ? fluid.containerFor(rootShadow) : undefined;
     if (rendered && !fluid.isUnavailable(rendered) && fluid.ai.arena.rendersNothing(rendered)) {
         const markup = rendered.outerHTML;
         const quoted = markup.length > fluid.ai.arena.maxQuotedMarkup ? markup.substring(0, fluid.ai.arena.maxQuotedMarkup) + "..." : markup;

@@ -287,8 +287,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.4.8.js",
-    "../../js/fluid-markdown/wend-pages-1.4.8.js"
+    "../../js/fluid-markdown/wend-markdown-1.4.9.js",
+    "../../js/fluid-markdown/wend-pages-1.4.9.js"
    ],
    "global": "wendMarkdown"
   },
@@ -299,7 +299,7 @@
  },
  "source": {
   "path": "content/docs/fluid-view.md",
-  "hash": "sha256-6f649a5dbc8ecf23428d639e6144415093cbaf5141976afe3e0bc6185e7f4508"
+  "hash": "sha256-a6e0ab17bf7898aeec36efe77da23d186f678bba8758f27d59a8927c404e9006"
  },
  "blocks": [
   {
@@ -1124,8 +1124,8 @@ my.greeting({container});</code></pre
 <li><strong>From the view’s configuration.</strong> Configuration <em>on</em> the view, such as a <code>$compute</code> producing its <code>templateTree</code>,
 reaches the owning component as <code>{$parent}</code>.</li
 >
-<li><strong>From the component.</strong> The component reaches its view as <code>{self}.view</code>, e.g. <code>{self}.view.renderedContainer</code> for
-the rendered element. From JavaScript this is <code>that.view.container</code>.</li
+<li><strong>From the component.</strong> The component reaches its view as <code>{self}.view</code>, e.g. <code>{self}.view.container</code> for the
+element holding its rendered markup. From JavaScript this is <code>that.view.container</code>.</li
 >
 </ul
 >
@@ -1229,7 +1229,19 @@ a view, without its display.</p
 <p>Members of <code>fluid.viewComponent</code>:</p
 >
 <ul>
-<li><code>container</code> - The DOM element rendered into. A <code>container</code> passed to a creator function is forwarded here.</li
+<li><code>targetContainer</code> - The DOM element the view renders into: the element bearing <code>@id</code> or <code>@if</code> in the parent’s
+template, the element bearing <code>fluid-layers</code> of an island, or a <code>container</code> passed to a creator function, which is
+forwarded here. A view placed by configuration rather than by a template, e.g. into an element found by a selector,
+is given it as <code>view: {$component: {targetContainer: ...}}</code>.</li
+>
+<li><code>container</code> - The same element, once the view’s template has been rendered into it. Code which reaches into the
+view’s DOM, e.g. an effect drawing a chart into an element of the template or a <code>bind</code> building a widget on it,
+waits on <code>{self}.view.container</code>, and so runs only once the markup is there. Before the first rendering, which may
+claim markup written by a static build, anything written into an element the template leaves empty is taken as
+stale and removed - so code reaching for the element any earlier would see its work undone. A view with no
+template, which never renders, has the element it was given at once; one whose template is still loading has
+nothing until it renders. A view which writes its markup by some means other than <code>renderView</code> - e.g. by setting
+<code>innerHTML</code> in an effect of its own - declares <code>container: "{self}.targetContainer"</code>.</li
 >
 <li><code>templateTree</code> - The parsed template.</li
 >
@@ -1246,9 +1258,7 @@ Other attributes of the container are written by whichever template last wrote t
 >
 <li><code>verbatim</code> - Defaults to <code>false</code>. If <code>true</code>, a template supplied as markup is rendered <a href="#verbatim-markup-and-islands">verbatim</a>.</li
 >
-<li><code>renderedContainer</code> - A signal holding the element once it has been rendered.</li
->
-<li><code>renderView</code> - The effect that patches <code>vTree</code> into <code>container</code>.</li
+<li><code>renderView</code> - The effect that patches <code>vTree</code> into <code>targetContainer</code>.</li
 >
 </ul
 >
@@ -1494,7 +1504,7 @@ argument changes, but with <code>onceOnly: true</code> it constructs it exactly 
 <p><code>fluid.codemirror</code> (<code>src/framework/edit/sfc/fluid-codemirror.vue</code>) binds a CodeMirror editor to the textarea that
 its own view renders:</p
 >
-<div class="fl-live-example" fluid-potentia="{&quot;code&quot;:&quot;fluid.def(\&quot;fluid.codemirror\&quot;, {\n    text: \&quot;\&quot;,\n    view: {\n        $component: {\n            elideParent: false,\n            template: \&quot;<textarea>@{text}</textarea>\&quot;\n        }\n    },\n    instance: {\n        $bindable: {\n            bind: \&quot;fluid.codemirror.construct({self}, {self}.view.renderedContainer, {global}.CodeMirror)\&quot;,\n            unbind: \&quot;fluid.codemirror.destroy({boundValue})\&quot;,\n            // Rebuilding the editor would lose its undo history, selection and scroll position\n            onceOnly: true\n        }\n    },\n    readEffect: \&quot;$effect:fluid.codemirror.updateText({self}.instance, {self}.text)\&quot;\n});\n\nfluid.codemirror.construct = function (self, container, CodeMirror) {\n    const instance = CodeMirror.fromTextArea(container.firstElementChild, {lineNumbers: true});\n    instance.on(\&quot;change\&quot;, () => self.text = instance.getValue());   // Widget -> model\n    fluid.disableRendering(self);   // CodeMirror now owns this markup\n    return instance;\n};&quot;,&quot;kind&quot;:&quot;js&quot;,&quot;mode&quot;:&quot;syntax&quot;}" fluid-layers="fluid.liveExample"><div class="fl-live-example-instance"></div
+<div class="fl-live-example" fluid-potentia="{&quot;code&quot;:&quot;fluid.def(\&quot;fluid.codemirror\&quot;, {\n    text: \&quot;\&quot;,\n    view: {\n        $component: {\n            elideParent: false,\n            template: \&quot;<textarea>@{text}</textarea>\&quot;\n        }\n    },\n    instance: {\n        $bindable: {\n            bind: \&quot;fluid.codemirror.construct({self}, {self}.view.container, {global}.CodeMirror)\&quot;,\n            unbind: \&quot;fluid.codemirror.destroy({boundValue})\&quot;,\n            // Rebuilding the editor would lose its undo history, selection and scroll position\n            onceOnly: true\n        }\n    },\n    readEffect: \&quot;$effect:fluid.codemirror.updateText({self}.instance, {self}.text)\&quot;\n});\n\nfluid.codemirror.construct = function (self, container, CodeMirror) {\n    const instance = CodeMirror.fromTextArea(container.firstElementChild, {lineNumbers: true});\n    instance.on(\&quot;change\&quot;, () => self.text = instance.getValue());   // Widget -> model\n    fluid.disableRendering(self);   // CodeMirror now owns this markup\n    return instance;\n};&quot;,&quot;kind&quot;:&quot;js&quot;,&quot;mode&quot;:&quot;syntax&quot;}" fluid-layers="fluid.liveExample"><div class="fl-live-example-instance"></div
 ><div class="fl-live-example-source"><pre><code>fluid.def("fluid.codemirror", {
     text: "",
     view: {
@@ -1505,7 +1515,7 @@ its own view renders:</p
     },
     instance: {
         $bindable: {
-            bind: "fluid.codemirror.construct({self}, {self}.view.renderedContainer, {global}.CodeMirror)",
+            bind: "fluid.codemirror.construct({self}, {self}.view.container, {global}.CodeMirror)",
             unbind: "fluid.codemirror.destroy({boundValue})",
             // Rebuilding the editor would lose its undo history, selection and scroll position
             onceOnly: true
@@ -1531,7 +1541,7 @@ fluid.codemirror.construct = function (self, container, CodeMirror) {
 <ol>
 <li>The view renders a plain placeholder, here a <code>&lt;textarea&gt;</code>.</li
 >
-<li><code>bind</code> waits on <code>{self}.view.renderedContainer</code>, so it runs only once the markup exists in the DOM, and also
+<li><code>bind</code> waits on <code>{self}.view.container</code>, so it runs only once the markup exists in the DOM, and also
 waits for the global <code>CodeMirror</code> script to load.</li
 >
 <li><code>onceOnly: true</code> keeps the widget alive however its arguments change. Without it, any change in an argument

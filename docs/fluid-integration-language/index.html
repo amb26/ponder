@@ -287,8 +287,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.4.8.js",
-    "../../js/fluid-markdown/wend-pages-1.4.8.js"
+    "../../js/fluid-markdown/wend-markdown-1.4.9.js",
+    "../../js/fluid-markdown/wend-pages-1.4.9.js"
    ],
    "global": "wendMarkdown"
   },
@@ -299,7 +299,7 @@
  },
  "source": {
   "path": "content/docs/fluid-integration-language.md",
-  "hash": "sha256-8eba5f58c343bf40d5d58137d82693bd7a49c71a85b82135d8e2a7e33eb0f4a9"
+  "hash": "sha256-cca1d3a307f835913880a2e04a77dfbf61c71426758213032ee3266cfba6a8b4"
  },
  "blocks": [
   {
@@ -1406,8 +1406,8 @@ console.log(umbrella.view === umbrella.first.view);   // true - the container re
 ></div
 ></div
 >
-<p>(A creator function forwards its <code>container</code> argument to <code>view: {$component: {container}}</code> - which, at a member
-injecting a view, refines it.)</p
+<p>(A creator function forwards its <code>container</code> argument to <code>view: {$component: {targetContainer: container}}</code> - which,
+at a member injecting a view, refines it.)</p
 >
 <ul>
 <li><strong>Where the refinement stands.</strong> A refinement is merged into the injected component as a <code>distribution</code> - stronger

@@ -287,8 +287,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.4.8.js",
-    "../../js/fluid-markdown/wend-pages-1.4.8.js"
+    "../../js/fluid-markdown/wend-markdown-1.4.9.js",
+    "../../js/fluid-markdown/wend-pages-1.4.9.js"
    ],
    "global": "wendMarkdown"
   },
@@ -299,7 +299,7 @@
  },
  "source": {
   "path": "content/docs/fluid-ptf.md",
-  "hash": "sha256-8f1596bdbbb9d8da6d7a249ef2e04f2b703b8730c0ce9cd0bf8e9194210af00e"
+  "hash": "sha256-8c6d76899dbb363add17cd07c4cb9148726e75149080688ab8f5e7dad2baf00d"
  },
  "blocks": [
   {
@@ -706,7 +706,7 @@ was created with. Its first entry is the layer whose creator function will rebui
 >
 <li><strong>Values that can’t travel.</strong> Potentia and live values are reduced to what JSON can represent faithfully. Values
 supplied by the host environment, such as a <code>container</code> DOM node or a function, are dropped, and so is any object
-left empty by dropping them, e.g. a <code>view</code> record holding only a container. The receiver supplies its own.</li
+left empty by dropping them, e.g. a <code>view</code> record holding only a <code>targetContainer</code>. The receiver supplies its own.</li
 >
 <li><strong>Subcomponents.</strong> Subcomponents are visited recursively. A subcomponent created by a <code>$component</code> record in a layer
 needs no <code>potentia</code> part, because its layer recreates it, but its live state is still transmitted.</li
