@@ -58,12 +58,12 @@ reach it as `{tldrawHost}`:
   whenever it is created, for as long as the host exists.
 
 Each tldraw shape of type `infusion` hosts one widget. When the shape mounts, the widget is constructed from its layer
-and given two things for its view: a `container`, the element inside the shape, and the `shapeId` of the shape.
+and given two things for its view: a `targetContainer`, the element inside the shape, and the `shapeId` of the shape.
 `fluid.tldrawViewComponent` binds the view's `hostBounds` to that shape's page bounds through tldraw's own signals, so
 that it updates only when that shape, or an ancestor of it, moves or is resized.
 
 If the widget's view is [shared](/docs/fluid-view#views) from one of its subcomponents, e.g. by
-`view: "{first}.view"`, the widget has no view of its own, so the container and shape id are directed at the view of
+`view: "{first}.view"`, the widget has no view of its own, so the target container and shape id are directed at the view of
 that subcomponent instead.
 
 A widget therefore needs nothing beyond `fluid.topLevelWidget` to know where it is. For example, a widget showing the

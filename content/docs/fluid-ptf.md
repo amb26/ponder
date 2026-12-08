@@ -225,7 +225,7 @@ Details:
 * **Live layer.** This is flattened to a map from path to value, e.g. `{"count": 3, "state.prompt": "Hi"}`.
 * **Values that can't travel.** Potentia and live values are reduced to what JSON can represent faithfully. Values
   supplied by the host environment, such as a `container` DOM node or a function, are dropped, and so is any object
-  left empty by dropping them, e.g. a `view` record holding only a container. The receiver supplies its own.
+  left empty by dropping them, e.g. a `view` record holding only a `targetContainer`. The receiver supplies its own.
 * **Subcomponents.** Subcomponents are visited recursively. A subcomponent created by a `$component` record in a layer
   needs no `potentia` part, because its layer recreates it, but its live state is still transmitted.
 * **Sending a document as text.** A document copied to the clipboard or dragged out of a page may be pasted into a

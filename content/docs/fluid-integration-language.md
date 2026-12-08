@@ -777,8 +777,8 @@ fluid.cell.stabilize();
 console.log(umbrella.view === umbrella.first.view);   // true - the container refined the borrowed view, rather than displacing it
 ```
 
-(A creator function forwards its `container` argument to `view: {$component: {container}}` - which, at a member
-injecting a view, refines it.)
+(A creator function forwards its `container` argument to `view: {$component: {targetContainer: container}}` - which,
+at a member injecting a view, refines it.)
 
 * **Where the refinement stands.** A refinement is merged into the injected component as a `distribution` - stronger
   than the component's own layers, the record which created it and the arguments it was created with, and weaker than

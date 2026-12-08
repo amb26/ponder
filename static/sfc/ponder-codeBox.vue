@@ -20,7 +20,7 @@ fluid.def("ponder.codeBox", {
     rows: "$compute:ponder.codeBox.countLines({self}.code)",
     controller: {
         $bindable: {
-            bind: "ponder.codeBox.bind({self}.view.renderedContainer)",
+            bind: "ponder.codeBox.bind({self}.view.container)",
             unbind: "ponder.codeBox.unbind({boundValue})"
         }
     }

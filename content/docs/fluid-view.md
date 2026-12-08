@@ -523,8 +523,8 @@ The two components refer to each other across this boundary:
   `@{name}` means the component's `name`, not the view's.
 * **From the view's configuration.** Configuration *on* the view, such as a `$compute` producing its `templateTree`,
   reaches the owning component as `{$parent}`.
-* **From the component.** The component reaches its view as `{self}.view`, e.g. `{self}.view.renderedContainer` for
-  the rendered element. From JavaScript this is `that.view.container`.
+* **From the component.** The component reaches its view as `{self}.view`, e.g. `{self}.view.container` for the
+  element holding its rendered markup. From JavaScript this is `that.view.container`.
 
 All view configuration therefore goes under `view.$component`, including settings such as `elideParent`:
 
@@ -568,7 +568,18 @@ a view, without its display.
 
 Members of `fluid.viewComponent`:
 
-* `container` - The DOM element rendered into. A `container` passed to a creator function is forwarded here.
+* `targetContainer` - The DOM element the view renders into: the element bearing `@id` or `@if` in the parent's
+  template, the element bearing `fluid-layers` of an island, or a `container` passed to a creator function, which is
+  forwarded here. A view placed by configuration rather than by a template, e.g. into an element found by a selector,
+  is given it as `view: {$component: {targetContainer: ...}}`.
+* `container` - The same element, once the view's template has been rendered into it. Code which reaches into the
+  view's DOM, e.g. an effect drawing a chart into an element of the template or a `bind` building a widget on it,
+  waits on `{self}.view.container`, and so runs only once the markup is there. Before the first rendering, which may
+  claim markup written by a static build, anything written into an element the template leaves empty is taken as
+  stale and removed - so code reaching for the element any earlier would see its work undone. A view with no
+  template, which never renders, has the element it was given at once; one whose template is still loading has
+  nothing until it renders. A view which writes its markup by some means other than `renderView` - e.g. by setting
+  `innerHTML` in an effect of its own - declares `container: "{self}.targetContainer"`.
 * `templateTree` - The parsed template.
 * `vTree` - The activated virtual tree, with all bindings resolved.
 * `elideParent` - Defaults to `true`, meaning the template's root element is merged with the container rather than
@@ -580,8 +591,7 @@ Members of `fluid.viewComponent`:
   interpolation, as `class="slot @{extraClass}"`, since a `@class` there belongs to the child's placeholder template.
   Other attributes of the container are written by whichever template last wrote them.
 * `verbatim` - Defaults to `false`. If `true`, a template supplied as markup is rendered [verbatim](#verbatim-markup-and-islands).
-* `renderedContainer` - A signal holding the element once it has been rendered.
-* `renderView` - The effect that patches `vTree` into `container`.
+* `renderView` - The effect that patches `vTree` into `targetContainer`.
 
 Rendering is a reconciliation of the virtual tree against the existing DOM. Elements are reused wherever they match, so
 DOM state such as focus, selection and scroll position survives updates and template edits.
@@ -797,7 +807,7 @@ fluid.def("fluid.codemirror", {
     },
     instance: {
         $bindable: {
-            bind: "fluid.codemirror.construct({self}, {self}.view.renderedContainer, {global}.CodeMirror)",
+            bind: "fluid.codemirror.construct({self}, {self}.view.container, {global}.CodeMirror)",
             unbind: "fluid.codemirror.destroy({boundValue})",
             // Rebuilding the editor would lose its undo history, selection and scroll position
             onceOnly: true
@@ -817,7 +827,7 @@ fluid.codemirror.construct = function (self, container, CodeMirror) {
 The pattern:
 
 1. The view renders a plain placeholder, here a `<textarea>`.
-2. `bind` waits on `{self}.view.renderedContainer`, so it runs only once the markup exists in the DOM, and also
+2. `bind` waits on `{self}.view.container`, so it runs only once the markup exists in the DOM, and also
    waits for the global `CodeMirror` script to load.
 3. `onceOnly: true` keeps the widget alive however its arguments change. Without it, any change in an argument
    would unbind the widget and build a new one.

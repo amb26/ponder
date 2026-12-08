@@ -11,7 +11,7 @@ fluid.def("wend.shortcode.stabilization", {
     $layers: "fluid.component",
     widget: {
         $bindable: {
-            bind: "wend.shortcode.stabilization.boot({self}.view.renderedContainer, {global}.ponderStabilization)",
+            bind: "wend.shortcode.stabilization.boot({self}.view.container, {global}.ponderStabilization)",
             unbind: "wend.shortcode.stabilization.stop({boundValue})",
             onceOnly: true
         }

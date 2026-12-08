@@ -13,7 +13,7 @@ fluid.def("wend.shortcode.vizreactive", {
     $layers: "fluid.component",
     widget: {
         $bindable: {
-            bind: "wend.shortcode.vizreactive.boot({self}.view.renderedContainer, {global}.fluid.vizReactive, {global}.StubQUnit)",
+            bind: "wend.shortcode.vizreactive.boot({self}.view.container, {global}.fluid.vizReactive, {global}.StubQUnit)",
             unbind: "wend.shortcode.vizreactive.clear({boundValue})",
             onceOnly: true
         }
