@@ -69,3 +69,5 @@ an [integration domain](/term/integration-domain).
 <a href="./projects/" class="post-read-more">[More Projects]</a>
 </div>
 </div>
+
+<div><h2>Posts</h2></div>
