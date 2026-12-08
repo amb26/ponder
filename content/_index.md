@@ -14,8 +14,8 @@ comments: false
   Institute for Multidisciplinary Ecological Research in the Salish Sea. I have been working to help communities
   with different models for knowledge &mdash; expert naturalists, citizen scientists, and Indigenous individuals and
   others &mdash; respectfully cooperate to share their knowledge of the natural world and be empowered
-  as stewards of their natural environment. Some visualisations I've produced can be seen on the IMERSS
-  <a href="https://imerss.github.io/imerss-bioinfo/">portal</a>.
+  as stewards of their natural environment. Some visualisations produced together with Andrew Simon can be reached from 
+  <a href="https://salishseabiodiversity.org/">Salish Sea Biodiversity</a>.
   </div>
 </div>
 
@@ -48,10 +48,8 @@ their own technology, through making it as easy as possible to understand and ch
 Since 2022 I have worked for the 
 <a href="https://agsci.oregonstate.edu/bee-atlas">Oregon Bee Atlas</a> to help landowners understand plant-pollinator
 interactions and guide their land use decisions including evaluation of seed mixes, as well as supporting their
-volunteers' observation work. I have implemented the 
-<a href="https://oregon-bee-project.github.io/melittoflora/viz.html">Melittoflora</a> tool using a provisional version 
-of the <a href="/infusion">Infusion</a> framework which filters the project's data on wild bees by geographical, temporal and taxonomic filters and 
-visualises the resulting interactions as a live, attractive bipartite ribbon graph. 
+volunteers' observation work. Using <a href="/infusion">Infusion</a>, I have implemented the 
+<a href="https://oregon-bee-project.github.io/melittoflora/viz.html">Melittoflora</a> which filters the project's data on wild bees by geographical, temporal and taxonomic filters and visualises the resulting interactions as a live, attractive bipartite ribbon graph. 
 </div>
 </div>
 
