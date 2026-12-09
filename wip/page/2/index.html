@@ -166,14 +166,14 @@
     "../../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../../js/fluid-markdown/wend-markdown-1.4.9.js",
-    "../../../js/fluid-markdown/wend-pages-1.4.9.js"
+    "../../../js/fluid-markdown/wend-markdown-1.4.10.js",
+    "../../../js/fluid-markdown/wend-pages-1.4.10.js"
    ],
    "global": "wendMarkdown"
   },
   "pages": {
    "global": "wendPages",
-   "yaml": "../../../js/fluid-markdown/yaml-2.9.1/index.js"
+   "yaml": "../../../js/fluid-markdown/yaml-2.9.1-bundled/index.js"
   }
  },
  "section": {
@@ -229,7 +229,7 @@
 ></div
 ></div
 ></header
-><div role="main" class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="posts-list"><article class="post-preview"><div class="post-preview-header"><a href="../../../wip/2025-04-07-templates-and-weird-attributes-together/"><h2 class="post-title">Templates and weird attributes together</h2
+><div class="container" role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="posts-list"><article class="post-preview"><div class="post-preview-header"><a href="../../../wip/2025-04-07-templates-and-weird-attributes-together/"><h2 class="post-title">Templates and weird attributes together</h2
 ></a><p class="post-meta"><span class="post-meta"><span class="ponder-date"> – April 7, 2025</span></span></p
 ></div
 ><div class="post-entry"><div>Trying to put into practice thoughts from the previous two postings on template thinking and weird attributes for event binding revealed some interesting problems. Firing up ${ } -based templates revealed an awkward problem. This prevents us using backtick template literals in code since these automatically interpret ${} syntax and so will break as soon as they are evaluated. At the same time, use of @click style event binding revealed a really interesting limitation.</div
