@@ -256,7 +256,7 @@
       <title>Infusion</title>
       <link>https://ponder.org.uk/infusion/</link><author>amb26web@ponder.org.uk (Antranig Basman)</author>
       <guid>https://ponder.org.uk/infusion/</guid>
-      <description>Infusion, originally an initiative of the Fluid community since 2008, is a JavaScript library enabling the creation of flexible software. Versions 1 through 4 of Infusion, documented and hosted on the Fluid project’s site, were relatively conventionally structured libraries supporting the development of various UI widgets. Since 2024 a comprehensive rewrite of Infusion has been underway for version 6, based on reactive primitives throughout, structuring it as a software substrate constituting an integration domain .</description>
+      <description>Infusion, originally an initiative of the Fluid community since 2008, is a JavaScript library enabling the creation of flexible software. Since 2024 Infusion has been comprehensively rewritten for version 6 based on reactive primitives throughout, structuring it as a software substrate constituting an integration domain . Goals Most software is built so that only its original authors can change it, and only by rebuilding it. Infusion 6 aims at software whose every part can be seen, addressed, adapted and recombined by people who did not write it, while it is running, without needing to fork it or to understand all of it first.</description>
     </item>
     <item>
       <title>About me</title>
