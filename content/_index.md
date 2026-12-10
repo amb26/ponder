@@ -30,7 +30,7 @@ The <a href="https://software-substrates.org/">Software Substrates group</a> is 
 infrastructure for real communities to express their relationships with others.
 We believe in widening the circle of those empowered to make decisions about
 their own technology, through making it as easy as possible to understand and change it.
-<a href="./communities/" class="post-read-more">[More Communities]</a>
+<a href="/communities/" class="post-read-more">[More Communities]</a>
   </div>
 </div>
 
@@ -66,7 +66,7 @@ the development of flexible software. Versions 1 through 4 of Infusion were rela
 of various UI widgets. Since 2024 a [comprehensive rewrite](https://github.com/fluid-project/infusion-6) of Infusion has been underway for version 6
 based on reactive primitives throughout, structuring it as a [software substrate](/term/substrate) constituting
 an [integration domain](/term/integration-domain).
-<a href="./projects/" class="post-read-more">[More Projects]</a>
+<a href="/projects/" class="post-read-more">[More Projects]</a>
 </div>
 </div>
 
