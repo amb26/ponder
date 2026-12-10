@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "commit": "d0adbb937b7f2152b0c729f09a68d66046394991",
+  "commit": "6b9fc0c07c220f9138d3861e87df9f2c12ee27e4",
   "infusion": "6.9.0",
   "template": "sha256-1e17f1e20d9d8e2f5deca2b3c433c78005c26e8983c583847a9a45c22271cc4c",
   "sources": {
-    "content/_index.md": "sha256-f078047a3ad03de0799b675ba8f79a11166b8af1853e3d75887ce18a9b709cd7",
+    "content/_index.md": "sha256-6b5ce39491daec68fdac0933cec71463a1fa62a5f4a3e1d793701018fc2f3dcd",
     "content/communities.md": "sha256-c18cd296a441bb49022fcc4290fd9a2600a3b8270f4939b6c057189cb7b1efa7",
     "content/docs/fluid-integration-language.md": "sha256-cca1d3a307f835913880a2e04a77dfbf61c71426758213032ee3266cfba6a8b4",
     "content/docs/fluid-ptf.md": "sha256-8c6d76899dbb363add17cd07c4cb9148726e75149080688ab8f5e7dad2baf00d",
@@ -69,7 +69,7 @@
       "source": "content/_index.md",
       "headings": [],
       "outputPath": "/index.html",
-      "output": "sha256-d48f7fd18b0ab70fe6a8d4c3122f3a1a4695fb111ed8764d347861c158b19d27",
+      "output": "sha256-21329b04389778c85f474d998b2183fa53cce5f8ab93cd2f9aeed244e071acaf",
       "inputs": [
         "#template",
         "content/_index.md",
@@ -92,7 +92,7 @@
       "source": null,
       "headings": [],
       "outputPath": "/page/2/index.html",
-      "output": "sha256-aba17dfa066e2ee0d3ecca2a03da30eff4600ade03742c92719bd9db21c2f922",
+      "output": "sha256-3faee993e033dc3498d8f5d8292c7a667a2108afbfe89ac573cbd060301f5586",
       "inputs": [
         "#template",
         "content/post/2025-02-07-benchmarking-dom-reconciliation.md",
