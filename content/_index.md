@@ -40,21 +40,6 @@ their own technology, through making it as easy as possible to understand and ch
 
 <div class="community-row">
   <div class="community-picture">
-  <a href="https://agsci.oregonstate.edu/bee-atlas">
-    <img height="100px" src="img/beeatlas-logo3-03.jpg"/>
-    </a>
-  </div>
-  <div class="community-desc">
-Since 2022 I have worked for the 
-<a href="https://agsci.oregonstate.edu/bee-atlas">Oregon Bee Atlas</a> to help landowners understand plant-pollinator
-interactions and guide their land use decisions including evaluation of seed mixes, as well as supporting their
-volunteers' observation work. Using <a href="/infusion">Infusion</a>, I have implemented the 
-<a href="https://oregon-bee-project.github.io/melittoflora/viz.html">Melittoflora</a> which filters the project's data on wild bees by geographical, temporal and taxonomic filters and visualises the resulting interactions as a live, attractive bipartite ribbon graph. 
-</div>
-</div>
-
-<div class="community-row">
-  <div class="community-picture">
   <a href="/infusion">
     <img height="100px" src="img/infusion.png"/>
     </a>
@@ -67,6 +52,22 @@ of various UI widgets. Since 2024 a [comprehensive rewrite](https://github.com/f
 based on reactive primitives throughout, structuring it as a [software substrate](/term/substrate) constituting
 an [integration domain](/term/integration-domain).
 <a href="/projects/" class="post-read-more">[More Projects]</a>
+</div>
+</div>
+
+<div class="community-row">
+  <div class="community-picture">
+  <a href="https://agsci.oregonstate.edu/bee-atlas">
+    <img height="100px" src="img/beeatlas-logo3-03.jpg"/>
+    </a>
+  </div>
+  <div class="community-desc">
+    
+Since 2022 I have worked for the 
+[Oregon Bee Atlas](https://agsci.oregonstate.edu/bee-atlas) to help landowners understand plant-pollinator
+interactions and guide their land use decisions including evaluation of seed mixes, as well as supporting their
+volunteers' observation work. Using [Infusion](/infusion), I have implemented  
+[Melittoflora](https://oregon-bee-project.github.io/melittoflora/viz.html) which filters the project's data on wild bees by geographical, temporal and taxonomic filters and visualises the resulting interactions as a live, attractive bipartite ribbon graph. 
 </div>
 </div>
 
