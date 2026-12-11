@@ -20,7 +20,7 @@ two commitments.
 
 ### An integration domain
 
-Following Stephen Kell's [integration domain](/term/integration-domain), Infusion treats *composition* as the primary
+Following Stephen Kell's notion of an [integration domain](/term/integration-domain), Infusion treats *composition* as the primary
 activity of programming, rather than something achieved as a side-effect of writing functions which call each other.
 A program is described in a configuration language whose job is to express *relations between values in context* —
 this value here is derived from that one over there — rather than wiring explicit dependencies between
