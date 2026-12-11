@@ -46,6 +46,12 @@
       <description>This page documents how Fluid Infusion 6 components render markup: the template binding syntax, the Single File Component (SFC) format, the machinery of views, and rendering pages under node. It builds on the Fluid Integration Language (layers, references, $compute , $method , $effect , $component ) and on fluid.cell (signals, effects, source tracking). The raw markdown underlying these docs is available on GitHub , suitable for direct ingestion by your friendly local neighbourhood intelligence.</description>
     </item>
     <item>
+      <title>Infusion Architectural Overview</title>
+      <link>https://ponder.org.uk/docs/infusion-overview/</link><author>amb26web@ponder.org.uk (Antranig Basman)</author>
+      <guid>https://ponder.org.uk/docs/infusion-overview/</guid>
+      <description>This page gives a short architectural overview of Fluid Infusion 6: how a component is made from layers, how its live contents are produced and kept up to date, and how components find one another. The details are documented in the Fluid Signals , Fluid Integration Language (IL) and Fluid View pages, which this page links to throughout. Components are merges of layers An Infusion component is not written as a class or a function.</description>
+    </item>
+    <item>
       <title>Layer Linearisation</title>
       <link>https://ponder.org.uk/docs/linearisation-algorithm/</link><author>amb26web@ponder.org.uk (Antranig Basman)</author>
       <guid>https://ponder.org.uk/docs/linearisation-algorithm/</guid>
