@@ -43,7 +43,7 @@ and [Fully Deferred Stabilization](/post/2026-06-28-fully-deferred-stabilization
 
 ## Framework Structure
 
-Infusion 6 is organised as a stack of layers, each building on the one beneath. Its documentation, found in the Docs
+Infusion 6 is organised in three main architectural strata, each building on the one beneath. Its documentation, found in the Docs
 menu above, follows the same order:
 
 1. **[Fluid Signals](/docs/fluid-signals)** — `fluid.cell`, the reactive primitive at the base of everything. It
