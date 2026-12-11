@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "3dbe5d37b37eae100a7171881dd718a7717e37c4",
+  "commit": "7ecfe6bb4af2590e5a9e2bd2d301da89910057dc",
   "infusion": "6.9.0",
   "template": "sha256-1e17f1e20d9d8e2f5deca2b3c433c78005c26e8983c583847a9a45c22271cc4c",
   "sources": {
@@ -16,7 +16,7 @@
     "content/docs/linearisation-algorithm.md": "sha256-646d22dd55c06a8cbfb2165d520dadd14c139f24ecad0f2422ac3b6c166560f5",
     "content/docs/wend.md": "sha256-de32e93b281a330efb4c452ec35bd3e9807cf3af6c779da1a311c483d2729367",
     "content/edit-in-infusion-privacy.md": "sha256-87a77c4a3093a629149efdb7da3a47cfd0fc1b8c0d2ab93098d357e96b44f6d3",
-    "content/infusion.md": "sha256-668781661bf8485f6feb0c3fd0c0ac6291c52eb962f9a4c84bb479181a02b8bf",
+    "content/infusion.md": "sha256-f434528ccbcbf4c74af40777a41717736ae99b6a5e804cd2f2ec0bf8760d8097",
     "content/page/about.md": "sha256-15d69eeb2d4aea825e769c28d571ed1fdc4e24f417b45708a87375608a9b6c70",
     "content/post/2025-02-07-benchmarking-dom-reconciliation.md": "sha256-7ccc5493bf82d8a68891768e795175783957cb9bb871e6b4c1b394e55bfa6bcb",
     "content/post/2025-03-14-development-speed.md": "sha256-dbb9c212002aee913832240b71ed12284ac8d26cd0507fed8857075f3615136d",
@@ -2248,7 +2248,7 @@
         }
       ],
       "outputPath": "/infusion/index.html",
-      "output": "sha256-b3fc6d684ed4c965039bd4943bf07a195dc8cb230b03efcbe718b5aec4fa3fe2",
+      "output": "sha256-f1b7e5fe1030cd53c51d088fe78e109ef01263b5e41550b949a2542ab5c07896",
       "inputs": [
         "#template",
         "content/infusion.md"
