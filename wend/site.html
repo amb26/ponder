@@ -13,6 +13,8 @@
     <fluid-module id="wend" src="../node_modules/@fluid-project/wend/"></fluid-module>
     <fluid-module id="beautifulWend" src="../node_modules/@fluid-project/wend-theme-beautiful/"></fluid-module>
     <fluid-module id="ponderSite" src="./"></fluid-module>
+    <!-- Infusion's components, released apart from Infusion - wend publishes those the site uses beside its copy of Infusion -->
+    <fluid-module id="fluid-components" src="../node_modules/@fluid-project/fluid-components/"></fluid-module>
 
     <!-- Every SFC of the site's modules, listed one by one, since Infusion has no import of a whole directory -->
     <fluid-import src="%beautifulWend/adapt/disclaimer/beautifulWend-feature-disclaimer.vue"></fluid-import>
@@ -86,7 +88,7 @@
     <fluid-import src="%ponderSite/sfc/shortcodes/wend-shortcode-vizreactive.vue"></fluid-import>
     <!-- Infusion's live examples, which a fence marked "live" renders as - see js/markdown.js of the wend package. Each loads
          the editor %infusion-6/src/lib/fluid-lint/fluid-lint.js once it is booted in the browser -->
-    <fluid-import src="%infusion-6/src/components/sfc/fluid-liveExample.vue"></fluid-import>
+    <fluid-import src="%fluid-components/sfc/fluid-liveExample.vue"></fluid-import>
     <title>ponder.org.uk - Infusion site host</title>
 </head>
 <body>

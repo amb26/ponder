@@ -186,19 +186,15 @@ Whether a computation is asynchronous is discovered from what its function retur
 an `async` function, and a plain function which returns a promise, are treated alike. Once a computation has returned a
 promise or async iterator, its cell is marked pending from the outset of each later run.
 
-The examples which load `fluid.cell` on its own, as here, load it from the latest release of Infusion 6 on npm, 6.7.3,
-which predates this discovery - there, an asynchronous computation is declared by `Cell.asyncComputed` in place of
-`Cell.computed`, with the same arguments.
-
 Here's an example receiving a result through an asynchronous computation. Rather than manually waiting for event turns
-as here, asynchronous results are more conveniently received through [fluid.cell.signalToPromise](#fluidcellsignaltopromisevalsignal), see below.
+as here, asynchronous results are more conveniently received through [fluid.cell.waitFor](#fluidcellwaitforcell-predicate), see below.
 
 <pre fluid-layers="ponder.codeBox">
 import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs"
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().asyncComputed(a =>
+const B = fluid.cell().computed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 B.get(); // Trigger fetch of B - returns unavailable value
@@ -378,9 +374,12 @@ Blogger.dispose();
 
 ## Utilities
 
-### fluid.cell.signalToPromise(valSignal)
-* `{Cell<any>} valSignal` - The signal to monitor.
-* Returns: `Promise<any>` - A Promise that resolves with the signal's first available value.
+### fluid.cell.waitFor(cell, [predicate])
+* `{Cell<any>} cell` - The cell to watch.
+* `{Function} [predicate]` - A test applied to each available value of the cell - any available value is accepted if it
+  is omitted.
+* Returns: `Promise<any>` - A Promise that resolves with the cell's first available value satisfying `predicate`, and
+  rejects with the cell's value should it become an error.
 
 Gear from the world of signals into a Promise that can be `await`ed.
 
@@ -391,11 +390,11 @@ import fluid from "https://unpkg.com/infusion-6@6.7.3/dist/FluidCell.mjs";
 
 const A = fluid.cell(1);
 
-const B = fluid.cell().asyncComputed(a =>
+const B = fluid.cell().computed(a =>
     new Promise(resolve => setTimeout(() => resolve(a + 1), 0)), [A]);
 
 console.log("B's value computed to ",
-    await (fluid.cell.signalToPromise(B))); // Outputs B's value computed to 2
+    await (fluid.cell.waitFor(B))); // Outputs B's value computed to 2
 </pre>
 
 ### Cell.refresh(staticSources)
