@@ -46,6 +46,7 @@ wend.shortcode.vizreactive.clear = function (target) {
 <script src="https://d3js.org/d3.v7.min.js" data-fl-scope="global" fluid-client></script>
 <script src="https://cdn.jsdelivr.net/npm/dagre-d3@0.6.4/dist/dagre-d3.min.js" data-fl-scope="global" fluid-client></script>
 <script src="%infusion-6/src/lib/fluid-lint/fluid-lint.js" data-fl-scope="global" fluid-client></script>
+<script src="%infusion-6/src/lib/lezer/lezer-javascript-browser.js" data-fl-scope="global" fluid-client></script>
 <script src="%infusion-6/tests/test-core/qunit/js/lezer-transform.js" data-fl-scope="global" fluid-client></script>
 <script src="%infusion-6/tests/test-core/qunit/js/qunit-stub.js" data-fl-scope="global" fluid-client></script>
 <script src="%infusion-6/tests/test-core/qunit/js/qunit-visual-signals.js" data-fl-scope="global" fluid-client></script>
