@@ -3,7 +3,7 @@ title: "Carbon footprint of human developers"
 date: 2026-11-30
 ---
 
-One of Clayton Lewis' reflections on Clemens and my contribution to tomorrow's [Winter Substrates workshop](https://luma.com/22dqjy3t), "Slop as a Language Design Problem) (in print) asked about how much of our analysis would be valid if the energetic costs of running LLMs decreased greatly. This prompted me to speculate what the status quo already was with respect to carbon usage and was sobered to be told by Claude that frontier LLMs already reached energy parity with human developers at their desks some in late 2025.
+One of Clayton Lewis' reflections on Clemens and my contribution to tomorrow's [Winter Substrates workshop](https://luma.com/22dqjy3t), "Slop as a Language Design Problem" (in print) asked about how much of our analysis would be valid if the energetic costs of running LLMs decreased greatly. This prompted me to speculate what the status quo already was with respect to carbon usage and was sobered to be told by Claude that frontier LLMs already reached energy parity with human developers at their desks some in late 2025.
 
 The whole exchange follows, complete with its graphs, delivered by wend's new [PTF](/docs/fluid-ptf/)-based Infusion widget support. Another interesting observation is that future frontier models will reach energy parity with today's flash models in 2-4 years - unfortunately they will be racing the AI apocalypse, where we will see data centre contents being hawked on street corners by forklift trucks, to do so.
 
