@@ -155,7 +155,7 @@
    "path": "wend.json",
    "kind": "patch",
    "label": "Site configuration",
-   "hash": "sha256-03d74da6e8d126377aab1c5a2e68eaf2cc7d3efbf713ce5df718f673141828cf"
+   "hash": "sha256-009b075dad0b6c1fda2fd4a79bb47b2b2f983b5ec157da06396843a8201d5505"
   }
  ],
  "renderers": {
@@ -167,8 +167,8 @@
     "../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../js/fluid-markdown/katex-28b0123ad292.js",
-    "../js/fluid-markdown/wend-markdown-1.5.0.js",
-    "../js/fluid-markdown/wend-pages-1.5.0.js"
+    "../js/fluid-markdown/wend-markdown-1.5.1.js",
+    "../js/fluid-markdown/wend-pages-1.5.1.js"
    ],
    "global": "wendMarkdown"
   },
@@ -230,7 +230,7 @@
 ></div
 ></div
 ></header
-><div role="main" class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="posts-list"><article class="post-preview"><div class="post-preview-header"><a href="../wip/2026-05-25-towards-deferred-stabilisation/"><h2 class="post-title">Towards Deferred Stabilisation</h2
+><div class="container" role="main"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="posts-list"><article class="post-preview"><div class="post-preview-header"><a href="../wip/2026-05-25-towards-deferred-stabilisation/"><h2 class="post-title">Towards Deferred Stabilisation</h2
 ></a><p class="post-meta"><span class="post-meta"><span class="ponder-date"> – May 25, 2026</span></span></p
 ></div
 ><div class="post-entry"><div>aka “A Farewell to preact-signals” This posting is a story that can be told from two ends, the theoretical and the practical. To jump ahead to one of the punchlines, it turns out that Milo’s reactively system, hailed in Understanding Reactivity and other posts, harbours yet more riches than had been explored so far. When looking through Milo’s Reactivity Benchmark with Chee last year, I was greatly taken with the staggering simplicity of the benchmark’s adaptor for update batching, which looks like this: withBatch : (fn) =&gt; { fn () ; stabilize (); }, Where actually is the batching?</div

@@ -276,7 +276,7 @@
    "path": "wend.json",
    "kind": "patch",
    "label": "Site configuration",
-   "hash": "sha256-03d74da6e8d126377aab1c5a2e68eaf2cc7d3efbf713ce5df718f673141828cf"
+   "hash": "sha256-009b075dad0b6c1fda2fd4a79bb47b2b2f983b5ec157da06396843a8201d5505"
   }
  ],
  "renderers": {
@@ -288,8 +288,8 @@
     "../../js/fluid-markdown/markdown-it-deflist-4.0.0.js",
     "../../js/fluid-markdown/highlight-fa7fed3307d5.js",
     "../../js/fluid-markdown/katex-28b0123ad292.js",
-    "../../js/fluid-markdown/wend-markdown-1.5.0.js",
-    "../../js/fluid-markdown/wend-pages-1.5.0.js"
+    "../../js/fluid-markdown/wend-markdown-1.5.1.js",
+    "../../js/fluid-markdown/wend-pages-1.5.1.js"
    ],
    "global": "wendMarkdown"
   },
@@ -300,7 +300,7 @@
  },
  "source": {
   "path": "content/docs/fluid-integration-language.md",
-  "hash": "sha256-cca1d3a307f835913880a2e04a77dfbf61c71426758213032ee3266cfba6a8b4"
+  "hash": "sha256-07755fc8e8bc699cd767fe0abfb985f843b6bf8923f115161354f03eb7891188"
  },
  "blocks": [
   {
@@ -432,6 +432,57 @@ console.log(counter.count); // 5</code></pre
 >
 <p>With one argument, reads back the stored definition. A layer whose definition is not yet written reads as unavailable,
 and any component depending on it waits for it with its own unavailable status.</p
+>
+<h3 id="layer-names-and-file-names"><a href="#layer-names-and-file-names" aria-label="Layer names and file names" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Layer names and file names</h3
+>
+<p>A layer name is one or more <strong>segments</strong> separated by <code>.</code>. Each segment is made of the characters of a JavaScript
+identifier, <code>[A-Za-z0-9_$]</code>, and may hold single hyphens between runs of them, e.g. <code>my.app.counter</code> or
+<code>beautifulWend.type.post-single</code>. The first segment begins as an identifier does, not with a digit. A segment may not
+begin or end with <code>-</code>, nor hold two hyphens in a row, so <code>my..app</code>, <code>my.-app</code>, <code>my.app--counter</code> and <code>1my.app</code> are not
+valid layer names. <code>fluid.def</code> rejects an invalid name with <code>fluid.fail</code>, and fluid-lint flags one where it is written.
+<code>fluid.isValidLayerName(layerName)</code> tests a name against this rule, held as <code>fluid.layerNamePattern</code>.</p
+>
+<p>A layer is conventionally defined in a file named for it, from which <code>&lt;fluid-import&gt;</code> derives its name when none is
+given. The file’s name, without its directory and extension, encodes the layer name as
+follows:</p
+>
+<table>
+<thead>
+<tr>
+<th>In the layer name</th
+>
+<th>In the file name</th
+>
+</tr
+>
+</thead
+>
+<tbody>
+<tr>
+<td><code>.</code></td
+>
+<td><code>-</code></td
+>
+</tr
+>
+<tr>
+<td><code>-</code></td
+>
+<td><code>--</code></td
+>
+</tr
+>
+</tbody
+>
+</table
+>
+<p>So <code>my.app.counter</code> is defined in <code>my-app-counter.vue</code>, and <code>beautifulWend.type.post-single</code> in
+<code>beautifulWend-type-post--single.vue</code>. Since no segment begins or ends with a hyphen, each valid layer name has exactly
+one file name and the other way round, and a file name holding three or more hyphens in a row names no valid layer.
+<code>fluid.layerNameToFileStem(layerName)</code> and <code>fluid.fileStemToLayerName(stem)</code> convert between the two, and
+<code>fluid.pathToLayerName(path)</code> derives the layer name from a file’s whole path.</p
+>
+<p>A layer whose file is named otherwise may still be imported by naming it: <code>&lt;fluid-import src="..." layer="my.app.counter"&gt;</code>.</p
 >
 <h2 id="component-lifecycle"><a href="#component-lifecycle" aria-label="Component lifecycle" class="infusion-docs-anchor"><span aria-hidden="true" class="octicon octicon-link"></span></a>Component lifecycle</h2
 >
