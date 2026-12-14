@@ -179,7 +179,7 @@
  },
  "source": {
   "path": "content/wip/2026-05-25-towards-deferred-stabilisation.md",
-  "hash": "sha256-204eb86068119b42dacfacb6101556cd86b8959270bd6d3aab0682aea128a0be"
+  "hash": "sha256-329f8c8540117032494317db558a4994331cb53b8ec75baa5bada60c75eaad23"
  },
  "blocks": [
   {
@@ -398,7 +398,7 @@ cause can have been <code>Signal.set</code>’s own internal bracketing:</p
 </code></pre
 >
 <p>So this internally inaccessible source of scheduling has to start to be seen as some kind of hazard, and even, source
-of unnecessary complexity. Claude can generate any number of hazardous examples of code which reads and writes to signals
+of unnecessary complexity. Claude can generate any number of hazardous examples of code which reads and writes to signals in
 disorderly ways which need bracketing with <code>batch()</code> but a particularly entrenched one looks like this,
 “A constructor or initializer that writes signals”:</p
 >

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "bd5677c090ab2f161588890e06b7ed055c0d6b04",
+  "commit": "8298267fc519402d41b3a7f77ea9bd4f201f73e7",
   "infusion": "6.10.0",
   "template": "sha256-20f759a5f7a074973fb4257ae7c93b9e9a7fd543563d6e7958891135e9c74cbe",
   "sources": {
@@ -55,7 +55,7 @@
     "content/wip/2025-10-07-josh-horowitz-review.md": "sha256-de3e83e1bc9f50215e17eb03a61e12ac589eabdd095f9f68bcf98cea3d0cd604",
     "content/wip/2025-12-12-infinite-apps-and-unshaking.md": "sha256-f8c305062acf8db77753a1776f33fe5a45972e07b7f60e866e2e64e6bd5c3c85",
     "content/wip/2025-12-15-understanding-reactivity.md": "sha256-cd815bcc9d853d1de079663423c95b87a196cd4667befc6c56858b8c74c10266",
-    "content/wip/2026-05-25-towards-deferred-stabilisation.md": "sha256-204eb86068119b42dacfacb6101556cd86b8959270bd6d3aab0682aea128a0be",
+    "content/wip/2026-05-25-towards-deferred-stabilisation.md": "sha256-329f8c8540117032494317db558a4994331cb53b8ec75baa5bada60c75eaad23",
     "content/wip/2026-07-31-researching-in-browser-ai.md": "sha256-900419416e98a584bddd93772f70c48551c67184b1c735750c8c25eb23d1b2d8",
     "content/wip/_index.md": "sha256-9b4e0e809645bf1d01a84e3768c48e45aae9539ead4429fa21558b9d13e0a1da",
     "wend/override/beautifulWend/sfc/beautifulWend-footer.vue": "sha256-fdce27b81c8e84b5fc0c94824f8dc90880608dc779ee3167ad7d93c7721d6500",
@@ -414,7 +414,7 @@
         }
       ],
       "outputPath": "/wip/2026-05-25-towards-deferred-stabilisation/index.html",
-      "output": "sha256-15223cdcebabc1417fa1f029078180bcdb0bf35ce4c6df5c34e315f0b920723a",
+      "output": "sha256-5635b0bb5a8c3741f17504a63878e8bdccf5761e319cf5a4433897c74d6f3d17",
       "inputs": [
         "#template",
         "content/wip/2026-05-25-towards-deferred-stabilisation.md"
