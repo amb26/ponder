@@ -20,6 +20,7 @@
             "logo": "img/pond.jpg",
             "favicon": "img/favicon.ico",
             "dateFormat": "January 2, 2006",
+            "postTypes": ["wip", "post-single"],
             "comments": true,
             "socialShare": true,
             "showRelatedPosts": true,

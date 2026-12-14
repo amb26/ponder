@@ -70,6 +70,32 @@ console.log(counter.count); // 5
 With one argument, reads back the stored definition. A layer whose definition is not yet written reads as unavailable,
 and any component depending on it waits for it with its own unavailable status.
 
+### Layer names and file names
+
+A layer name is one or more **segments** separated by `.`. Each segment is made of the characters of a JavaScript
+identifier, `[A-Za-z0-9_$]`, and may hold single hyphens between runs of them, e.g. `my.app.counter` or
+`beautifulWend.type.post-single`. The first segment begins as an identifier does, not with a digit. A segment may not
+begin or end with `-`, nor hold two hyphens in a row, so `my..app`, `my.-app`, `my.app--counter` and `1my.app` are not
+valid layer names. `fluid.def` rejects an invalid name with `fluid.fail`, and fluid-lint flags one where it is written.
+`fluid.isValidLayerName(layerName)` tests a name against this rule, held as `fluid.layerNamePattern`.
+
+A layer is conventionally defined in a file named for it, from which `<fluid-import>` derives its name when none is
+given. The file's name, without its directory and extension, encodes the layer name as
+follows:
+
+| In the layer name | In the file name |
+|-------------------|------------------|
+| `.`               | `-`              |
+| `-`               | `--`             |
+
+So `my.app.counter` is defined in `my-app-counter.vue`, and `beautifulWend.type.post-single` in
+`beautifulWend-type-post--single.vue`. Since no segment begins or ends with a hyphen, each valid layer name has exactly
+one file name and the other way round, and a file name holding three or more hyphens in a row names no valid layer.
+`fluid.layerNameToFileStem(layerName)` and `fluid.fileStemToLayerName(stem)` convert between the two, and
+`fluid.pathToLayerName(path)` derives the layer name from a file's whole path.
+
+A layer whose file is named otherwise may still be imported by naming it: `<fluid-import src="..." layer="my.app.counter">`.
+
 ## Component lifecycle
 
 ### Creator functions: layerName([userLayer])

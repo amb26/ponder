@@ -47,3 +47,4 @@ Absent until the first such edit. A file at `override/<module id>/<path within t
 `override/beautifulWend/sfc/beautifulWend-footer.vue`, takes the place of the module's own file wherever it is
 imported, so that the site changes its theme's footer without changing the theme. An editing client makes the copy on
 the first edit of a file listed in `framing`.
+
