@@ -170,7 +170,7 @@ cause can have been `Signal.set`'s own internal bracketing:
 ```
 
 So this internally inaccessible source of scheduling has to start to be seen as some kind of hazard, and even, source
-of unnecessary complexity. Claude can generate any number of hazardous examples of code which reads and writes to signals
+of unnecessary complexity. Claude can generate any number of hazardous examples of code which reads and writes to signals in
 disorderly ways which need bracketing with `batch()` but a particularly entrenched one looks like this, 
 "A constructor or initializer that writes signals":
 
